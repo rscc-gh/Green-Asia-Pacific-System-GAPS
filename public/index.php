@@ -1,4 +1,3 @@
-
 <!-- Reroute -->
 <?php
 
@@ -46,6 +45,11 @@
         
         case 'manageaccounts':
             require __DIR__ . '/../app/views/user/manageaccounts.php';
+            break;
+
+        // Action route: receives the Ban / Activate form posts from Manage Accounts.
+        case 'manageaccount':
+            require __DIR__ . '/../app/actions/manageaccount.php';
             break;
 
         case 'allstatistics':
