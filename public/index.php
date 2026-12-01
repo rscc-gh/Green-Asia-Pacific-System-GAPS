@@ -80,6 +80,10 @@
             require __DIR__ . '/../app/actions/login.php';
             break;
 
+        case 'signupprocess':
+            require __DIR__ . '/../app/actions/signup.php';
+            break;
+
         case 'badges':
             require __DIR__ . '/../app/views/user/badges.php';
             break;
