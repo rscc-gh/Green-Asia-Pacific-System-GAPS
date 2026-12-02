@@ -90,7 +90,7 @@ if ($result) {
                                 <div class="info-popup">
                                     <?php
                                     $info = [
-                                        'Events' => 'Earn these badges by participating in eco-friendly events on the Activities page.',
+                                        'Events' => 'Earn these badges by participating in and completing eco-friendly events on the Activities page.',
                                         'Goals' => 'Earn these badges by completing GAPS goals on the Goals page.',
                                         'Streak' => 'Earn these badges by logging in consecutively.'
                                     ];
@@ -153,27 +153,6 @@ if ($result) {
 
             </div>
 
-
-            <!-- Badge Details Modal -->
-            <div id="badgeModal" class="badge-modal">
-
-                <div class="badge-modal-content">
-
-                    <button
-                        type="button"
-                        class="close-modal"
-                        onclick="closeBadgeDetails()">
-                        &times;
-                    </button>
-
-                    <h2 id="modalBadgeName"></h2>
-
-                    <p id="modalBadgeRequirement"></p>
-
-                </div>
-
-            </div>
-
         </main>
 
     </div>
@@ -182,6 +161,26 @@ if ($result) {
     <?php
     include __DIR__ . '/../../layouts/footer.php';
     ?>
+
+    <!-- Badge Details Modal -->
+    <div id="badgeModal" class="badge-modal">
+
+        <div class="badge-modal-content">
+
+            <button
+                type="button"
+                class="close-modal"
+                onclick="closeBadgeDetails()">
+                &times;
+            </button>
+
+            <h2 id="modalBadgeName"></h2>
+
+            <p id="modalBadgeRequirement"></p>
+
+        </div>
+
+    </div>
 
 </body>
 
