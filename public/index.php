@@ -88,6 +88,10 @@
             require __DIR__ . '/../app/views/user/badges.php';
             break;
 
+        case 'mybadges':
+            require __DIR__ . '/../app/views/user/mybadges.php';
+            break;
+
         case 'notifications':
             require __DIR__ . '/../app/views/user/notifications.php';
             break;
