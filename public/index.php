@@ -47,7 +47,12 @@
             require __DIR__ . '/../app/views/user/manageaccounts.php';
             break;
 
-        // Action route: receives the Ban / Activate form posts from Manage Accounts.
+        // Confirmation page opened by the Delete button on Manage Accounts.
+        case 'deleteaccount':
+            require __DIR__ . '/../app/views/user/deleteaccount.php';
+            break;
+
+        // Action route: receives the create / edit / delete forms from Manage Accounts.
         case 'manageaccount':
             require __DIR__ . '/../app/actions/manageaccount.php';
             break;

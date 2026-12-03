@@ -27,17 +27,39 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
 |--------------------------------------------------------------------------
 | DATA: load every account
 |--------------------------------------------------------------------------
-| Only the columns the table shows, ordered so the newest ids come last.
+| Only the columns the table and the Edit popup need.
 */
 $result = mysqli_query($conn,
-    "SELECT user_id, username, full_name, email, user_role, status
+    "SELECT user_id, username, full_name, email, mob_num, user_role, status
      FROM users
      ORDER BY user_id ASC");
 
-// One-time message left behind by manageaccount.php after a ban/activate,
-// then removed so it does not show again on refresh.
+// One-time message left behind by manageaccount.php (created / updated /
+// deleted, or an error), then removed so it does not show again on refresh.
 $msg = $_SESSION['account_msg'] ?? '';
 unset($_SESSION['account_msg']);
+
+/*
+|--------------------------------------------------------------------------
+| Reopening a popup after a rejected create / edit
+|--------------------------------------------------------------------------
+| manageaccount.php stores what was typed plus the errors, so the admin does
+| not have to fill the whole popup in again.
+*/
+$form       = $_SESSION['account_form'] ?? null;
+unset($_SESSION['account_form']);
+
+$formMode   = $form['mode'] ?? '';       // 'create', 'update' or ''
+$formUserId = (int) ($form['user_id'] ?? 0);
+$formErrors = $form['errors'] ?? [];
+$formOld    = $form['old'] ?? [];
+
+// Values the users table accepts, used to build the dropdowns / selects.
+$roles    = ['admin', 'moderator', 'business', 'member'];
+$statuses = ['Active', 'Inactive', 'Banned'];
+
+// Values the Edit popup opens with when it has to show an error again.
+$editOld = $formMode === 'update' ? $formOld : [];
 ?>
 
 <!DOCTYPE html>
@@ -84,16 +106,22 @@ unset($_SESSION['account_msg']);
                     <h2>Manage Accounts</h2>
                     <p class="page-sub">Admin &rsaquo; Manage Accounts</p>
 
-                    <?php // Result of the last ban/activate, e.g. "Account updated." ?>
+                    <?php // Result of the last create / edit / delete. ?>
                     <?php if ($msg !== ''): ?>
                         <p class="page-sub"><?= htmlspecialchars($msg) ?></p>
                     <?php endif; ?>
                 </div>
 
-                <a href="#" class="btn btn-primary">
+                <?php
+                /*
+                 * Create Account opens the #createModal popup below instead of
+                 * going to another page, so it is a <button> and not a link.
+                 */
+                ?>
+                <button type="button" class="btn btn-primary" id="openCreate">
                     <i class="fa-solid fa-plus"></i>
                     Create Account
-                </a>
+                </button>
             </div>
 
 
@@ -149,11 +177,13 @@ unset($_SESSION['account_msg']);
                             <?php // One row per account, printed straight from the database. ?>
                             <?php while ($row = mysqli_fetch_assoc($result)): ?>
                                 <?php
-                                // data-status is what manageaccounts.js filters on,
-                                // so it must always hold the raw database value.
+                                // data-status / data-role are what manageaccounts.js
+                                // filters on, so they always hold the raw DB value.
                                 $status = $row['status'];
                                 ?>
-                                <tr class="data-row" data-status="<?= htmlspecialchars($status) ?>">
+                                <tr class="data-row"
+                                    data-status="<?= htmlspecialchars($status) ?>"
+                                    data-role="<?= htmlspecialchars($row['user_role']) ?>">
                                     <td><?= (int) $row['user_id'] ?></td>
                                     <td><?= htmlspecialchars($row['username']) ?></td>
                                     <td><?= htmlspecialchars($row['full_name']) ?></td>
@@ -163,23 +193,28 @@ unset($_SESSION['account_msg']);
                                     <td>
                                         <?php
                                         /*
-                                         * Each row posts to the action file with the account id.
-                                         * The button that is shown depends on the current status:
-                                         *   banned account  -> Activate
-                                         *   anything else   -> Ban
-                                         * htmlspecialchars() keeps names, emails and symbols from
-                                         * breaking the markup.
+                                         * Edit opens the #editModal popup. The row's current
+                                         * values travel in data-* attributes so the JavaScript
+                                         * can fill the form without asking the server again.
+                                         *
+                                         * Delete is a real link to its own confirmation page.
+                                         * PHP still checks the admin guard there, and the
+                                         * actual "deletion" only sets status to Inactive.
                                          */
                                         ?>
-                                        <form method="post" action="/RWDD2507/public/?page=manageaccount" class="row-actions">
-                                            <input type="hidden" name="user_id" value="<?= (int) $row['user_id'] ?>">
+                                        <div class="row-actions">
+                                            <button type="button" class="row-btn js-edit"
+                                                data-id="<?= (int) $row['user_id'] ?>"
+                                                data-username="<?= htmlspecialchars($row['username']) ?>"
+                                                data-full-name="<?= htmlspecialchars($row['full_name']) ?>"
+                                                data-email="<?= htmlspecialchars($row['email']) ?>"
+                                                data-mob-num="<?= htmlspecialchars($row['mob_num'] ?? '') ?>"
+                                                data-role="<?= htmlspecialchars($row['user_role']) ?>"
+                                                data-status="<?= htmlspecialchars($status) ?>">Edit</button>
 
-                                            <?php if ($status === 'Banned'): ?>
-                                                <button type="submit" name="action" value="activate" class="row-btn">Activate</button>
-                                            <?php else: ?>
-                                                <button type="submit" name="action" value="ban" class="row-btn row-btn-danger">Ban</button>
-                                            <?php endif; ?>
-                                        </form>
+                                            <a class="row-btn row-btn-danger"
+                                                href="/RWDD2507/public/?page=deleteaccount&amp;id=<?= (int) $row['user_id'] ?>">Delete</a>
+                                        </div>
                                     </td>
                                 </tr>
                             <?php endwhile; ?>
@@ -194,6 +229,204 @@ unset($_SESSION['account_msg']);
 
         </main>
 
+    </div>
+
+
+    <?php
+    /*
+    |--------------------------------------------------------------------------
+    | POPUP 1: Create Account
+    |--------------------------------------------------------------------------
+    | A form that posts to the manageaccount action with action=create.
+    | "open" is added by PHP only when this exact popup has errors to show.
+    */
+    ?>
+    <div class="modal-overlay<?= $formMode === 'create' ? ' open' : '' ?>" id="createModal">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="createTitle">
+
+            <div class="modal-head">
+                <h3 id="createTitle">Create account</h3>
+                <button type="button" class="modal-close" data-close aria-label="Close">&times;</button>
+            </div>
+
+            <form method="post" action="/RWDD2507/public/?page=manageaccount" class="modal-form">
+                <input type="hidden" name="action" value="create">
+
+                <?php // Errors collected by manageaccount.php, one line each. ?>
+                <?php if ($formMode === 'create' && $formErrors): ?>
+                    <ul class="form-errors">
+                        <?php foreach ($formErrors as $error): ?>
+                            <li><?= htmlspecialchars($error) ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php endif; ?>
+
+                <div class="form-grid">
+
+                    <div class="form-field">
+                        <label for="createUsername">Username</label>
+                        <input type="text" id="createUsername" name="username" maxlength="32" required
+                            value="<?= $formMode === 'create' ? htmlspecialchars($formOld['username'] ?? '') : '' ?>">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="createRole">Role</label>
+                        <select id="createRole" name="user_role">
+                            <?php foreach ($roles as $roleOption): ?>
+                                <option value="<?= htmlspecialchars($roleOption) ?>"
+                                    <?= ($formMode === 'create' ? ($formOld['user_role'] ?? 'member') : 'member') === $roleOption ? 'selected' : '' ?>>
+                                    <?= htmlspecialchars(ucfirst($roleOption)) ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+
+                    <div class="form-field full">
+                        <label for="createFullName">Full name</label>
+                        <input type="text" id="createFullName" name="full_name" maxlength="64" required
+                            value="<?= $formMode === 'create' ? htmlspecialchars($formOld['full_name'] ?? '') : '' ?>">
+                    </div>
+
+                    <div class="form-field full">
+                        <label for="createEmail">Email</label>
+                        <input type="email" id="createEmail" name="email" maxlength="32" required
+                            value="<?= $formMode === 'create' ? htmlspecialchars($formOld['email'] ?? '') : '' ?>">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="createMobNum">Mobile number</label>
+                        <input type="text" id="createMobNum" name="mob_num" maxlength="16"
+                            value="<?= $formMode === 'create' ? htmlspecialchars($formOld['mob_num'] ?? '') : '' ?>">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="createStatus">Status</label>
+                        <select id="createStatus" name="status">
+                            <?php foreach ($statuses as $statusOption): ?>
+                                <option value="<?= htmlspecialchars($statusOption) ?>"
+                                    <?= ($formMode === 'create' ? ($formOld['status'] ?? 'Active') : 'Active') === $statusOption ? 'selected' : '' ?>>
+                                    <?= htmlspecialchars($statusOption) ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+
+                    <div class="form-field full">
+                        <label for="createPassword">Password</label>
+                        <input type="password" id="createPassword" name="password" maxlength="32" required
+                            autocomplete="new-password">
+                        <p class="form-hint">6 to 32 characters. The new user can change it later.</p>
+                    </div>
+
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create account</button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+
+    <?php
+    /*
+    |--------------------------------------------------------------------------
+    | POPUP 2: Edit Account
+    |--------------------------------------------------------------------------
+    | Same idea, action=update. JavaScript fills the fields from the row that
+    | was clicked; PHP pre-fills them only when a rejected edit comes back.
+    */
+    ?>
+    <div class="modal-overlay<?= $formMode === 'update' ? ' open' : '' ?>" id="editModal">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+
+            <div class="modal-head">
+                <h3 id="editTitle">Edit <span data-edit-name></span></h3>
+                <button type="button" class="modal-close" data-close aria-label="Close">&times;</button>
+            </div>
+
+            <form method="post" action="/RWDD2507/public/?page=manageaccount" class="modal-form">
+                <input type="hidden" name="action" value="update">
+
+                <?php // Which row is being edited; JavaScript rewrites this value. ?>
+                <input type="hidden" name="user_id" value="<?= (int) ($editOld['user_id'] ?? 0) ?>">
+
+                <?php if ($formMode === 'update' && $formErrors): ?>
+                    <ul class="form-errors">
+                        <?php foreach ($formErrors as $error): ?>
+                            <li><?= htmlspecialchars($error) ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php endif; ?>
+
+                <div class="form-grid">
+
+                    <div class="form-field">
+                        <label for="editUsername">Username</label>
+                        <input type="text" id="editUsername" name="username" maxlength="32" required
+                            value="<?= htmlspecialchars($editOld['username'] ?? '') ?>">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="editRole">Role</label>
+                        <select id="editRole" name="user_role">
+                            <?php foreach ($roles as $roleOption): ?>
+                                <option value="<?= htmlspecialchars($roleOption) ?>"
+                                    <?= ($editOld['user_role'] ?? 'member') === $roleOption ? 'selected' : '' ?>>
+                                    <?= htmlspecialchars(ucfirst($roleOption)) ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+
+                    <div class="form-field full">
+                        <label for="editFullName">Full name</label>
+                        <input type="text" id="editFullName" name="full_name" maxlength="64" required
+                            value="<?= htmlspecialchars($editOld['full_name'] ?? '') ?>">
+                    </div>
+
+                    <div class="form-field full">
+                        <label for="editEmail">Email</label>
+                        <input type="email" id="editEmail" name="email" maxlength="32" required
+                            value="<?= htmlspecialchars($editOld['email'] ?? '') ?>">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="editMobNum">Mobile number</label>
+                        <input type="text" id="editMobNum" name="mob_num" maxlength="16"
+                            value="<?= htmlspecialchars($editOld['mob_num'] ?? '') ?>">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="editStatus">Status</label>
+                        <select id="editStatus" name="status">
+                            <?php foreach ($statuses as $statusOption): ?>
+                                <option value="<?= htmlspecialchars($statusOption) ?>"
+                                    <?= ($editOld['status'] ?? 'Active') === $statusOption ? 'selected' : '' ?>>
+                                    <?= htmlspecialchars($statusOption) ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+
+                    <div class="form-field full">
+                        <label for="editPassword">New password</label>
+                        <input type="password" id="editPassword" name="password" maxlength="32"
+                            autocomplete="new-password">
+                        <p class="form-hint">Leave blank to keep the current password.</p>
+                    </div>
+
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save changes</button>
+                </div>
+            </form>
+
+        </div>
     </div>
 
 
