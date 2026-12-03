@@ -5,16 +5,16 @@
     $currentPage = $_GET['page'] ?? 'home';
 
     // Checks if any unread notifications
-    $unreadNotifications = 0;
+    $readNotifications = 0;
 
     if (isset($_SESSION['user_id'])) {
         $userId = $_SESSION['user_id'];
-        $userHeaderQuery = "SELECT COUNT(*) FROM notification_reads WHERE user_id = '{$userId}' AND status = 'Unread'";
+        $userHeaderQuery = "SELECT COUNT(*) FROM notification_reads WHERE user_id = '{$userId}'";
         $userHeaderResult = mysqli_query($conn, $userHeaderQuery);
 
         if ($userHeaderResult) {
             $row = mysqli_fetch_row($userHeaderResult);
-            $unreadNotifications = (int) $row[0];
+            $readNotifications = (int) $row[0];
         }
     }
 
@@ -57,7 +57,7 @@
                 <!-- Notifications -->
                 <a href="/RWDD2507/public/?page=notifications" class="notification-link" aria-label="Notifications">
                     <i class="fa-regular fa-bell"></i>
-                    <?php if ($unreadNotifications): ?>
+                    <?php if (!$readNotifications): ?>
                         <span class="notification-dot"></span>
                     <?php endif; ?>
                 </a>
