@@ -96,6 +96,14 @@
             require __DIR__ . '/../app/views/user/notifications.php';
             break;
 
+        case 'goals':
+            require __DIR__ . '/../app/views/user/goals.php';
+            break;
+
+        case 'readnotification':
+            require __DIR__ . '/../app/actions/readnotification.php';
+            break;
+
         default:
             http_response_code(404);
             require __DIR__ . '/../app/views/errors/404.php';
