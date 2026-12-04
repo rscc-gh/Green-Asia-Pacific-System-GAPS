@@ -1,3 +1,9 @@
+/* Google Fonts import. CSS requires @import to come before every other rule,
+   so this stays the first thing in the file. Fraunces 600/700 for headings,
+   Figtree 400/500 for body text and controls, display=swap so text paints
+   immediately in the fallback font while the webfonts download. */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500&display=swap");
+
 html, body {
     min-height: 100%;
     margin: 0;
@@ -20,4 +26,58 @@ body {
 main {
     flex: 1;
     min-width: 0;
+}
+
+
+/* ==========================================================================
+   TYPEFACES
+   ==========================================================================
+   Fraunces (headings) + Figtree (body, tables, forms, buttons), loaded from
+   Google Fonts by the @import at the top of this file. Only the subsets and
+   weights the site actually uses are requested: Fraunces 600/700 (with its
+   optical-size axis so the serif stays readable at heading sizes) and
+   Figtree 400/500, normal style - no italics are used anywhere.
+
+   Loaded over the network instead of from public/assets/fonts/, so a copy of
+   this project needs no font binaries. Licence: SIL Open Font License 1.1.
+
+   Rule of thumb used across the pages: serif headings only for page titles
+   and section headings; everything small or interactive stays in Figtree.
+*/
+
+/* Two names the page stylesheets can reuse instead of repeating font lists. */
+:root {
+    --font-heading: "Fraunces", Georgia, "Times New Roman", serif;
+    --font-body: "Figtree", "Segoe UI", Arial, sans-serif;
+}
+
+/* Everything that is not a heading uses the sans-serif body font. */
+body {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Headings are the only place the serif appears, and always at 600 or more:
+ * the light weights of Fraunces go thin and are hard to read on the green
+ * header. Pages may still raise this to 700 in their own stylesheet.
+ */
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+}
+
+/* Tables, buttons, labels and inputs stay in Figtree even inside a card. */
+table,
+th,
+td,
+button,
+input,
+select,
+textarea,
+label {
+    font-family: var(--font-body);
 }
