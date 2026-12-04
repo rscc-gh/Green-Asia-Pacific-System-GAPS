@@ -2,6 +2,8 @@
 
 include __DIR__ . '/../../config/conn.php';
 
+include __DIR__ . '/../../actions/badges.php';
+
 // Retrieve all my badges
 $stmt = mysqli_prepare($conn, "SELECT * FROM badges INNER JOIN member_badges ON badges.badge_id = member_badges.badge_id WHERE user_id = ?");
 

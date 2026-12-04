@@ -1,0 +1,63 @@
+/* Main Goals Page */
+.goals-page {
+    flex: 1;
+    min-width: 0;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+/* Header */
+.goals-header {
+    margin-bottom: 20px;
+}
+
+.goals-header h2 {
+    font-size: 24px;
+    margin: 0;
+}
+
+/* Goals List */
+.goals-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Individual Goal */
+.goal-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 18px 22px;
+    background-color: white;
+
+    border: 1px solid #ddd;
+    border-radius: 8px;
+
+    min-height: 55px;
+    box-sizing: border-box;
+}
+
+/* Goal Description */
+.goal-description {
+    margin: 0;
+    font-size: 16px;
+    color: #333;
+}
+
+/* Goal Status */
+.goal-status {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    margin-left: 20px;
+}
+
+.goal-status.complete {
+    color: #23845b;
+}
+
+.goal-status.incomplete {
+    color: #d97706;
+}
