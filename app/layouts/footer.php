@@ -33,8 +33,8 @@
                 <!-- Quick Contacts -->
                 <div class="footer-section">
                     <h3>Quick Contacts</h3>
-                    <a href="/RWDD2507/public/?page=home">Mobile Number</a>
-                    <a href="/RWDD2507/public/?page=home">Email</a>
+                    <a href="/RWDD2507/public/?page=contact#contact-container">Mobile Number</a>
+                    <a href="/RWDD2507/public/?page=contact#contact-container">Email</a>
                 </div>
 
             </div>
