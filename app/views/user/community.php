@@ -227,7 +227,7 @@ $roleNames = [
 
                     <!-- New Post -->
                     <form class="post-form" method="POST"
-                        action="/RWDD2507/public/?page=community&amp;sort=<?= $sort ?>"
+                        action="/RWDD2507/public/?page=community"
                         enctype="multipart/form-data">
 
                         <input type="hidden" name="action" value="post">
@@ -399,20 +399,9 @@ $roleNames = [
                         </p>
 
                         <p class="side-text">
-                            Posts and Comments are checked with a moderator before they publish for everyone else.
-
+                            Posts are checked by a moderator before they show for everyone else.
+                            Comments appear straight away.
                         </p>
-
-                    </section>
-
-                    <!-- Quick links -->
-                    <section class="side-card">
-
-                        <h3 class="side-title">Quick links</h3>
-
-                        <a href="/RWDD2507/public/?page=activities" class="side-link">Activities</a>
-                        <a href="/RWDD2507/public/?page=rewards" class="side-link">Rewards</a>
-                        <a href="/RWDD2507/public/?page=myprofile" class="side-link">My Profile</a>
 
                     </section>
 

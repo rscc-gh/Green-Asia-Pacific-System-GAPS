@@ -364,24 +364,6 @@
     margin-bottom: 0;
 }
 
-.side-link {
-    display: block;
-    padding: 10px 0;
-
-    color: #23845b;
-    text-decoration: none;
-    font-weight: 700;
-    border-bottom: 1px solid #f0f0f0;
-}
-
-.side-link:last-child {
-    border-bottom: none;
-}
-
-.side-link:hover {
-    color: #1b6b49;
-}
-
 /* Phones */
 @media screen and (max-width: 768px) {
     .community-page {
