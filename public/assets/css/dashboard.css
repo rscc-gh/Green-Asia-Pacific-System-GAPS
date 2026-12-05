@@ -41,7 +41,7 @@
     font-weight: 700;
 }
 
-.dash-hero-text h2 {
+.dash-hero-text h1 {
     margin: 0 0 8px;
     color: #ffffff;
     font-size: 24px;
@@ -134,6 +134,41 @@
     color: #124d3a;
     font-size: 26px;
     font-weight: 700;
+}
+
+/* Filter box */
+.dash-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 18px;
+    padding: 14px 16px;
+    border: 1px solid #dceae1;
+    border-radius: 10px;
+    background-color: #ffffff;
+}
+
+.dash-filter-label {
+    margin-right: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #14513c;
+}
+
+.dash-filter-input {
+    box-sizing: border-box;
+    width: 260px;
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.dash-filter-note {
+    width: 100%;
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: #6b7280;
 }
 
 /* Two columns */
@@ -435,6 +470,12 @@
 
 /* Phones */
 @media screen and (max-width: 768px) {
+
+    .dash-filter-input {
+        width: 100%;
+        margin-top: 8px;
+    }
+
     .dashboard-page {
         padding: 14px;
     }
@@ -449,7 +490,7 @@
         padding: 16px;
     }
 
-    .dash-hero-text h2 {
+    .dash-hero-text h1 {
         font-size: 20px;
     }
 

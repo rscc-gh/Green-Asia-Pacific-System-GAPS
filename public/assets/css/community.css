@@ -13,7 +13,7 @@
     margin-bottom: 18px;
 }
 
-.community-head h2 {
+.community-head h1 {
     margin: 0 0 6px;
     font-size: 24px;
     color: #1f2937;
@@ -294,6 +294,14 @@
     border-radius: 6px;
 }
 
+.char-count {
+    width: 100%;
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: #6b7280;
+    text-align: right;
+}
+
 .comment-form button {
     padding: 9px 18px;
 
@@ -370,7 +378,7 @@
         padding: 15px;
     }
 
-    .community-head h2 {
+    .community-head h1 {
         font-size: 21px;
     }
 

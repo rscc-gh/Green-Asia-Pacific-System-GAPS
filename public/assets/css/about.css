@@ -220,6 +220,28 @@
     color: #14532d;
 }
 
+.about-closing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.about-closing-actions .about-cta {
+    margin: 0 6px 10px;
+}
+
+.about-closing .about-cta-clear {
+    background-color: #23845b;
+    border-color: #23845b;
+    color: #ffffff;
+}
+
+.about-closing .about-cta-clear:hover {
+    background-color: #196b48;
+    border-color: #196b48;
+    color: #ffffff;
+}
+
 /* Phones */
 
 @media screen and (max-width: 768px) {

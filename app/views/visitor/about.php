@@ -9,8 +9,8 @@
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/global.css">
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/visitor-header.css">
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/footer.css">
-    
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/about.css">
+
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/about.css?v=2">
 </head>
 
 <body>
@@ -134,7 +134,11 @@
         <section class="about-closing">
             <h2>Start earning green points</h2>
             <p>Create an account, pick an activity and let your actions count.</p>
-            <a href="/RWDD2507/public/?page=signup" class="about-cta">Create an account</a>
+
+            <div class="about-closing-actions">
+                <a href="/RWDD2507/public/?page=signup" class="about-cta">Create an account</a>
+                <a href="/RWDD2507/public/?page=login" class="about-cta about-cta-clear">Log In</a>
+            </div>
         </section>
 
     </main>

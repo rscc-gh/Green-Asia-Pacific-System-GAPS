@@ -171,6 +171,8 @@ $roleNames = [
     <script src="/RWDD2507/public/assets/js/sidebar.js" defer></script>
 
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/community.css">
+
+    <script src="/RWDD2507/public/assets/js/community.js" defer></script>
 </head>
 
 <body>
@@ -195,7 +197,7 @@ $roleNames = [
             <div class="community-head">
 
                 <div>
-                    <h2>Community Posts</h2>
+                    <h1>Community Posts</h1>
                     <p class="community-sub">Photos and updates shared by members and business partners.</p>
                 </div>
 
@@ -244,6 +246,8 @@ $roleNames = [
                         <label class="post-form-label" for="content">Caption</label>
                         <textarea name="content" id="content" rows="3" maxlength="255"
                             placeholder="Say something..."></textarea>
+
+                        <p class="char-count" id="captionCount">0 / 255</p>
 
                         <button type="submit" class="post-form-button">Post</button>
 
@@ -337,6 +341,8 @@ $roleNames = [
 
                                             <input type="text" name="comment" maxlength="255"
                                                 placeholder="Write a comment" required>
+
+                                            <span class="char-count">0 / 255</span>
 
                                             <button type="submit">Send</button>
 

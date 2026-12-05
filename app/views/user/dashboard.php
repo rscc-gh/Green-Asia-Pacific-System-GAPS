@@ -219,6 +219,8 @@ if ($userRole === 'member') {
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/dashboard.css">
 
     <script src="/RWDD2507/public/assets/js/sidebar.js" defer></script>
+
+    <script src="/RWDD2507/public/assets/js/dashboard.js" defer></script>
 </head>
 
 <body>
@@ -245,7 +247,7 @@ if ($userRole === 'member') {
 
                     <p class="dash-hero-tag"><?= $roleName ?></p>
 
-                    <h2>Welcome back, <?= htmlspecialchars($fullName) ?>!</h2>
+                    <h1>Welcome back, <?= htmlspecialchars($fullName) ?>!</h1>
 
                     <p class="dash-hero-line"><?= $heroTagline ?></p>
 
@@ -275,6 +277,17 @@ if ($userRole === 'member') {
                 <?php endfor; ?>
 
             </section>
+
+            <div class="dash-filter">
+
+                <label class="dash-filter-label" for="rowFilter">Filter the tables</label>
+
+                <input type="text" id="rowFilter" class="dash-filter-input"
+                    placeholder="Type a name or a status">
+
+                <p class="dash-filter-note" id="rowFilterEmpty" hidden>No rows match that search.</p>
+
+            </div>
 
             <div class="dash-columns">
 
@@ -829,7 +842,7 @@ if ($userRole === 'member') {
 
                 <div>
                     <h3>Small actions, big impact.</h3>
-                    <p>Every activity, post and reward adds up for a greener Asia Pacific.</p>
+                    <p>Every activity, post and reward adds up for a greener APU.</p>
                 </div>
 
                 <a class="dash-btn dash-btn-light" href="/RWDD2507/public/?page=activities">Explore activities</a>
