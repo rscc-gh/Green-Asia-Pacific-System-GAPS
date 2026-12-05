@@ -46,6 +46,23 @@ document.addEventListener("DOMContentLoaded", function () {
     var createModal = document.getElementById("createModal");
     var editModal   = document.getElementById("editModal");
 
+    /*
+     * The sticky header wraps onto two rows on a narrow window, so its height
+     * is not a fixed number. Measure it and pass it to the CSS as --modal-top:
+     * the popup uses that as its top padding, which means the card always
+     * starts below the header (with a gap) instead of touching it, and is
+     * centred in whatever space is left underneath.
+     */
+    var siteHeader = document.querySelector(".main-header");
+
+    function syncModalOffset() {
+        var headerHeight = siteHeader ? siteHeader.getBoundingClientRect().height : 0;
+        document.documentElement.style.setProperty("--modal-top", headerHeight + "px");
+    }
+
+    syncModalOffset();
+    window.addEventListener("resize", syncModalOffset);
+
     function openModal(modal) {
         if (modal) {
             modal.classList.add("open");

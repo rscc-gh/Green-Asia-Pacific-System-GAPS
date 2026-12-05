@@ -205,18 +205,23 @@
 /* ---------------- Create / Edit popup ---------------- */
 
 /* Dark backdrop that covers the page while a popup is open.
-align-items: center puts the card in the middle of the screen. */
+align-items: center puts the card in the middle of the space that is left. */
 .modal-overlay {
     position: fixed;
     inset: 0;
-    z-index: 60;
+    /* Above the sticky header/footer (both z-index 1000) so the popup dims them too. */
+    z-index: 2000;
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 32px 20px;
+    /* The top padding is the measured height of the sticky header plus a gap.
+       --modal-top is written by manageaccounts.js; 96px is only a fallback for
+       the moment before the script runs. Because the padding pushes the usable
+       area below the header, the card can never sit on top of (or touch) it,
+       however short the window is. */
+    padding: calc(var(--modal-top, 96px) + 20px) 20px 24px;
     background: rgba(15, 23, 42, 0.5);
     backdrop-filter: blur(2px);
-    overflow-y: auto;
 }
 
 /* The card slides up slightly while the backdrop fades in. */
@@ -240,6 +245,12 @@ align-items: center puts the card in the middle of the screen. */
 .modal {
     width: 100%;
     max-width: 520px;
+    /* 100% = the overlay's content box, which already has the header height and
+       the gaps taken off. So the card always fits on screen and scrolls inside
+       itself instead of running past the top or bottom edge. */
+    max-height: 100%;
+    overflow-y: auto;
+    margin: 0;
     background: #fff;
     border: 1px solid #e5e7eb;
     border-radius: 16px;
@@ -252,7 +263,7 @@ align-items: center puts the card in the middle of the screen. */
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 20px 24px 16px;
+    padding: 16px 22px 12px;
 }
 
 .modal-head h3 {
@@ -287,20 +298,20 @@ align-items: center puts the card in the middle of the screen. */
 }
 
 .modal-form {
-    padding: 20px 24px 24px;
+    padding: 16px 22px 18px;
 }
 
 /* Two columns on desktop, one column on narrow screens. */
 .form-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
+    gap: 10px;
 }
 
 .form-field {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
 }
 
 /* Fields that should use the whole width of the popup. */
@@ -316,7 +327,7 @@ align-items: center puts the card in the middle of the screen. */
 
 .form-field input,
 .form-field select {
-    padding: 10px 12px;
+    padding: 8px 12px;
     font-family: inherit;
     font-size: 13.5px;
     color: #111827;
@@ -351,21 +362,97 @@ align-items: center puts the card in the middle of the screen. */
     line-height: 1.55;
 }
 
-/* Footer bar: Cancel + submit, separated from the fields. */
+/* Footer bar: Cancel + submit, separated from the fields.
+   The negative margins line up with the .modal-form padding above. */
 .modal-actions {
     display: flex;
     justify-content: flex-end;
     gap: 10px;
-    margin: 24px -24px -24px;
-    padding: 16px 24px;
+    margin: 16px -22px -18px;
+    padding: 12px 22px;
     background: #f9fafb;
     border-top: 1px solid #e5e7eb;
     border-radius: 0 0 16px 16px;
 }
 
 .modal-actions .btn {
-    padding: 10px 18px;
+    padding: 9px 18px;
     font-size: 13px;
+}
+
+/*
+ * Short windows (small laptop screens, or a browser with a lot of toolbars):
+ * tighten everything again so the whole form fits without scrolling inside
+ * the popup. Only spacing changes, no field is removed.
+ */
+@media (max-height: 760px) {
+    .modal-head {
+        padding: 12px 20px 8px;
+    }
+
+    .modal-head h3 {
+        font-size: 16px;
+    }
+
+    .modal-form {
+        padding: 12px 20px 14px;
+    }
+
+    .form-grid {
+        gap: 8px;
+    }
+
+    .form-field input,
+    .form-field select {
+        padding: 6px 10px;
+    }
+
+    .form-hint {
+        font-size: 11.5px;
+    }
+
+    .modal-actions {
+        margin: 12px -20px -14px;
+        padding: 10px 20px;
+    }
+
+    .modal-actions .btn {
+        padding: 8px 16px;
+    }
+}
+
+/* Really short windows: remove most of the spare spacing as well, so the
+   form still fits without a scrollbar. */
+@media (max-height: 600px) {
+    .modal-head {
+        padding: 10px 20px 6px;
+    }
+
+    .modal-form {
+        padding: 10px 20px 12px;
+    }
+
+    .form-grid {
+        gap: 6px;
+    }
+
+    .form-field label {
+        font-size: 12px;
+    }
+
+    .form-field input,
+    .form-field select {
+        padding: 5px 10px;
+    }
+
+    .modal-actions {
+        margin: 10px -20px -12px;
+        padding: 8px 20px;
+    }
+
+    .modal-actions .btn {
+        padding: 7px 14px;
+    }
 }
 
 
@@ -451,10 +538,10 @@ align-items: center puts the card in the middle of the screen. */
 }
 
 @media (max-width: 640px) {
-    /* On a phone the card can be taller than the screen: start at the top. */
+    /* Still centred on a phone; the card just scrolls inside itself.
+       Only the side/bottom gaps shrink, the header offset stays measured. */
     .modal-overlay {
-        align-items: flex-start;
-        padding: 18px 14px;
+        padding: calc(var(--modal-top, 96px) + 12px) 14px 16px;
     }
 
     .form-grid {

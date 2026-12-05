@@ -65,6 +65,16 @@
             require __DIR__ . '/../app/views/user/createnotifications.php';
             break;
 
+        // Action route: receives the send / delete forms from Create Announcements.
+        case 'createnotification':
+            require __DIR__ . '/../app/actions/createnotification.php';
+            break;
+
+        // Confirmation page opened by the Delete button on Create Announcements.
+        case 'deletenotification':
+            require __DIR__ . '/../app/views/user/deletenotification.php';
+            break;
+
         case 'myactivitiescreated':
             require __DIR__ . '/../app/views/user/myactivitiescreated.php';
             break;
