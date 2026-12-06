@@ -1,12 +1,9 @@
-/*
- * All statistics page: prints the numbers and draws the bar chart.
- *
- * The numbers do not live in this file any more. allstatistics.php runs the
- * COUNT(*) queries and prints them as window.gapsStats / window.gapsChart
- * just before this script loads, so the page always shows real data.
- * The old hardcoded values below are kept only as a fallback in case the
- * script is ever loaded on a page that forgot to set them.
- */
+// this script is for the all statistics page. it puts the four numbers in the
+// stat cards and draws the bar chart next to them.
+// the numbers are not written here: allstatistics.php runs the count queries and
+// prints them into the page before this file loads,
+// so the page always shows the real numbers.
+// the empty values below are only a fallback, for a page that forgot to set them.
 
 const postStats = window.gapsStats || {
     totalPosts: 0,
@@ -19,33 +16,35 @@ const chartData = window.gapsChart || [];
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Summary cards - one value per stat card in the HTML.
+    // fill the summary cards, one id per card in the html.
     document.getElementById("totalPosts").textContent = postStats.totalPosts;
     document.getElementById("totalComments").textContent = postStats.totalComments;
     document.getElementById("reportedPosts").textContent = postStats.reportedPosts;
     document.getElementById("userComments").textContent = postStats.userComments;
 
-    // Bar chart
+    // the empty box the bars go into.
     const chart = document.getElementById("postChart");
 
-    // Nothing to draw (or no chart container on the page): stop here.
+    // nothing to draw (or no chart box on the page), so stop here.
     if (!chart || chartData.length === 0) {
         return;
     }
 
-    // The tallest bar becomes 100%, every other bar is relative to it.
+    // the tallest bar becomes 100%, every other bar is relative to it.
     const highest = Math.max.apply(null, chartData.map(function (item) {
         return item.value;
     }));
 
     chartData.forEach(function (item) {
 
+        // the height of this bar as a % of the tallest one.
         const height = highest > 0 ? (item.value / highest) * 100 : 0;
 
+        // one column: number on top, bar, then the month name.
         const col = document.createElement("div");
         col.className = "bar-col";
 
-        // textContent-style building keeps the month labels safe.
+        // the label is set as plain text, so the month names stay safe.
         const valueSpan = document.createElement("span");
         valueSpan.className = "bar-value";
         valueSpan.textContent = item.value;

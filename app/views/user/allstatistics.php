@@ -1,18 +1,13 @@
 <?php
-/*
-|--------------------------------------------------------------------------
-| All Post Statistics (admin)
-|--------------------------------------------------------------------------
-| Four headline numbers, a bar chart and a table of posts - all read from
-| gaps_db. The date filters live in the URL (?page=allstatistics&range=week
-| &start=2026-01-01&end=2026-12-31) so a refresh or a shared link keeps them.
-*/
+// this page shows four numbers, a bar chart and a table of posts, all read
+// from the database. the date filters sit in the url, so a refresh or a
+// shared link keeps them.
 
-// Database connection + timezone setup.
+// connects to the database and sets its timezone
 include __DIR__ . '/../../config/conn.php';
 
-// Admins only. Same order as Manage Accounts: login first, then the role.
-// The database stores roles in lowercase, so compare against 'admin'.
+// admins only, and login is checked before the role. roles are saved in
+// lowercase, so this compares against 'admin'
 if (empty($_SESSION['user_id'])) {
     header('Location: /RWDD2507/public/?page=login');
     exit;
@@ -23,27 +18,22 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
     exit;
 }
 
-/*
-|--------------------------------------------------------------------------
-| 1. Read the filters from the URL
-|--------------------------------------------------------------------------
-| $postCond / $commentCond are SQL snippets added after "WHERE 1=1".
-| Both are built the same way, only the table prefix differs (p. = posts,
-| c. = comments), so one filter applies to every query on the page.
-*/
+// reads the filters from the url. $postCond and $commentCond are sql
+// snippets added after "where 1=1", built the same way apart from the table
+// prefix (p. for posts, c. for comments), so one filter covers every query
 
 $range = $_GET['range'] ?? 'all';
 $start = trim($_GET['start'] ?? '');
 $end   = trim($_GET['end'] ?? '');
 
-// Only these four words are accepted; anything else falls back to "all time".
+// only these four words are accepted, anything else means all time
 if (!in_array($range, ['all', 'week', 'month', 'year'], true)) {
     $range = 'all';
 }
 
-// A custom date range wins only if BOTH dates are valid Y-m-d strings.
-// DateTime::createFromFormat() rejects loose input like "01/02/2026" or text,
-// which is also why the values below are safe to put straight into the SQL.
+// a custom range only counts when both dates are real y-m-d dates.
+// createFromFormat() throws away loose input like 01/02/2026 or plain text,
+// so the values below are safe to use in the sql
 $startDate = DateTime::createFromFormat('Y-m-d', $start);
 $endDate   = DateTime::createFromFormat('Y-m-d', $end);
 
@@ -55,12 +45,12 @@ if ($startDate && $endDate && $startDate <= $endDate) {
     $end   = '';
 }
 
-// Turn the chosen filter into one SQL condition per table.
+// turns the chosen filter into one sql condition per table
 $postCond    = '';
 $commentCond = '';
 
 if ($start !== '') {
-    // Fixed, validated dates: "2026-01-01 00:00:00" to "2026-12-31 23:59:59".
+    // checked dates, so this becomes 2026-01-01 00:00:00 to 2026-12-31 23:59:59
     $postCond    .= " AND p.date_created BETWEEN '{$start} 00:00:00' AND '{$end} 23:59:59'";
     $commentCond .= " AND c.date_created BETWEEN '{$start} 00:00:00' AND '{$end} 23:59:59'";
 } elseif ($range === 'week') {
@@ -70,61 +60,51 @@ if ($start !== '') {
     $postCond    .= " AND p.date_created >= NOW() - INTERVAL 30 DAY";
     $commentCond .= " AND c.date_created >= NOW() - INTERVAL 30 DAY";
 } elseif ($range === 'year') {
-    // From 1 January of the current year.
+    // from the first day of this year
     $postCond    .= " AND p.date_created >= DATE_FORMAT(NOW(), '%Y-01-01')";
     $commentCond .= " AND c.date_created >= DATE_FORMAT(NOW(), '%Y-01-01')";
 }
 
-/*
-|--------------------------------------------------------------------------
-| 2. The four summary numbers
-|--------------------------------------------------------------------------
-| Plain COUNT(*) queries. Each is read as row 0, column 0 of the result.
-*/
+// the four numbers at the top. each one is a simple count(*) read as the
+// first row and first column of its result
 
-// Every post in the chosen period.
+// every post in the chosen period
 $totalPosts = (int) mysqli_fetch_row(mysqli_query($conn,
     "SELECT COUNT(*) FROM posts p WHERE 1=1 {$postCond}"))[0];
 
-// Every comment in the chosen period.
+// every comment in the chosen period
 $totalComments = (int) mysqli_fetch_row(mysqli_query($conn,
     "SELECT COUNT(*) FROM comments c WHERE 1=1 {$commentCond}"))[0];
 
-// Posts marked as reported. NOTE: the current schema only has Active /
-// Inactive for posts and no reports table, so this stays 0 until the
-// leader adds a 'Flagged' status or a reports table.
+// posts with status 'Flagged', which is the queue on the flagged posts page,
+// so this number always matches that page
 $reportedPosts = (int) mysqli_fetch_row(mysqli_query($conn,
     "SELECT COUNT(*) FROM posts p WHERE p.status = 'Flagged' {$postCond}"))[0];
 
-// Comments written by normal members (not admins / moderators / business).
+// comments written by normal members, not admins, moderators or businesses
 $userComments = (int) mysqli_fetch_row(mysqli_query($conn,
     "SELECT COUNT(*)
      FROM comments c
      JOIN users u ON u.user_id = c.user_id
      WHERE u.user_role = 'member' {$commentCond}"))[0];
 
-/*
-|--------------------------------------------------------------------------
-| 3. Chart data: posts per month for the last 6 months
-|--------------------------------------------------------------------------
-| The chart always shows recent months rather than following the filter,
-| otherwise "Last 7 days" would usually draw one single bar.
-*/
+// the chart always shows the last six months instead of following the
+// filter, because "last 7 days" would usually draw a single bar
 $monthRows = mysqli_query($conn,
     "SELECT DATE_FORMAT(date_created, '%Y-%m') AS ym, COUNT(*) AS total
      FROM posts
      WHERE date_created >= DATE_FORMAT(NOW() - INTERVAL 5 MONTH, '%Y-%m-01')
      GROUP BY ym");
 
-// Put the counts in a lookup table: ['2026-11' => 4, ...].
+// puts the counts in a lookup like ['2026-11' => 4] so a month is easy to find
 $countsByMonth = [];
 while ($row = mysqli_fetch_assoc($monthRows)) {
     $countsByMonth[$row['ym']] = (int) $row['total'];
 }
 mysqli_free_result($monthRows);
 
-// Always produce six points, including months with zero posts, so the
-// chart never looks like it is missing bars.
+// always makes six points, even empty months, so the chart never looks like
+// it lost bars
 $chartData = [];
 for ($i = 5; $i >= 0; $i--) {
     $stamp = strtotime("first day of -{$i} month");
@@ -134,13 +114,8 @@ for ($i = 5; $i >= 0; $i--) {
     ];
 }
 
-/*
-|--------------------------------------------------------------------------
-| 4. Table rows
-|--------------------------------------------------------------------------
-| Newest posts first. The comment count is a small sub-query per post, so
-| the post query itself does not multiply rows the way a JOIN would.
-*/
+// the table rows, newest first. the comment count is a small sub query per
+// post, so the main query does not repeat rows the way a join would
 $posts = mysqli_query($conn,
     "SELECT p.post_id, p.content, p.date_created, p.status, u.username,
             (SELECT COUNT(*) FROM comments c2 WHERE c2.post_id = p.post_id) AS comment_count
@@ -150,7 +125,7 @@ $posts = mysqli_query($conn,
      ORDER BY p.date_created DESC
      LIMIT 25");
 
-// The four numbers the JavaScript prints into the cards.
+// the numbers the script prints into the cards
 $statCards = [
     'totalPosts'     => $totalPosts,
     'totalComments'  => $totalComments,
@@ -211,13 +186,7 @@ $statCards = [
             </div>
 
 
-            <?php
-            /*
-             * The filter row is now a GET form, so the browser reloads the page
-             * with ?range=...&start=...&end=... and PHP applies them to the SQL.
-             * The hidden "page" field keeps the router on this page.
-             */
-            ?>
+            <?php // this form reloads the page with the dates and filter in the url, and the hidden page field keeps the router here ?>
             <form class="filter-row" method="get" action="/RWDD2507/public/">
 
                 <input type="hidden" name="page" value="allstatistics">
@@ -297,7 +266,7 @@ $statCards = [
                     <tbody id="postRows">
                         <?php if (mysqli_num_rows($posts) === 0): ?>
 
-                            <?php // Nothing matched the filters: say that, not "loading". ?>
+                            <?php // nothing matched the filters, so say that instead of loading ?>
                             <tr class="table-placeholder">
                                 <td colspan="6">No posts found for this filter.</td>
                             </tr>
@@ -311,7 +280,7 @@ $statCards = [
 
                                     <td>
                                         <?php
-                                        // Posts may have no text at all (photo-only posts).
+                                        // a post can be a photo with no text at all
                                         $content = trim((string) $post['content']);
                                         echo $content === ''
                                             ? '<em>No text</em>'
@@ -342,13 +311,7 @@ $statCards = [
     ?>
 
 
-    <?php
-    /*
-     * Hand the PHP numbers to the JavaScript. A .js file cannot run PHP, so
-     * the values are printed once here and allstatistics.js reads them from
-     * window.gapsStats / window.gapsChart.
-     */
-    ?>
+    <?php // a .js file cannot run php, so the numbers are printed once here and the script reads them from window.gapsStats and window.gapsChart ?>
     <script>
         window.gapsStats = <?= json_encode($statCards) ?>;
         window.gapsChart = <?= json_encode($chartData) ?>;

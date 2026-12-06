@@ -1,10 +1,21 @@
+/* this is the stylesheet for the manage accounts page and for the delete
+   account confirmation page, which reuses the same file.
+   it styles the search row, the account table, the create / edit popups and
+   the small delete card.
+   every colour comes from the project set: green #23845b, deep green #196b48,
+   mint #c5f9d7, pale mint #f0fdf5 and #ecfdf2, ink #0f172a, body grey #4b5563,
+   muted grey #6b7280, border #e9eaee, white #ffffff.
+   #a0a6b4 is left out on purpose, 2.4:1 on white is too faint to read.
+   red and amber stay as they are, the set has no danger or warning colour. */
 
+/* page wrapper: space around the content and the pale mint background. */
 .page-main {
     padding: 22px 24px 48px;
-    background: #f5f6f8;
+    background: #f0fdf5;
 }
 
 
+/* title on the left, the "create account" button on the right. */
 .page-head {
     display: flex;
     flex-wrap: wrap;
@@ -18,9 +29,10 @@
     margin: 0;
     font-size: 22px;
     font-weight: 600;
-    color: #1f2937;
+    color: #0f172a;
 }
 
+/* small grey line under the page title. */
 .page-sub {
     margin: 4px 0 0;
     font-size: 12.5px;
@@ -28,6 +40,7 @@
 }
 
 
+/* the shared look of every button on this page. */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -35,7 +48,7 @@
     padding: 9px 16px;
     font-family: inherit;
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1;
     border-radius: 8px;
     border: 1px solid transparent;
@@ -44,6 +57,7 @@
     white-space: nowrap;
 }
 
+/* the main green button, white text stays bold because 4.6:1 needs the weight. */
 .btn-primary {
     color: #fff;
     background: #23845b;
@@ -51,18 +65,19 @@
 }
 
 .btn-primary:hover {
-    background: #1d6f4c;
-    border-color: #1d6f4c;
+    background: #196b48;
+    border-color: #196b48;
 }
 
+/* the quiet version: white with a grey edge. */
 .btn-ghost {
-    color: #374151;
+    color: #4b5563;
     background: #fff;
-    border-color: #d1d5db;
+    border-color: #e9eaee;
 }
 
 .btn-ghost:hover {
-    background: #f9fafb;
+    background: #f0fdf5;
 }
 
 .btn i {
@@ -70,6 +85,7 @@
 }
 
 
+/* search box on the left, role and status dropdowns next to it. */
 .filter-row {
     display: flex;
     flex-wrap: wrap;
@@ -78,30 +94,33 @@
     margin-bottom: 16px;
 }
 
+/* the search box keeps the icon inside it, so it needs a relative box. */
 .filter-search {
     position: relative;
     flex: 1 1 240px;
     min-width: 0;
 }
 
+/* the magnifier icon sits on top of the input and lets clicks through. */
 .filter-search i {
     position: absolute;
     left: 12px;
     top: 50%;
     transform: translateY(-50%);
     font-size: 12.5px;
-    color: #9ca3af;
+    color: #6b7280;
     pointer-events: none;
 }
 
+/* extra left padding so the text starts after the icon. */
 .filter-search input {
     width: 100%;
     box-sizing: border-box;
     padding: 9px 12px 9px 34px;
     font-family: inherit;
     font-size: 13px;
-    color: #111827;
-    border: 1px solid #d1d5db;
+    color: #0f172a;
+    border: 1px solid #e9eaee;
     border-radius: 8px;
     background: #fff;
 }
@@ -110,34 +129,38 @@
     padding: 9px 12px;
     font-family: inherit;
     font-size: 13px;
-    color: #374151;
-    border: 1px solid #d1d5db;
+    color: #4b5563;
+    border: 1px solid #e9eaee;
     border-radius: 8px;
     background: #fff;
     cursor: pointer;
 }
 
+/* green ring while the field is in use, so you can see where you are typing. */
 .filter-search input:focus,
 .filter-row select:focus {
     outline: none;
     border-color: #23845b;
-    box-shadow: 0 0 0 3px rgba(35, 132, 91, 0.12);
+    box-shadow: 0 0 0 3px rgba(35, 132, 91, 0.18);
 }
 
 
+/* card around the table, it scrolls sideways on a small screen. */
 .table-card {
     background: #fff;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #e9eaee;
     border-radius: 12px;
     overflow-x: auto;
 }
 
+/* the table that lists every account. */
 .data-table {
     width: 100%;
     border-collapse: collapse;
     font-size: 13px;
 }
 
+/* table head: mint background and small upper case labels. */
 .data-table th {
     text-align: left;
     padding: 12px 16px;
@@ -145,45 +168,50 @@
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #374151;
-    background: #f3f4f6;
-    border-bottom: 1px solid #e5e7eb;
+    color: #4b5563;
+    background: #ecfdf2;
+    border-bottom: 1px solid #e9eaee;
     white-space: nowrap;
 }
 
+/* body cells, with a thin line between the rows. */
 .data-table td {
     padding: 12px 16px;
-    color: #374151;
+    color: #4b5563;
     vertical-align: middle;
-    border-bottom: 1px solid #f1f5f9;
+    border-bottom: 1px solid #e9eaee;
 }
 
+/* the last row does not need a line under it. */
 .data-table tbody tr:last-child td {
     border-bottom: none;
 }
 
 
+/* edit and delete sit next to each other in the action column. */
 .row-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
 }
 
+/* the small button used inside a table row. */
 .row-btn {
     padding: 5px 10px;
     font-family: inherit;
     font-size: 12px;
-    color: #374151;
-    background: #f9fafb;
-    border: 1px solid #d1d5db;
+    color: #4b5563;
+    background: #f0fdf5;
+    border: 1px solid #e9eaee;
     border-radius: 6px;
     cursor: pointer;
 }
 
 .row-btn:hover {
-    background: #f3f4f6;
+    background: #ecfdf2;
 }
 
+/* the red version, used for delete. */
 .row-btn-danger {
     color: #b91c1c;
     border-color: #fecaca;
@@ -195,36 +223,36 @@
 }
 
 
+/* shown in the table when there are no accounts to list. */
 .table-placeholder td {
     padding: 36px 16px;
     text-align: center;
-    color: #9ca3af;
+    color: #6b7280;
 }
 
 
-/* ---------------- Create / Edit popup ---------------- */
+/* ---------------- create / edit popup ---------------- */
 
-/* Dark backdrop that covers the page while a popup is open.
-align-items: center puts the card in the middle of the space that is left. */
+/* the dark sheet that covers the page while a popup is open.
+   centring the card in what is left of the space keeps it in the middle. */
 .modal-overlay {
     position: fixed;
     inset: 0;
-    /* Above the sticky header/footer (both z-index 1000) so the popup dims them too. */
+    /* above the sticky header and footer (both z-index 1000), so they dim too. */
     z-index: 2000;
     display: none;
     align-items: center;
     justify-content: center;
-    /* The top padding is the measured height of the sticky header plus a gap.
-       --modal-top is written by manageaccounts.js; 96px is only a fallback for
-       the moment before the script runs. Because the padding pushes the usable
-       area below the header, the card can never sit on top of (or touch) it,
-       however short the window is. */
+    /* the top padding is the measured header height plus a gap.
+       --modal-top is written by manageaccounts.js, 96px is only the fallback
+       used before the script runs. because the padding pushes the usable area
+       below the header, the card can never sit on top of it. */
     padding: calc(var(--modal-top, 96px) + 20px) 20px 24px;
     background: rgba(15, 23, 42, 0.5);
     backdrop-filter: blur(2px);
 }
 
-/* The card slides up slightly while the backdrop fades in. */
+/* the card slides up a little while the dark sheet fades in. */
 @keyframes modalIn {
     from {
         opacity: 0;
@@ -237,7 +265,7 @@ align-items: center puts the card in the middle of the space that is left. */
     }
 }
 
-/* Added by the JavaScript (or by PHP when a form comes back with errors). */
+/* "open" is added by the js, or by php when a form comes back with errors. */
 .modal-overlay.open {
     display: flex;
 }
@@ -245,14 +273,14 @@ align-items: center puts the card in the middle of the space that is left. */
 .modal {
     width: 100%;
     max-width: 520px;
-    /* 100% = the overlay's content box, which already has the header height and
-       the gaps taken off. So the card always fits on screen and scrolls inside
+    /* 100% is the overlay's content box, which already has the header height and
+       the gaps taken off. so the card always fits the screen and scrolls inside
        itself instead of running past the top or bottom edge. */
     max-height: 100%;
     overflow-y: auto;
     margin: 0;
     background: #fff;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #e9eaee;
     border-radius: 16px;
     box-shadow: 0 30px 60px -20px rgba(15, 23, 42, 0.45);
     animation: modalIn 0.16s ease-out;
@@ -274,7 +302,7 @@ align-items: center puts the card in the middle of the space that is left. */
     color: #0f172a;
 }
 
-/* Round grey close button in the top-right corner. */
+/* the round grey close button in the top right corner. */
 .modal-close {
     display: flex;
     align-items: center;
@@ -284,7 +312,7 @@ align-items: center puts the card in the middle of the space that is left. */
     padding: 0;
     border: none;
     border-radius: 50%;
-    background: #f3f4f6;
+    background: #ecfdf2;
     font-size: 18px;
     line-height: 1;
     color: #6b7280;
@@ -293,28 +321,29 @@ align-items: center puts the card in the middle of the space that is left. */
 }
 
 .modal-close:hover {
-    background: #e5e7eb;
-    color: #111827;
+    background: #e9eaee;
+    color: #0f172a;
 }
 
 .modal-form {
     padding: 16px 22px 18px;
 }
 
-/* Two columns on desktop, one column on narrow screens. */
+/* two columns on a wide screen, one column on a narrow one. */
 .form-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
 }
 
+/* a label with its input under it. */
 .form-field {
     display: flex;
     flex-direction: column;
     gap: 4px;
 }
 
-/* Fields that should use the whole width of the popup. */
+/* fields that take the whole width of the popup. */
 .form-field.full {
     grid-column: 1 / -1;
 }
@@ -322,7 +351,7 @@ align-items: center puts the card in the middle of the space that is left. */
 .form-field label {
     font-size: 12.5px;
     font-weight: 600;
-    color: #374151;
+    color: #4b5563;
 }
 
 .form-field input,
@@ -330,27 +359,28 @@ align-items: center puts the card in the middle of the space that is left. */
     padding: 8px 12px;
     font-family: inherit;
     font-size: 13.5px;
-    color: #111827;
+    color: #0f172a;
     background: #fff;
-    border: 1px solid #d1d5db;
+    border: 1px solid #e9eaee;
     border-radius: 8px;
     transition: border-color 0.15s, box-shadow 0.15s;
 }
 
+/* green ring while the field is in use. */
 .form-field input:focus,
 .form-field select:focus {
     outline: none;
     border-color: #23845b;
-    box-shadow: 0 0 0 3px rgba(35, 132, 91, 0.12);
+    box-shadow: 0 0 0 3px rgba(35, 132, 91, 0.18);
 }
 
 .form-hint {
     margin: 0;
     font-size: 12px;
-    color: #9ca3af;
+    color: #6b7280;
 }
 
-/* Red box listing everything the server rejected. */
+/* the red box that lists everything the server rejected. */
 .form-errors {
     margin: 0 0 14px;
     padding: 10px 12px 10px 26px;
@@ -362,16 +392,16 @@ align-items: center puts the card in the middle of the space that is left. */
     line-height: 1.55;
 }
 
-/* Footer bar: Cancel + submit, separated from the fields.
-   The negative margins line up with the .modal-form padding above. */
+/* the bar at the bottom of the popup, with cancel and the submit button.
+   the negative margins line up with the .modal-form padding above. */
 .modal-actions {
     display: flex;
     justify-content: flex-end;
     gap: 10px;
     margin: 16px -22px -18px;
     padding: 12px 22px;
-    background: #f9fafb;
-    border-top: 1px solid #e5e7eb;
+    background: #f0fdf5;
+    border-top: 1px solid #e9eaee;
     border-radius: 0 0 16px 16px;
 }
 
@@ -380,11 +410,9 @@ align-items: center puts the card in the middle of the space that is left. */
     font-size: 13px;
 }
 
-/*
- * Short windows (small laptop screens, or a browser with a lot of toolbars):
- * tighten everything again so the whole form fits without scrolling inside
- * the popup. Only spacing changes, no field is removed.
- */
+/* short windows, like a small laptop or a browser with many toolbars:
+   tighten the spacing so the whole form still fits without scrolling.
+   only spacing changes, no field is removed. */
 @media (max-height: 760px) {
     .modal-head {
         padding: 12px 20px 8px;
@@ -421,8 +449,8 @@ align-items: center puts the card in the middle of the space that is left. */
     }
 }
 
-/* Really short windows: remove most of the spare spacing as well, so the
-   form still fits without a scrollbar. */
+/* really short windows: take out most of the spare spacing as well,
+   so the form still fits without a scrollbar. */
 @media (max-height: 600px) {
     .modal-head {
         padding: 10px 20px 6px;
@@ -456,14 +484,15 @@ align-items: center puts the card in the middle of the space that is left. */
 }
 
 
-/* ---------------- Delete confirmation page ---------------- */
+/* ---------------- delete account confirmation page ---------------- */
 
+/* white card in the middle of the page, with the account details on it. */
 .delete-card {
     max-width: 520px;
     margin: 0 auto;
     padding: 28px;
     background: #fff;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #e9eaee;
     border-radius: 16px;
     box-shadow: 0 20px 40px -28px rgba(15, 23, 42, 0.35);
 }
@@ -472,15 +501,15 @@ align-items: center puts the card in the middle of the space that is left. */
     margin: 0 0 10px;
     font-size: 17px;
     font-weight: 600;
-    color: #1f2937;
+    color: #0f172a;
 }
 
-/* Small two-column list of the account details. */
+/* the small two column list of the account details. */
 .delete-list {
     margin: 0 0 24px;
     padding: 14px 16px;
-    background: #f9fafb;
-    border: 1px solid #e5e7eb;
+    background: #f0fdf5;
+    border: 1px solid #e9eaee;
     border-radius: 8px;
     font-size: 13px;
 }
@@ -499,10 +528,11 @@ align-items: center puts the card in the middle of the space that is left. */
 
 .delete-list dd {
     margin: 0;
-    color: #111827;
+    color: #0f172a;
     overflow-wrap: anywhere;
 }
 
+/* the amber line that warns about what deleting does. */
 .delete-note {
     margin: 0 0 16px;
     font-size: 13px;
@@ -517,7 +547,7 @@ align-items: center puts the card in the middle of the space that is left. */
     gap: 8px;
 }
 
-/* Red version of the page button, used for the final confirm. */
+/* red version of the page button, used for the final confirm. */
 .btn-danger {
     color: #fff;
     background: #b91c1c;
@@ -530,6 +560,7 @@ align-items: center puts the card in the middle of the space that is left. */
 }
 
 
+/* tablet: hide the fourth column so the table still fits. */
 @media (max-width: 900px) {
     .data-table th:nth-child(4),
     .data-table td:nth-child(4) {
@@ -537,9 +568,9 @@ align-items: center puts the card in the middle of the space that is left. */
     }
 }
 
+/* phone: the popup is still centred, the card just scrolls inside itself.
+   only the side and bottom gaps shrink, the header offset stays measured. */
 @media (max-width: 640px) {
-    /* Still centred on a phone; the card just scrolls inside itself.
-       Only the side/bottom gaps shrink, the header offset stays measured. */
     .modal-overlay {
         padding: calc(var(--modal-top, 96px) + 12px) 14px 16px;
     }
@@ -552,6 +583,7 @@ align-items: center puts the card in the middle of the space that is left. */
         padding: 16px 14px 36px;
     }
 
+    /* hide columns 1 and 3 so the table still fits. */
     .data-table th:nth-child(1),
     .data-table td:nth-child(1),
     .data-table th:nth-child(3),

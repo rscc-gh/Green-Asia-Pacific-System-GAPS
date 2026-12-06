@@ -1,10 +1,21 @@
+/* this is the stylesheet for the my activities created page, where an admin or
+   a moderator sees the activities they made.
+   it styles the search row, the activities table, the status pills and the
+   small page buttons under the table.
+   every colour comes from the project set: green #23845b, deep green #196b48,
+   mint #c5f9d7, pale mint #f0fdf5 and #ecfdf2, ink #0f172a, body grey #4b5563,
+   muted grey #6b7280, border #e9eaee, white #ffffff.
+   #a0a6b4 is left out on purpose, 2.4:1 on white is too faint to read.
+   red and amber stay as they are, the set has no danger or warning colour. */
 
+/* page wrapper: space around the content and the pale mint background. */
 .page-main {
     padding: 22px 24px 48px;
-    background: #f5f6f8;
+    background: #f0fdf5;
 }
 
 
+/* title on the left, the create button on the right. */
 .page-head {
     display: flex;
     flex-wrap: wrap;
@@ -18,9 +29,10 @@
     margin: 0;
     font-size: 22px;
     font-weight: 600;
-    color: #1f2937;
+    color: #0f172a;
 }
 
+/* small grey line under the page title. */
 .page-sub {
     margin: 4px 0 0;
     font-size: 12.5px;
@@ -28,6 +40,7 @@
 }
 
 
+/* the shared look of every button on this page. */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -35,7 +48,7 @@
     padding: 9px 16px;
     font-family: inherit;
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1;
     border-radius: 8px;
     border: 1px solid transparent;
@@ -44,6 +57,7 @@
     white-space: nowrap;
 }
 
+/* the main green button, white text stays bold because 4.6:1 needs the weight. */
 .btn-primary {
     color: #fff;
     background: #23845b;
@@ -51,18 +65,19 @@
 }
 
 .btn-primary:hover {
-    background: #1d6f4c;
-    border-color: #1d6f4c;
+    background: #196b48;
+    border-color: #196b48;
 }
 
+/* the quiet version: white with a grey edge. */
 .btn-ghost {
-    color: #374151;
+    color: #4b5563;
     background: #fff;
-    border-color: #d1d5db;
+    border-color: #e9eaee;
 }
 
 .btn-ghost:hover {
-    background: #f9fafb;
+    background: #f0fdf5;
 }
 
 .btn i {
@@ -70,6 +85,7 @@
 }
 
 
+/* search box, the status dropdown and the reset button, all in one row. */
 .filter-row {
     display: flex;
     flex-wrap: wrap;
@@ -78,30 +94,33 @@
     margin-bottom: 16px;
 }
 
+/* the search box keeps the icon inside it, so it needs a relative box. */
 .filter-search {
     position: relative;
     flex: 1 1 240px;
     min-width: 0;
 }
 
+/* the magnifier icon sits on top of the input and lets clicks through. */
 .filter-search i {
     position: absolute;
     left: 12px;
     top: 50%;
     transform: translateY(-50%);
     font-size: 12.5px;
-    color: #9ca3af;
+    color: #6b7280;
     pointer-events: none;
 }
 
+/* extra left padding so the text starts after the icon. */
 .filter-search input {
     width: 100%;
     box-sizing: border-box;
     padding: 9px 12px 9px 34px;
     font-family: inherit;
     font-size: 13px;
-    color: #111827;
-    border: 1px solid #d1d5db;
+    color: #0f172a;
+    border: 1px solid #e9eaee;
     border-radius: 8px;
     background: #fff;
 }
@@ -110,34 +129,38 @@
     padding: 9px 12px;
     font-family: inherit;
     font-size: 13px;
-    color: #374151;
-    border: 1px solid #d1d5db;
+    color: #4b5563;
+    border: 1px solid #e9eaee;
     border-radius: 8px;
     background: #fff;
     cursor: pointer;
 }
 
+/* green ring while the field is in use, so you can see where you are typing. */
 .filter-search input:focus,
 .filter-row select:focus {
     outline: none;
     border-color: #23845b;
-    box-shadow: 0 0 0 3px rgba(35, 132, 91, 0.12);
+    box-shadow: 0 0 0 3px rgba(35, 132, 91, 0.18);
 }
 
 
+/* card around the table, it scrolls sideways on a small screen. */
 .table-card {
     background: #fff;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #e9eaee;
     border-radius: 12px;
     overflow-x: auto;
 }
 
+/* the table that lists the activities this person made. */
 .data-table {
     width: 100%;
     border-collapse: collapse;
     font-size: 13px;
 }
 
+/* table head: mint background and small upper case labels. */
 .data-table th {
     text-align: left;
     padding: 12px 16px;
@@ -145,29 +168,33 @@
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #374151;
-    background: #f3f4f6;
-    border-bottom: 1px solid #e5e7eb;
+    color: #4b5563;
+    background: #ecfdf2;
+    border-bottom: 1px solid #e9eaee;
     white-space: nowrap;
 }
 
+/* body cells, with a thin line between the rows. */
 .data-table td {
     padding: 12px 16px;
-    color: #374151;
+    color: #4b5563;
     vertical-align: middle;
-    border-bottom: 1px solid #f1f5f9;
+    border-bottom: 1px solid #e9eaee;
 }
 
+/* the last row does not need a line under it. */
 .data-table tbody tr:last-child td {
     border-bottom: none;
 }
 
 
+/* the activity name, a bit darker so it stands out in the row. */
 .cell-title {
     font-weight: 500;
-    color: #1f2937;
+    color: #0f172a;
 }
 
+/* the small round pill used for the status. */
 .badge {
     display: inline-block;
     padding: 3px 9px;
@@ -178,43 +205,49 @@
     white-space: nowrap;
 }
 
+/* open activities get the mint pill. */
 .badge-open {
-    color: #166534;
-    background: #dcfce7;
+    color: #196b48;
+    background: #c5f9d7;
 }
 
+/* closed activities get a plain grey pill. */
 .badge-closed {
     color: #4b5563;
-    background: #e5e7eb;
+    background: #e9eaee;
 }
 
+/* drafts are amber, because they are not live yet. */
 .badge-draft {
     color: #92400e;
     background: #fef3c7;
 }
 
 
+/* the edit and delete buttons sit next to each other in the action column. */
 .row-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
 }
 
+/* the small button used inside a table row. */
 .row-btn {
     padding: 5px 10px;
     font-family: inherit;
     font-size: 12px;
-    color: #374151;
-    background: #f9fafb;
-    border: 1px solid #d1d5db;
+    color: #4b5563;
+    background: #f0fdf5;
+    border: 1px solid #e9eaee;
     border-radius: 6px;
     cursor: pointer;
 }
 
 .row-btn:hover {
-    background: #f3f4f6;
+    background: #ecfdf2;
 }
 
+/* the red version, used for delete. */
 .row-btn-danger {
     color: #b91c1c;
     border-color: #fecaca;
@@ -226,13 +259,15 @@
 }
 
 
+/* shown in the table when there are no activities yet. */
 .table-placeholder td {
     padding: 36px 16px;
     text-align: center;
-    color: #9ca3af;
+    color: #6b7280;
 }
 
 
+/* the page number buttons under the table. */
 .pager {
     display: flex;
     justify-content: flex-end;
@@ -246,17 +281,18 @@
     padding: 0 8px;
     font-family: inherit;
     font-size: 12.5px;
-    color: #374151;
+    color: #4b5563;
     background: #fff;
-    border: 1px solid #d1d5db;
+    border: 1px solid #e9eaee;
     border-radius: 6px;
     cursor: pointer;
 }
 
 .pager-btn:hover {
-    background: #f9fafb;
+    background: #f0fdf5;
 }
 
+/* the page you are on gets the green fill. */
 .pager-btn.is-current {
     color: #fff;
     background: #23845b;
@@ -264,6 +300,7 @@
 }
 
 
+/* tablet: hide columns 4 and 5 so the table still fits. */
 @media (max-width: 900px) {
     .data-table th:nth-child(4),
     .data-table td:nth-child(4),
@@ -273,6 +310,7 @@
     }
 }
 
+/* phone: less padding, and hide columns 1 and 3 as well. */
 @media (max-width: 640px) {
     .page-main {
         padding: 16px 14px 36px;
