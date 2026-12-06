@@ -1,12 +1,12 @@
 <?php
-// If user allready logged in, skip the login page
+// alr logged in? then no point showing the login page again
 if (isset($_SESSION['user_id'])) {
     header('Location: /RWDD2507/public/?page=dashboard');
     exit;
 }
 
-// this is a 1 time error message set by actions/login.php
-$error = $_SESSION['login_error'] ?? '';
+// err msg left behind by actions/login.php, only shows once
+$err = $_SESSION['login_error'] ?? '';
 unset($_SESSION['login_error']);
 ?>
 <!DOCTYPE html>
@@ -32,31 +32,66 @@ unset($_SESSION['login_error']);
     ?>
 
     <!--Main Body-->
-    <main class="login-main">
+    <main class="login-page">
 
-        <!--Left side image (replace this div with img when got the real GAPS picture)-->
-        <div class="login-image" role="img" aria-label="Login illustration"></div>
+        <!--soft glow blobs, they sit behind the card-->
+        <span class="login-glow login-glow-one" aria-hidden="true"></span>
+        <span class="login-glow login-glow-two" aria-hidden="true"></span>
 
-        <!--Right side login block-->
-        <section class="login-card">
-            <p class="login-intro">Log in to continue helping our planet bit by bit</p>
+        <div class="login-stage">
 
-            <?php if ($error !== ''): ?>
-                <p class="login-error" role="alert"><?= htmlspecialchars($error) ?></p>
-            <?php endif; ?>
+            <!--1 floating white card. took out the old left picture box on purpose-->
+            <div class="login-card">
 
-            <form action="/RWDD2507/public/?page=loginprocess" method="post">
-                <label for="username">Username/Email</label>
-                <input type="text" id="username" name="username" required autofocus>
+                <span class="login-medallion" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 20A7 7 0 0 1 4 13C4 8 8 4 20 4c0 12-4 16-9 16Z" />
+                        <path d="M4 20c3-4 6-6 11-8" />
+                    </svg>
+                </span>
 
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password" required>
+                <div class="login-card-top">
+                    <span class="login-tag">Member access</span>
+                    <span class="login-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                </div>
 
-                <button type="submit">Login</button>
-            </form>
+                <h1>Welcome back</h1>
+                <p class="login-lead">Log in to pick up your green journey right where you left it.</p>
 
-            <a href="/RWDD2507/public/?page=signup" class="login-signup">New here? Sign Up</a>
-        </section>
+                <?php if ($err !== ''): ?>
+                    <p class="login-error" role="alert"><?= htmlspecialchars($err) ?></p>
+                <?php endif; ?>
+
+                <form class="login-form" action="/RWDD2507/public/?page=loginprocess" method="post">
+
+                    <div class="login-field">
+                        <label for="username">Username / Email</label>
+                        <input type="text" id="username" name="username" placeholder="Your username or email" required autofocus>
+                    </div>
+
+                    <div class="login-field">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Your password" required>
+                    </div>
+
+                    <button type="submit" class="login-submit">
+                        Login <span class="login-submit-arrow" aria-hidden="true">&rarr;</span>
+                    </button>
+
+                </form>
+
+                <p class="login-switch">New to GAPS? <a href="/RWDD2507/public/?page=signup">Create an account</a></p>
+
+            </div>
+
+            <ul class="login-notes">
+                <li>Complete green activities</li>
+                <li>Earn green points</li>
+                <li>Redeem rewards</li>
+            </ul>
+
+        </div>
 
     </main>
 

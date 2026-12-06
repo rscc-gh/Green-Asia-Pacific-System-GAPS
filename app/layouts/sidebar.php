@@ -41,14 +41,15 @@ if (isset($_SESSION['user_id']) && isset($_SESSION['user_role'])) {
 
         <!-- Main Navigation -->
         <nav class="sidebar-nav">
-            
+
             <?php for ($i = 0; $i < count($pageArray); $i++): ?>
                 <a href="/RWDD2507/public/?page=<?= $pageArray[$i] ?>" class="nav-link">
                     <?= $pageNameArray[$i] ?>
                 </a>
             <?php endfor; ?>
-            
+
             <a href="/RWDD2507/public/?page=badges" class="nav-link">Badges</a>
+            <a href="/RWDD2507/public/?page=goals" class="nav-link">Goals</a>
             <a href="/RWDD2507/public/?page=leaderboard" class="nav-link">Leaderboard</a>
         </nav>
 

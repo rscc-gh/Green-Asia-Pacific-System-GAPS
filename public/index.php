@@ -95,12 +95,28 @@
             require __DIR__ . '/../app/actions/login.php';
             break;
 
+        case 'signupprocess':
+            require __DIR__ . '/../app/actions/signup.php';
+            break;
+
         case 'badges':
             require __DIR__ . '/../app/views/user/badges.php';
             break;
 
+        case 'mybadges':
+            require __DIR__ . '/../app/views/user/mybadges.php';
+            break;
+
         case 'notifications':
             require __DIR__ . '/../app/views/user/notifications.php';
+            break;
+
+        case 'goals':
+            require __DIR__ . '/../app/views/user/goals.php';
+            break;
+
+        case 'readnotification':
+            require __DIR__ . '/../app/actions/readnotification.php';
             break;
 
         default:

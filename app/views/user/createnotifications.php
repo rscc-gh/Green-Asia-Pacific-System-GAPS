@@ -63,7 +63,7 @@ $announcements = mysqli_query($conn,
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create Announcements</title>
 
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/global.css">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/global.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/global.css') ?>">
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/user-header.css">
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/footer.css">
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/sidebar.css">
@@ -74,7 +74,7 @@ $announcements = mysqli_query($conn,
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/createnotifications.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-    <script src="/RWDD2507/public/assets/js/createnotifications.js" defer></script>
+    <script src="/RWDD2507/public/assets/js/createnotifications.js?v=<?= @filemtime(__DIR__ . '/../../../public/assets/js/createnotifications.js') ?>" defer></script>
 </head>
 
 <body>

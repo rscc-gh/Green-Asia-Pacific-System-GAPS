@@ -47,7 +47,7 @@ function showBadgeDetails(event, element) {
     // Determine badge requirement
     if (events > 0) {
 
-        requirement = `Participate in ${events} event${events > 1 ? "s" : ""} to earn this badge.`;
+        requirement = `Complete ${events} event${events > 1 ? "s" : ""} to earn this badge.`;
 
     }
     else if (goals > 0) {
