@@ -66,14 +66,14 @@ $sentOn = date('d M Y, g:i A', strtotime($announcement['date_sent']));
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Delete Announcement</title>
 
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/global.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/global.css') ?>">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/global.css">
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/user-header.css">
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/footer.css">
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/sidebar.css">
 
     <script src="/RWDD2507/public/assets/js/sidebar.js" defer></script>
 
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/createnotifications.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/createnotifications.css') ?>">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/createnotifications.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 

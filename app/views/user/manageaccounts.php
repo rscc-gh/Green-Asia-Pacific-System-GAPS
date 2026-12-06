@@ -78,7 +78,7 @@ $editOld = $formMode === 'update' ? $formOld : [];
     <script src="/RWDD2507/public/assets/js/sidebar.js" defer></script>
 
     <?php // ?v=<modified time> forces the browser to pick up a changed popup style. ?>
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/manageaccounts.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/manageaccounts.css') ?>">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/manageaccounts.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <script src="/RWDD2507/public/assets/js/manageaccounts.js?v=<?= @filemtime(__DIR__ . '/../../../public/assets/js/manageaccounts.js') ?>" defer></script>

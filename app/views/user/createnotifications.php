@@ -71,7 +71,7 @@ $announcements = mysqli_query($conn,
     <script src="/RWDD2507/public/assets/js/sidebar.js" defer></script>
 
     <?php // ?v=<modified time> forces the browser to fetch a changed style / script. ?>
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/createnotifications.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/createnotifications.css') ?>">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/createnotifications.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <script src="/RWDD2507/public/assets/js/createnotifications.js?v=<?= @filemtime(__DIR__ . '/../../../public/assets/js/createnotifications.js') ?>" defer></script>
