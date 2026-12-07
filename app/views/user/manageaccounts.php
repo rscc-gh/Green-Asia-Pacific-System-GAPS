@@ -1,64 +1,51 @@
 <?php
-// Database connection + timezone setup.
+// connects to the database and sets its timezone
 include __DIR__ . '/../../config/conn.php';
 
-/*
-|--------------------------------------------------------------------------
-| GUARD: only a logged-in admin may open this page
-|--------------------------------------------------------------------------
-| $_SESSION is filled by app/actions/login.php, and public/index.php
-| already starts the session before any page is loaded.
-*/
+// this page is only for an admin who is logged in, so the two checks below
+// send everyone else away before any data is loaded
 
-// No session user id = nobody is logged in, so send them to the login page.
+// no user id in the session means nobody is logged in, so go to login
 if (empty($_SESSION['user_id'])) {
     header('Location: /RWDD2507/public/?page=login');
     exit;
 }
 
-// The database stores roles in lowercase, so compare against 'admin'.
-// A member who types the URL straight in lands back on their dashboard.
+// roles are saved in lowercase, so a member who types this url straight in
+// just goes back to their dashboard
 if (($_SESSION['user_role'] ?? '') !== 'admin') {
     header('Location: /RWDD2507/public/?page=dashboard');
     exit;
 }
 
-/*
-|--------------------------------------------------------------------------
-| DATA: load every account
-|--------------------------------------------------------------------------
-| Only the columns the table and the Edit popup need.
-*/
+// this pulls every account with only the columns the table and the edit
+// popup need
 $result = mysqli_query($conn,
     "SELECT user_id, username, full_name, email, mob_num, user_role, status
      FROM users
      ORDER BY user_id ASC");
 
-// One-time message left behind by manageaccount.php (created / updated /
-// deleted, or an error), then removed so it does not show again on refresh.
+// the action file leaves a message here after a create, edit or delete, and
+// it is cleared right away so a refresh does not show it twice
 $msg = $_SESSION['account_msg'] ?? '';
 unset($_SESSION['account_msg']);
 
-/*
-|--------------------------------------------------------------------------
-| Reopening a popup after a rejected create / edit
-|--------------------------------------------------------------------------
-| manageaccount.php stores what was typed plus the errors, so the admin does
-| not have to fill the whole popup in again.
-*/
+// when a form comes back with errors the action file saves what was typed
+// plus the errors, so this reopens the same popup with them instead of an
+// empty one
 $form       = $_SESSION['account_form'] ?? null;
 unset($_SESSION['account_form']);
 
-$formMode   = $form['mode'] ?? '';       // 'create', 'update' or ''
+$formMode   = $form['mode'] ?? '';       // create, update or empty
 $formUserId = (int) ($form['user_id'] ?? 0);
 $formErrors = $form['errors'] ?? [];
 $formOld    = $form['old'] ?? [];
 
-// Values the users table accepts, used to build the dropdowns / selects.
+// the only roles and statuses the users table accepts, used to fill the dropdowns
 $roles    = ['admin', 'moderator', 'business', 'member'];
 $statuses = ['Active', 'Inactive', 'Banned'];
 
-// Values the Edit popup opens with when it has to show an error again.
+// the edit popup opens with these values when it has to show an error again
 $editOld = $formMode === 'update' ? $formOld : [];
 ?>
 
@@ -77,7 +64,7 @@ $editOld = $formMode === 'update' ? $formOld : [];
 
     <script src="/RWDD2507/public/assets/js/sidebar.js" defer></script>
 
-    <?php // ?v=<modified time> forces the browser to pick up a changed popup style. ?>
+    <?php // this page's own stylesheet and script, plus the icon font ?>
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/manageaccounts.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
@@ -107,18 +94,13 @@ $editOld = $formMode === 'update' ? $formOld : [];
                     <h2>Manage Accounts</h2>
                     <p class="page-sub">Admin &rsaquo; Manage Accounts</p>
 
-                    <?php // Result of the last create / edit / delete. ?>
+                    <?php // message from the last create, edit or delete ?>
                     <?php if ($msg !== ''): ?>
                         <p class="page-sub"><?= htmlspecialchars($msg) ?></p>
                     <?php endif; ?>
                 </div>
 
-                <?php
-                /*
-                 * Create Account opens the #createModal popup below instead of
-                 * going to another page, so it is a <button> and not a link.
-                 */
-                ?>
+                <?php // this opens the create popup below, so it is a button and not a link ?>
                 <button type="button" class="btn btn-primary" id="openCreate">
                     <i class="fa-solid fa-plus"></i>
                     Create Account
@@ -168,18 +150,18 @@ $editOld = $formMode === 'update' ? $formOld : [];
                     <tbody id="accountsBody">
                         <?php if (mysqli_num_rows($result) === 0): ?>
 
-                            <?php // Empty database: keep the placeholder row so the table is not blank. ?>
+                            <?php // no accounts yet, so the table says so instead of staying blank ?>
                             <tr class="table-placeholder">
                                 <td colspan="7">No accounts found.</td>
                             </tr>
 
                         <?php else: ?>
 
-                            <?php // One row per account, printed straight from the database. ?>
+                            <?php // one row per account, printed straight from the database ?>
                             <?php while ($row = mysqli_fetch_assoc($result)): ?>
                                 <?php
-                                // data-status / data-role are what manageaccounts.js
-                                // filters on, so they always hold the raw DB value.
+                                // data-status and data-role are what the script filters on,
+                                // so they hold the raw value from the database
                                 $status = $row['status'];
                                 ?>
                                 <tr class="data-row"
@@ -193,15 +175,10 @@ $editOld = $formMode === 'update' ? $formOld : [];
                                     <td><?= htmlspecialchars($status) ?></td>
                                     <td>
                                         <?php
-                                        /*
-                                         * Edit opens the #editModal popup. The row's current
-                                         * values travel in data-* attributes so the JavaScript
-                                         * can fill the form without asking the server again.
-                                         *
-                                         * Delete is a real link to its own confirmation page.
-                                         * PHP still checks the admin guard there, and the
-                                         * actual "deletion" only sets status to Inactive.
-                                         */
+                                        // edit fills the popup from the data-* values on the
+                                        // button, so nothing is fetched again. delete goes to its
+                                        // own confirmation page, and even there the account is
+                                        // only set to inactive, never removed
                                         ?>
                                         <div class="row-actions">
                                             <button type="button" class="row-btn js-edit"
@@ -222,7 +199,7 @@ $editOld = $formMode === 'update' ? $formOld : [];
 
                         <?php endif; ?>
 
-                        <?php // Free the result set now that all rows have been printed. ?>
+                        <?php // done with the rows, so free them ?>
                         <?php mysqli_free_result($result); ?>
                     </tbody>
                 </table>
@@ -234,13 +211,9 @@ $editOld = $formMode === 'update' ? $formOld : [];
 
 
     <?php
-    /*
-    |--------------------------------------------------------------------------
-    | POPUP 1: Create Account
-    |--------------------------------------------------------------------------
-    | A form that posts to the manageaccount action with action=create.
-    | "open" is added by PHP only when this exact popup has errors to show.
-    */
+    // popup 1: create an account. it posts to the manageaccount action with
+    // action=create, and "open" is added only when php has errors to show
+    // in this same popup
     ?>
     <div class="modal-overlay<?= $formMode === 'create' ? ' open' : '' ?>" id="createModal">
         <div class="modal" role="dialog" aria-modal="true" aria-labelledby="createTitle">
@@ -253,7 +226,7 @@ $editOld = $formMode === 'update' ? $formOld : [];
             <form method="post" action="/RWDD2507/public/?page=manageaccount" class="modal-form">
                 <input type="hidden" name="action" value="create">
 
-                <?php // Errors collected by manageaccount.php, one line each. ?>
+                <?php // the errors for this form, one per line ?>
                 <?php if ($formMode === 'create' && $formErrors): ?>
                     <ul class="form-errors">
                         <?php foreach ($formErrors as $error): ?>
@@ -332,13 +305,9 @@ $editOld = $formMode === 'update' ? $formOld : [];
 
 
     <?php
-    /*
-    |--------------------------------------------------------------------------
-    | POPUP 2: Edit Account
-    |--------------------------------------------------------------------------
-    | Same idea, action=update. JavaScript fills the fields from the row that
-    | was clicked; PHP pre-fills them only when a rejected edit comes back.
-    */
+    // popup 2: edit an account, action=update. the script fills the fields
+    // from the row that was clicked, and php only pre-fills them when a
+    // rejected edit comes back
     ?>
     <div class="modal-overlay<?= $formMode === 'update' ? ' open' : '' ?>" id="editModal">
         <div class="modal" role="dialog" aria-modal="true" aria-labelledby="editTitle">
@@ -351,7 +320,7 @@ $editOld = $formMode === 'update' ? $formOld : [];
             <form method="post" action="/RWDD2507/public/?page=manageaccount" class="modal-form">
                 <input type="hidden" name="action" value="update">
 
-                <?php // Which row is being edited; JavaScript rewrites this value. ?>
+                <?php // which row is being edited, the script rewrites this value ?>
                 <input type="hidden" name="user_id" value="<?= (int) ($editOld['user_id'] ?? 0) ?>">
 
                 <?php if ($formMode === 'update' && $formErrors): ?>

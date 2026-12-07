@@ -83,6 +83,21 @@
             require __DIR__ . '/../app/views/user/myrewardscreated.php';
             break;
 
+        // Moderation queue: posts with status = 'Flagged'.
+        case 'flaggedposts':
+            require __DIR__ . '/../app/views/user/flaggedposts.php';
+            break;
+
+        // Confirmation page opened by the Remove button on Flagged Posts.
+        case 'removepost':
+            require __DIR__ . '/../app/views/user/removepost.php';
+            break;
+
+        // Action route: receives the Approve / Remove forms from Flagged Posts.
+        case 'flaggedpost':
+            require __DIR__ . '/../app/actions/flaggedpost.php';
+            break;
+
         case 'community':
             require __DIR__ . '/../app/views/user/community.php';
             break;

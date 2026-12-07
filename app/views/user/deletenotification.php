@@ -1,35 +1,30 @@
 <?php
-/*
-|--------------------------------------------------------------------------
-| Delete Announcement (confirmation page)
-|--------------------------------------------------------------------------
-| Reached from the Delete button on Create Announcements:
-|   ?page=deletenotification&id=N
-|
-| Unlike an account, an announcement really is removed from the database,
-| but it is copied to every recipient, so this page shows what is about to
-| go before deleting all of those copies.
-*/
+// the confirmation page for deleting an announcement, opened from create
+// announcements.
+//
+// unlike an account, an announcement really is deleted, but it was copied to
+// every recipient, so this page shows what is about to go and how many copies
+// it has before deleting them all.
 
-// Database connection + timezone setup.
+// connects to the database and sets its timezone
 include __DIR__ . '/../../config/conn.php';
 
-// ---- Guard: must be logged in ---------------------------------------------
+// nobody is logged in, so send them to the login page
 if (empty($_SESSION['user_id'])) {
     header('Location: /RWDD2507/public/?page=login');
     exit;
 }
 
-// ---- Guard: admins only ----------------------------------------------------
+// admins only, so everyone else goes back to their dashboard
 if (($_SESSION['user_role'] ?? '') !== 'admin') {
     header('Location: /RWDD2507/public/?page=dashboard');
     exit;
 }
 
-// The id comes from the URL; (int) turns anything odd into 0.
+// the id comes from the url, and (int) turns anything odd into 0
 $id = (int) ($_GET['id'] ?? 0);
 
-// ---- Load the announcement behind that id ---------------------------------
+// loads the announcement behind that id
 $stmt = mysqli_prepare($conn,
     "SELECT content, date_sent FROM notifications WHERE notification_id = ? LIMIT 1");
 mysqli_stmt_bind_param($stmt, "i", $id);
@@ -37,17 +32,15 @@ mysqli_stmt_execute($stmt);
 $announcement = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 mysqli_stmt_close($stmt);
 
-// Unknown id: back to the list instead of showing a broken page.
+// unknown id, so back to the list instead of a broken page
 if (!$announcement) {
     $_SESSION['notify_msg'] = 'That announcement no longer exists.';
     header('Location: /RWDD2507/public/?page=createnotifications');
     exit;
 }
 
-/*
- * How many copies exist for this announcement. Copies share the same text and
- * send time, which is how the list groups them.
- */
+// counts the copies of this announcement. the copies share the same text and
+// send time, which is how the list groups them
 $countStmt = mysqli_prepare($conn,
     "SELECT COUNT(*) FROM notifications WHERE content = ? AND date_sent = ?");
 mysqli_stmt_bind_param($countStmt, "ss", $announcement['content'], $announcement['date_sent']);
@@ -105,7 +98,7 @@ $sentOn = date('d M Y, g:i A', strtotime($announcement['date_sent']));
 
                 <h3>Are you sure you want to delete this announcement?</h3>
 
-                <?php // The announcement itself, so the admin deletes the right one. ?>
+                <?php // the announcement itself, so the admin deletes the right one ?>
                 <dl class="delete-list">
                     <div>
                         <dt>ID</dt>
@@ -126,10 +119,8 @@ $sentOn = date('d M Y, g:i A', strtotime($announcement['date_sent']));
                 </dl>
 
                 <?php
-                /*
-                 * The button posts to the announcements action file. action=delete
-                 * removes every copy of the announcement and its read rows.
-                 */
+                // this posts to the announcements action file, and action=delete
+                // removes every copy of the announcement plus its read rows
                 ?>
                 <div class="delete-actions">
                     <form method="post" action="/RWDD2507/public/?page=createnotification">

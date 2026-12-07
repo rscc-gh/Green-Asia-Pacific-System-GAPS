@@ -1,50 +1,36 @@
 <?php
-/*
-|--------------------------------------------------------------------------
-| Create Announcements (admin)
-|--------------------------------------------------------------------------
-| The compose box + a list of the announcements already sent.
-|
-| Sending is handled by app/actions/createnotification.php (?page=createnotification),
-| which stores one notifications row per Active user plus a matching
-| notification_reads row ('Unread') that the header bell counts.
-*/
+// this page has the compose box and the list of announcements already sent.
+// sending is done by app/actions/createnotification.php, which saves one
+// notifications row per active user plus an unread notification_reads row,
+// and that unread row is what the bell in the header counts.
 
-// Database connection + timezone setup.
+// connects to the database and sets its timezone
 include __DIR__ . '/../../config/conn.php';
 
-// ---- Guard: must be logged in ---------------------------------------------
+// no user id in the session means nobody is logged in, so go to login
 if (empty($_SESSION['user_id'])) {
     header('Location: /RWDD2507/public/?page=login');
     exit;
 }
 
-// ---- Guard: admins only (roles are stored lowercase in the DB) ------------
+// admins only. roles are saved in lowercase, so everyone else goes back to
+// their dashboard
 if (($_SESSION['user_role'] ?? '') !== 'admin') {
     header('Location: /RWDD2507/public/?page=dashboard');
     exit;
 }
 
-/*
-|--------------------------------------------------------------------------
-| Messages left behind by the action file
-|--------------------------------------------------------------------------
-| Read once and then removed, so they do not show again after a refresh.
-*/
+// the action file leaves a message, an error and the typed text here. they
+// are read once and cleared, so a refresh does not show them again
 $msg      = $_SESSION['notify_msg'] ?? '';
 $formError = $_SESSION['notify_error'] ?? '';
 $oldText  = $_SESSION['notify_old'] ?? '';
 
 unset($_SESSION['notify_msg'], $_SESSION['notify_error'], $_SESSION['notify_old']);
 
-/*
-|--------------------------------------------------------------------------
-| The announcements already sent
-|--------------------------------------------------------------------------
-| There is one notifications row per recipient, so the copies of a single
-| announcement are grouped back together by their text and send time.
-| MIN(notification_id) gives the group an id that can be linked to.
-*/
+// every announcement ever sent. one announcement is saved as one row per
+// recipient, so the copies are grouped back by their text and send time,
+// and min(notification_id) gives the group an id the delete link can use
 $announcements = mysqli_query($conn,
     "SELECT MIN(notification_id) AS notification_id,
             content,
@@ -70,7 +56,7 @@ $announcements = mysqli_query($conn,
 
     <script src="/RWDD2507/public/assets/js/sidebar.js" defer></script>
 
-    <?php // ?v=<modified time> forces the browser to fetch a changed style / script. ?>
+    <?php // this page's own stylesheet and script, plus the icon font ?>
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/createnotifications.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
@@ -102,7 +88,7 @@ $announcements = mysqli_query($conn,
             </div>
 
 
-            <?php // Result of the last send / delete. ?>
+            <?php // message from the last send or delete ?>
             <?php if ($msg): ?>
                 <p class="notice notice-ok"><?= htmlspecialchars($msg) ?></p>
             <?php endif; ?>
@@ -113,11 +99,9 @@ $announcements = mysqli_query($conn,
 
 
             <?php
-            /*
-             * The form posts to the action file, which copies the announcement
-             * to every Active account. $oldText puts the admin's text back if
-             * the server rejected it.
-             */
+            // this form posts to the action file, which copies the text to every
+            // active account. $oldText puts the admin's words back if the server
+            // rejected them
             ?>
             <form class="compose-card" id="notifyForm" method="post"
                 action="/RWDD2507/public/?page=createnotification">
@@ -164,7 +148,7 @@ $announcements = mysqli_query($conn,
 
                         <?php if (mysqli_num_rows($announcements) === 0): ?>
 
-                            <?php // Nothing sent yet: keep the table readable. ?>
+                            <?php // nothing sent yet, so the table says so ?>
                             <tr class="table-placeholder">
                                 <td colspan="4">No announcements sent yet.</td>
                             </tr>
@@ -174,8 +158,7 @@ $announcements = mysqli_query($conn,
                             <?php while ($row = mysqli_fetch_assoc($announcements)): ?>
 
                                 <?php
-                                // The date goes through strtotime so it is shown
-                                // in the same friendly format as the other pages.
+                                // the date is reformatted so it reads like the other pages
                                 $sentOn = date('d M Y, g:i A', strtotime($row['date_sent']));
                                 ?>
 
@@ -184,7 +167,7 @@ $announcements = mysqli_query($conn,
 
                                     <td>
                                         <?= nl2br(htmlspecialchars($row['content'])) ?>
-                                        <?php // How many accounts received this copy. ?>
+                                        <?php // how many accounts got this copy ?>
                                         <span class="muted-note">
                                             <?= (int) $row['recipients'] ?> recipient<?= (int) $row['recipients'] === 1 ? '' : 's' ?>
                                         </span>
@@ -194,11 +177,9 @@ $announcements = mysqli_query($conn,
 
                                     <td>
                                         <?php
-                                        /*
-                                         * Deleting goes through its own confirmation
-                                         * page (same rule as Manage Accounts), so the
-                                         * button is a link, not a direct delete.
-                                         */
+                                        // delete opens its own confirmation page, the same
+                                        // rule as accounts, so this is a plain link and not a
+                                        // direct delete
                                         ?>
                                         <a class="row-btn"
                                             href="/RWDD2507/public/?page=deletenotification&amp;id=<?= (int) $row['notification_id'] ?>">

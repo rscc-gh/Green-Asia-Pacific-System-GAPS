@@ -1,53 +1,44 @@
 <?php
-/*
-|--------------------------------------------------------------------------
-| Create / edit / delete one account
-|--------------------------------------------------------------------------
-| Every form on Manage Accounts posts here (?page=manageaccount):
-|   action=create -> the "Create Account" popup
-|   action=update -> the "Edit Account" popup
-|   action=delete -> the Delete Account confirmation page
-|
-| Deleting an account NEVER removes the row from the database. The leader's
-| rule is that an account is only switched to status = 'Inactive', so its
-| posts, points and badges stay intact and login.php simply refuses it.
-|
-| Only an admin may run this, and only through a real form post.
-*/
+// every form on manage accounts posts here:
+//   action=create -> the create account popup
+//   action=update -> the edit account popup
+//   action=delete -> the delete account confirmation page
+//
+// deleting never removes the row. the leader's rule is that an account is
+// only switched to status 'Inactive', so its posts, points and badges stay
+// and login simply refuses it.
+//
+// only an admin may run this, and only through a real form post.
 
 require_once __DIR__ . '/../config/conn.php';
 
-// ---- Guard: form post only -------------------------------------------------
+// only a real form post is allowed here, so a plain link does nothing
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: /RWDD2507/public/?page=manageaccounts');
     exit;
 }
 
-// ---- Guard: must be logged in ---------------------------------------------
+// nobody is logged in, so send them to the login page
 if (empty($_SESSION['user_id'])) {
     header('Location: /RWDD2507/public/?page=login');
     exit;
 }
 
-// ---- Guard: admins only (roles are stored lowercase in the DB) ------------
+// admins only. roles are saved in lowercase, so everyone else goes back to
+// their dashboard
 if (($_SESSION['user_role'] ?? '') !== 'admin') {
     header('Location: /RWDD2507/public/?page=dashboard');
     exit;
 }
 
-// Values the users table accepts. Anything outside these lists is rejected.
+// the only roles and statuses the users table accepts, anything else is refused
 $roles    = ['admin', 'moderator', 'business', 'member'];
 $statuses = ['Active', 'Inactive', 'Banned'];
 
-/*
-|--------------------------------------------------------------------------
-| Small redirect helpers
-|--------------------------------------------------------------------------
-| Post/Redirect/Get: the browser always finishes on the list page, so a
-| refresh does not re-send the form.
-*/
+// these two send the browser back to the list page, so a refresh never sends
+// the same form twice
 
-// Back to the table with a plain success / info line.
+// back to the table with a plain message
 function backToList(string $msg): void
 {
     $_SESSION['account_msg'] = $msg;
@@ -55,7 +46,7 @@ function backToList(string $msg): void
     exit;
 }
 
-// Back to the table, but reopen the popup with the typed values + errors.
+// back to the table, but reopen the popup with what was typed and the errors
 function backToForm(string $mode, int $userId, array $errors, array $old): void
 {
     $_SESSION['account_form'] = [
@@ -70,12 +61,8 @@ function backToForm(string $mode, int $userId, array $errors, array $old): void
 
 $action = $_POST['action'] ?? '';
 
-/*
-|--------------------------------------------------------------------------
-| DELETE -> status = 'Inactive'
-|--------------------------------------------------------------------------
-| Sent by the confirm form on the Delete Account page.
-*/
+// delete only sets the status to inactive. this is what the confirm form on
+// the delete account page sends
 if ($action === 'delete') {
 
     $id = (int) ($_POST['user_id'] ?? 0);
@@ -84,12 +71,12 @@ if ($action === 'delete') {
         backToList('That account was not found.');
     }
 
-    // An admin must not lock themselves out of the system.
+    // an admin must not lock themselves out of the system
     if ($id === (int) $_SESSION['user_id']) {
         backToList('You cannot delete the account you are logged in with.');
     }
 
-    // Only the status column is touched - the row itself stays in the table.
+    // only the status column changes, the row itself stays in the table
     try {
         $stmt = mysqli_prepare($conn, "UPDATE users SET status = 'Inactive' WHERE user_id = ?");
         mysqli_stmt_bind_param($stmt, "i", $id);
@@ -105,19 +92,15 @@ if ($action === 'delete') {
         : 'That account was already inactive.');
 }
 
-// ---- Anything else has to be a create or an edit --------------------------
+// anything else has to be a create or an edit
 if ($action !== 'create' && $action !== 'update') {
     backToList('That request was not valid.');
 }
 
 $isCreate = ($action === 'create');
 
-/*
-|--------------------------------------------------------------------------
-| 1. Read and trim what the form sent
-|--------------------------------------------------------------------------
-| trim() removes stray spaces, (int) turns a missing id into 0.
-*/
+// reads what the form sent. trim() drops stray spaces and (int) turns a
+// missing id into 0
 $id       = $isCreate ? 0 : (int) ($_POST['user_id'] ?? 0);
 $username = trim($_POST['username'] ?? '');
 $fullName = trim($_POST['full_name'] ?? '');
@@ -127,7 +110,7 @@ $role     = $_POST['user_role'] ?? '';
 $status   = $_POST['status'] ?? '';
 $password = $_POST['password'] ?? '';
 
-// Keep the typed values so a rejected form can show them again.
+// keeps the typed values, so a rejected form can show them again
 $old = [
     'user_id'   => $id,
     'username'  => $username,
@@ -138,18 +121,13 @@ $old = [
     'status'    => $status,
 ];
 
-// Editing something that is not in the database makes no sense.
+// editing a row that is not in the database makes no sense
 if (!$isCreate && $id <= 0) {
     backToList('That account was not found.');
 }
 
-/*
-|--------------------------------------------------------------------------
-| 2. Validate every field
-|--------------------------------------------------------------------------
-| Every problem is collected, then shown together inside the popup. The
-| lengths match the column sizes in gaps_db.sql.
-*/
+// checks every field and collects all the problems, then shows them together
+// in the popup. the lengths match the column sizes in the database
 $errors = [];
 
 if ($username === '') {
@@ -184,8 +162,8 @@ if (!in_array($status, $statuses, true)) {
     $errors[] = 'Choose a valid status.';
 }
 
-// Password: always required when creating, optional when editing
-// (blank means "keep the current password").
+// a password is always needed for a new account, but when editing a blank
+// one means keep the current password
 if ($password !== '' || $isCreate) {
     if ($password === '') {
         $errors[] = 'Password is required for a new account.';
@@ -194,18 +172,13 @@ if ($password !== '' || $isCreate) {
     }
 }
 
-// An admin editing their own row must not deactivate or ban themselves.
+// an admin editing their own row must not deactivate or ban themselves
 if (!$isCreate && $id === (int) $_SESSION['user_id'] && $status !== 'Active') {
     $errors[] = 'You cannot deactivate the account you are logged in with.';
 }
 
-/*
-|--------------------------------------------------------------------------
-| 3. Uniqueness: username and email are one of a kind
-|--------------------------------------------------------------------------
-| user_id <> ? skips the account being edited, so saving a row without
-| changing its username is allowed.
-*/
+// a username and an email can only be used once. user_id <> ? skips the
+// account being edited, so saving a row without changing its username works
 try {
     $stmt = mysqli_prepare($conn,
         "SELECT user_id FROM users WHERE username = ? AND user_id <> ? LIMIT 1");
@@ -228,36 +201,28 @@ try {
     $errors[] = 'The account could not be checked. Please try again.';
 }
 
-// Something is wrong: go back and reopen the same popup with the values.
+// something is wrong, so go back and reopen the same popup with the values
 if ($errors) {
     backToForm($isCreate ? 'create' : 'update', $id, $errors, $old);
 }
 
-/*
-|--------------------------------------------------------------------------
-| 4. Save
-|--------------------------------------------------------------------------
-| ? placeholders are filled by bind_param, so the values can never be read
-| as SQL. An empty mobile number is stored as NULL.
-*/
+// saves the row. the ? placeholders are filled by bind_param, so the values
+// can never be read as sql, and an empty mobile number is saved as null
 $mobValue = ($mobNum === '') ? null : $mobNum;
 
 try {
     if ($isCreate) {
-        /*
-         * The password column is varchar(32), so a password_hash() value
-         * (about 60 chars) does not fit yet. New accounts therefore store
-         * the password the same way the seeded rows do; login.php accepts
-         * both forms. Widen the column to varchar(255) before switching
-         * this to password_hash().
-         */
+        // the password column is varchar(32) and a password_hash() value is
+        // about 60 characters, so it does not fit yet. new accounts save the
+        // password the way the seeded rows do, and login accepts both. widen
+        // the column to varchar(255) before switching to password_hash()
         $stmt = mysqli_prepare($conn,
             "INSERT INTO users (username, password, full_name, email, mob_num, user_role, status)
              VALUES (?, ?, ?, ?, ?, ?, ?)");
         mysqli_stmt_bind_param($stmt, "sssssss",
             $username, $password, $fullName, $email, $mobValue, $role, $status);
     } elseif ($password !== '') {
-        // Password was changed: save it together with the other columns.
+        // a new password was typed, so save it with the other columns
         $stmt = mysqli_prepare($conn,
             "UPDATE users
              SET username = ?, password = ?, full_name = ?, email = ?,
@@ -266,7 +231,7 @@ try {
         mysqli_stmt_bind_param($stmt, "sssssssi",
             $username, $password, $fullName, $email, $mobValue, $role, $status, $id);
     } else {
-        // Password left blank: keep the old one.
+        // password left blank, so keep the old one
         $stmt = mysqli_prepare($conn,
             "UPDATE users
              SET username = ?, full_name = ?, email = ?,
@@ -280,7 +245,7 @@ try {
     $changed = mysqli_stmt_affected_rows($stmt);
     mysqli_stmt_close($stmt);
 } catch (mysqli_sql_exception $e) {
-    // Usually a duplicate that slipped past the check above.
+    // usually a duplicate that slipped past the check above
     backToList('The account could not be saved. Please check the details and try again.');
 }
 

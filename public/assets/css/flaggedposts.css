@@ -1,0 +1,397 @@
+/* this is the stylesheet for the flagged posts page and for the remove post
+   confirmation page, which reuses the same file. the page is for the admin and
+   the moderator, so they can check a reported post and approve or remove it.
+   it styles the search row, the flagged posts table and the small delete card.
+   every colour comes from the project set: green #23845b, deep green #196b48,
+   mint #c5f9d7, pale mint #f0fdf5 and #ecfdf2, ink #0f172a, body grey #4b5563,
+   muted grey #6b7280, border #e9eaee, white #ffffff.
+   #a0a6b4 is not used, 2.4:1 on white is too faint.
+   red is kept for the remove action, the set has no danger colour. */
+
+/* page wrapper: space around the content and the pale mint background. */
+.page-main {
+    padding: 22px 24px 48px;
+    background: #f0fdf5;
+}
+
+
+/* title on the left, the note on the right. */
+.page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.page-head h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+/* small grey line under the page title. */
+.page-sub {
+    margin: 4px 0 0;
+    font-size: 12.5px;
+    color: #6b7280;
+}
+
+
+/* the shared look of every button on this page.
+   white on #23845b is 4.6:1, so the label stays bold. */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* the main green button. */
+.btn-primary {
+    color: #fff;
+    background: #23845b;
+    border-color: #23845b;
+}
+
+.btn-primary:hover {
+    background: #196b48;
+    border-color: #196b48;
+}
+
+/* the quiet version: white with a grey edge. */
+.btn-ghost {
+    color: #4b5563;
+    background: #fff;
+    border-color: #e9eaee;
+}
+
+.btn-ghost:hover {
+    background: #f0fdf5;
+}
+
+.btn i {
+    font-size: 12px;
+}
+
+
+/* the search box that hides posts which do not match. */
+.filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+/* the box keeps the icon inside it, so it needs a relative box. */
+.filter-search {
+    position: relative;
+    flex: 1 1 260px;
+    min-width: 0;
+}
+
+/* the magnifier icon sits on top of the input and lets clicks through. */
+.filter-search i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12.5px;
+    color: #6b7280;
+    pointer-events: none;
+}
+
+/* extra left padding so the text starts after the icon. */
+.filter-search input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 12px 9px 34px;
+    font-family: inherit;
+    font-size: 13px;
+    color: #0f172a;
+    border: 1px solid #e9eaee;
+    border-radius: 8px;
+    background: #fff;
+}
+
+/* green ring while the box is in use. */
+.filter-search input:focus {
+    outline: none;
+    border-color: #23845b;
+    box-shadow: 0 0 0 3px rgba(35, 132, 91, 0.18);
+}
+
+
+/* the line above the table, after an approve or a remove. */
+.notice {
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    font-size: 13px;
+    border: 1px solid;
+    border-radius: 8px;
+}
+
+/* green version for when it worked. */
+.notice-ok {
+    color: #196b48;
+    background: #f0fdf5;
+    border-color: #c5f9d7;
+}
+
+
+/* card around the table, it scrolls sideways on a small screen. */
+.table-card {
+    background: #fff;
+    border: 1px solid #e9eaee;
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+/* the table that lists the flagged posts. */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+/* table head: mint background and small upper case labels. */
+.data-table th {
+    text-align: left;
+    padding: 12px 16px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4b5563;
+    background: #ecfdf2;
+    border-bottom: 1px solid #e9eaee;
+    white-space: nowrap;
+}
+
+/* body cells, with a thin line between the rows. */
+.data-table td {
+    padding: 12px 16px;
+    color: #4b5563;
+    vertical-align: middle;
+    border-bottom: 1px solid #e9eaee;
+}
+
+/* the last row does not need a line under it. */
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* the author name, with the full name underneath. */
+.cell-title {
+    display: block;
+    font-weight: 500;
+    color: #0f172a;
+}
+
+.cell-sub {
+    display: block;
+    margin-top: 2px;
+    font-size: 11.5px;
+    color: #6b7280;
+}
+
+/* the post text is cut off after a few lines, so one long post cannot
+   stretch the whole table. */
+.cell-post {
+    max-width: 420px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+/* shown in the table when nothing is waiting. */
+.table-placeholder td {
+    padding: 36px 16px;
+    text-align: center;
+    color: #6b7280;
+}
+
+
+/* the small round pill used for the status. */
+.badge {
+    display: inline-block;
+    padding: 3px 9px;
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.5;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+/* flagged is the only status this page lists. */
+.badge-flagged {
+    color: #196b48;
+    background: #c5f9d7;
+}
+
+
+/* approve and remove sit next to each other in the action column. */
+.row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* the approve button sits inside a form, so reset the form's own box. */
+.row-actions form {
+    margin: 0;
+}
+
+/* the small button used inside a table row. */
+.row-btn {
+    display: inline-block;
+    padding: 5px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    color: #4b5563;
+    background: #f0fdf5;
+    border: 1px solid #e9eaee;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    line-height: 1.4;
+}
+
+.row-btn:hover {
+    background: #ecfdf2;
+}
+
+/* approve is the good result, so it uses the primary green. */
+.row-btn-approve {
+    color: #196b48;
+    border-color: #c5f9d7;
+    background: #f0fdf5;
+}
+
+.row-btn-approve:hover {
+    background: #c5f9d7;
+}
+
+/* remove is red, because it takes the post down. */
+.row-btn-danger {
+    color: #b91c1c;
+    border-color: #fecaca;
+    background: #fef2f2;
+}
+
+.row-btn-danger:hover {
+    background: #fee2e2;
+}
+
+
+/* ---------------- remove post confirmation page ---------------- */
+
+/* the white card that asks "are you sure". */
+.delete-card {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 28px;
+    background: #fff;
+    border: 1px solid #e9eaee;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px -28px rgba(15, 23, 42, 0.35);
+}
+
+.delete-card h3 {
+    margin: 0 0 10px;
+    font-size: 17px;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+/* the line that explains what removing the post does. */
+.delete-note {
+    margin: 0 0 16px;
+    font-size: 13px;
+    color: #4b5563;
+    line-height: 1.6;
+}
+
+/* the small two column list of the post details. */
+.delete-list {
+    margin: 0 0 24px;
+    padding: 14px 16px;
+    background: #f0fdf5;
+    border: 1px solid #e9eaee;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.delete-list > div {
+    display: flex;
+    gap: 12px;
+    padding: 4px 0;
+}
+
+.delete-list dt {
+    width: 90px;
+    flex-shrink: 0;
+    color: #6b7280;
+}
+
+.delete-list dd {
+    margin: 0;
+    color: #0f172a;
+    overflow-wrap: anywhere;
+}
+
+.delete-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* the red confirm button. */
+.btn-danger {
+    color: #fff;
+    background: #b91c1c;
+    border-color: #b91c1c;
+}
+
+.btn-danger:hover {
+    background: #991b1b;
+    border-color: #991b1b;
+}
+
+
+/* tablet: hide columns 1 and 4 so the table still fits. */
+@media (max-width: 900px) {
+    .data-table th:nth-child(1),
+    .data-table td:nth-child(1),
+    .data-table th:nth-child(4),
+    .data-table td:nth-child(4) {
+        display: none;
+    }
+}
+
+/* phone: less padding and a narrower post column. */
+@media (max-width: 640px) {
+    .page-main {
+        padding: 16px 14px 36px;
+    }
+
+    .cell-post {
+        max-width: 200px;
+    }
+}
