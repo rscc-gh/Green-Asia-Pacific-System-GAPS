@@ -1,5 +1,6 @@
 <?php
     require_once __DIR__ . '/../config/conn.php';
+    require_once __DIR__ . '/loginstreak.php';
 
     // only take real form posts. typing the url in directly just bounces u back
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -42,6 +43,14 @@
 
     if ($row['status'] !== 'Active') {
         bail('This account is not active. Contact an admin.');
+    }
+
+    // count today for their streak then send them to the dashboard
+    try {
+        addLoginDay($conn, $row['user_id']);
+    } catch (mysqli_sql_exception $e) {
+        // if the streak fails the login still has to go through
+        error_log('Login streak failed: ' . $e->getMessage());
     }
 
     // all good, new session id then remember who's logged in

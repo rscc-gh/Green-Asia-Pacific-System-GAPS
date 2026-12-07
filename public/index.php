@@ -38,6 +38,26 @@
         case 'activities':
             require __DIR__ . '/../app/views/user/activities.php';
             break;
+
+        case 'activity':
+            require __DIR__ . '/../app/actions/activity.php';
+            break;
+
+        case 'pendingactivities':
+            require __DIR__ . '/../app/views/user/pendingactivities.php';
+            break;
+
+        case 'pendingactivity':
+            require __DIR__ . '/../app/actions/pendingactivity.php';
+            break;
+
+        case 'pendingposts':
+            require __DIR__ . '/../app/views/user/pendingposts.php';
+            break;
+
+        case 'pendingpost':
+            require __DIR__ . '/../app/actions/pendingpost.php';
+            break;
         
         case 'rewards':
             require __DIR__ . '/../app/views/user/rewards.php';

@@ -11,6 +11,7 @@
 // only an admin may run this, and only through a real form post.
 
 require_once __DIR__ . '/../config/conn.php';
+require_once __DIR__ . '/loginstreak.php';
 
 // only a real form post is allowed here, so a plain link does nothing
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -210,6 +211,9 @@ if ($errors) {
 // can never be read as sql, and an empty mobile number is saved as null
 $mobValue = ($mobNum === '') ? null : $mobNum;
 
+// filled in below after a new account is made, used for its login_streak row
+$newId = 0;
+
 try {
     if ($isCreate) {
         // the password column is varchar(32) and a password_hash() value is
@@ -242,6 +246,11 @@ try {
     }
 
     mysqli_stmt_execute($stmt);
+    // grab the new id while the statement is still open
+    if ($isCreate) {
+        $newId = (int) mysqli_insert_id($conn);
+    }
+
     $changed = mysqli_stmt_affected_rows($stmt);
     mysqli_stmt_close($stmt);
 } catch (mysqli_sql_exception $e) {
@@ -250,6 +259,16 @@ try {
 }
 
 if ($isCreate) {
+    // admin made this account and isnt the one logging in, so the streak starts at 0 and login.php starts counting on their first real login
+    if ($newId > 0) {
+        try {
+            createLoginStreak($conn, $newId, false);
+        } catch (mysqli_sql_exception $e) {
+            // account is saved either way, login.php makes the row later
+            error_log('Login streak failed for user ' . $newId . ': ' . $e->getMessage());
+        }
+    }
+
     backToList('Account created.');
 }
 

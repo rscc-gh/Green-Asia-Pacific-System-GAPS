@@ -1,6 +1,7 @@
 <?php
     // handles the signup form + creating the account
     require_once __DIR__ . '/../config/conn.php';
+    require_once __DIR__ . '/loginstreak.php';
 
     // only real form posts pls, else back to the form
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -96,6 +97,14 @@
 
     $newId = mysqli_insert_id($conn);
     mysqli_stmt_close($q);
+
+    // they get logged in right away so today is already day 1 for them
+    try {
+        createLoginStreak($conn, $newId, true);
+    } catch (mysqli_sql_exception $e) {
+        // account is already saved so dont block signup if the streak fails
+        error_log('Login streak failed: ' . $e->getMessage());
+    }
 
     // log them in right away with a fresh session
     session_regenerate_id(true);

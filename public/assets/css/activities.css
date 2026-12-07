@@ -1,0 +1,666 @@
+/* activities page, white cards on the light grey like the other admin pages but with the green from login/signup */
+
+.page-main {
+    padding: 26px 28px 54px;
+    background: #f5f6f8;
+}
+
+/* ---------- heading row ---------- */
+.activities-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.activities-head h2 {
+    margin: 0;
+    font-size: 26px;
+    letter-spacing: -0.01em;
+    color: #0e3b25;
+}
+
+.page-sub {
+    margin: 5px 0 0;
+    font-size: 12.5px;
+    color: #6b7280;
+}
+
+/* ---------- buttons, same green as the login button ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.btn i {
+    font-size: 12px;
+}
+
+.btn-primary {
+    color: #ffffff;
+    background: linear-gradient(135deg, #2d9c6c 0%, #1c7550 100%);
+    box-shadow: 0 12px 24px -14px rgba(28, 117, 80, 0.95);
+}
+
+.btn-primary:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+}
+
+.btn-ghost {
+    color: #166a47;
+    background: #ffffff;
+    border-color: #dfeae4;
+}
+
+.btn-ghost:hover {
+    background: #f4faf7;
+    border-color: #bfe3d0;
+}
+
+.btn-sm {
+    padding: 9px 14px;
+    font-size: 12.5px;
+    border-radius: 8px;
+}
+
+.btn-full {
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px 18px;
+    font-size: 14.5px;
+    font-weight: 700;
+}
+
+.btn-quiet {
+    color: #6b7280;
+    background: #ffffff;
+    border-color: #e5e7eb;
+    font-size: 12px;
+    padding: 7px 14px;
+}
+
+.btn-quiet:hover {
+    background: #f9fafb;
+    color: #374151;
+}
+
+.btn-danger {
+    color: #b91c1c;
+    background: #ffffff;
+    border-color: #fecaca;
+}
+
+.btn-danger:hover {
+    background: #fef2f2;
+}
+
+.btn.is-done {
+    color: #6b7280;
+    background: #f3f4f6;
+    border: 1px dashed #d1d5db;
+    cursor: default;
+}
+
+.btn.is-done i {
+    color: #23845b;
+}
+
+/* ---------- flash message ---------- */
+.activity-flash {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    font-size: 13.5px;
+}
+
+.activity-flash.is-ok {
+    border: 1px solid #d1fae5;
+    border-left: 4px solid #23845b;
+    background: #e8f8ef;
+    color: #166a47;
+}
+
+.activity-flash.is-bad {
+    border: 1px solid #fecaca;
+    border-left: 4px solid #b91c1c;
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+/* ---------- green intro strip ---------- */
+.activity-strip {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    margin-bottom: 20px;
+    padding: 24px 26px;
+    overflow: hidden;
+    border-radius: 16px;
+    background:
+        radial-gradient(620px 300px at 8% 0%, #1f7d55 0%, rgba(31, 125, 85, 0) 62%),
+        linear-gradient(135deg, #0e3b25 0%, #196b48 100%);
+    color: #ffffff;
+}
+
+/* faint dots so the green isnt a flat block, same trick as the login card */
+.activity-strip::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    background-size: 22px 22px;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.activity-strip>* {
+    position: relative;
+    z-index: 1;
+}
+
+.strip-tag {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(167, 243, 208, 0.18);
+    color: #a7f3d0;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.strip-text h3 {
+    margin: 12px 0 8px;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+}
+
+.strip-text p {
+    margin: 0;
+    max-width: 420px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.strip-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.strip-stat {
+    min-width: 96px;
+    padding: 12px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.strip-stat strong {
+    display: block;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.strip-stat span {
+    font-size: 10.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* ---------- search + sort ---------- */
+.filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.filter-search {
+    position: relative;
+    flex: 1 1 260px;
+    min-width: 0;
+}
+
+.filter-search i {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    transform: translateY(-50%);
+    font-size: 12.5px;
+    color: #9ca3af;
+    pointer-events: none;
+}
+
+.filter-search input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 14px 11px 36px;
+    font-family: inherit;
+    font-size: 13.5px;
+    color: #111827;
+    background: #ffffff;
+    border: 1px solid #dfeae4;
+    border-radius: 10px;
+}
+
+.filter-row select {
+    padding: 11px 14px;
+    font-family: inherit;
+    font-size: 13.5px;
+    color: #374151;
+    background: #ffffff;
+    border: 1px solid #dfeae4;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.filter-search input:focus,
+.filter-row select:focus {
+    outline: none;
+    border-color: #23845b;
+    box-shadow: 0 0 0 4px rgba(35, 132, 91, 0.13);
+}
+
+/* ---------- activity cards ---------- */
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.activity-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 20px;
+    background: #ffffff;
+    border: 1px solid #e6ece8;
+    border-radius: 14px;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+/* hidden is used by the search box, needed here because display flex would beat the browser default */
+.activity-card[hidden] {
+    display: none;
+}
+
+.activity-card:hover {
+    border-color: #bfe3d0;
+    box-shadow: 0 16px 32px -24px rgba(14, 59, 37, 0.6);
+    transform: translateY(-1px);
+}
+
+.activity-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 58px;
+    height: 58px;
+    border-radius: 14px;
+    background: linear-gradient(140deg, #e8f8ef 0%, #d1fae5 100%);
+    color: #23845b;
+    font-size: 22px;
+}
+
+.activity-body {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.activity-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.activity-top h3 {
+    margin: 0;
+    font-size: 17px;
+    color: #0e3b25;
+    overflow-wrap: anywhere;
+}
+
+/* ongoing / upcoming / closed pills */
+.state {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.6;
+    white-space: nowrap;
+}
+
+.state.is-ongoing {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.state.is-upcoming {
+    color: #166a47;
+    background: #e8f8ef;
+}
+
+.state.is-closed {
+    color: #4b5563;
+    background: #e5e7eb;
+}
+
+.activity-organiser {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.activity-organiser span {
+    color: #9aa8a1;
+}
+
+.activity-desc {
+    margin: 9px 0 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #4b5563;
+}
+
+.activity-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px 18px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 12.5px;
+    color: #4b5563;
+}
+
+.activity-meta i {
+    margin-right: 7px;
+    font-size: 11px;
+    color: #23845b;
+}
+
+/* buttons on the right of every card */
+.activity-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    flex-shrink: 0;
+    width: 118px;
+}
+
+.activity-actions form {
+    margin: 0;
+    display: flex;
+}
+
+.activity-actions form .btn {
+    width: 100%;
+}
+
+/* ---------- empty state ---------- */
+.activity-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 54px 20px;
+    background: #ffffff;
+    border: 1px dashed #d1d5db;
+    border-radius: 14px;
+    text-align: center;
+    color: #9ca3af;
+    font-size: 13.5px;
+}
+
+.activity-empty i {
+    font-size: 26px;
+    color: #cbd5d1;
+}
+
+.activity-empty[hidden] {
+    display: none;
+}
+
+/* ---------- details popup ---------- */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(6, 24, 16, 0.55);
+}
+
+.modal-overlay.open {
+    display: flex;
+}
+
+.modal {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 26px 26px 24px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 30px 60px -30px rgba(3, 20, 12, 0.7);
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    border: none;
+    background: none;
+    font-size: 1.7rem;
+    line-height: 1;
+    color: #6b7280;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    color: #111827;
+}
+
+.modal h3 {
+    margin: 12px 0 6px;
+    font-size: 21px;
+    color: #0e3b25;
+    overflow-wrap: anywhere;
+}
+
+.detail-tag {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: #e8f8ef;
+    color: #166a47;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.detail-organiser {
+    margin: 0 0 14px;
+    font-size: 12.5px;
+    color: #6b7280;
+}
+
+.detail-content {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #4b5563;
+}
+
+.detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin: 18px 0 0;
+    padding: 16px 0 0;
+    border-top: 1px dashed #e2ebe6;
+    list-style: none;
+    font-size: 12.5px;
+    color: #4b5563;
+}
+
+.detail-meta i {
+    margin-right: 7px;
+    font-size: 11px;
+    color: #23845b;
+}
+
+/* ---------- create popup ---------- */
+.create-hint {
+    margin: 0 0 4px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #5f6f67;
+}
+
+.create-form label {
+    display: block;
+    margin: 16px 0 7px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: #4b6357;
+}
+
+.create-form input,
+.create-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #111827;
+    background: #f4faf7;
+    border: 1px solid #dfeae4;
+    border-radius: 10px;
+    resize: vertical;
+}
+
+.create-form input::placeholder,
+.create-form textarea::placeholder {
+    color: #9aa8a1;
+}
+
+.create-form input:focus,
+.create-form textarea:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: #23845b;
+    box-shadow: 0 0 0 4px rgba(35, 132, 91, 0.13);
+}
+
+.create-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 14px;
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 860px) {
+    .activity-card {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+
+    .activity-body {
+        flex: 1 1 240px;
+    }
+
+    .activity-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        width: 100%;
+        gap: 8px;
+    }
+
+    .activity-actions form {
+        flex: 0 1 auto;
+    }
+
+    .activity-actions form .btn {
+        width: auto;
+    }
+}
+
+@media (max-width: 640px) {
+    .page-main {
+        padding: 18px 14px 40px;
+    }
+
+    .activities-head h2 {
+        font-size: 22px;
+    }
+
+    .activity-strip {
+        padding: 20px 18px;
+        border-radius: 14px;
+    }
+
+    .strip-text h3 {
+        font-size: 19px;
+    }
+
+    .strip-stat {
+        flex: 1 1 auto;
+        min-width: 84px;
+        padding: 10px 12px;
+    }
+
+    .activity-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        font-size: 18px;
+    }
+
+    .modal {
+        padding: 22px 18px 20px;
+    }
+
+    .create-pair {
+        grid-template-columns: 1fr;
+    }
+}
