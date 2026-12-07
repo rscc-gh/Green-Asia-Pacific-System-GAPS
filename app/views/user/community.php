@@ -1,5 +1,158 @@
 <?php
 include __DIR__ . '/../../config/conn.php';
+
+// must be logged in
+if (!isset($_SESSION['user_id'])) {
+    header('Location: /RWDD2507/public/?page=login');
+    exit;
+}
+
+$userId = (int) $_SESSION['user_id'];
+$userRole = $_SESSION['user_role'];
+$fullName = $_SESSION['full_name'];
+
+$error = '';
+
+// return 0 if the query fails so the page still loads
+function countRows($conn, $sql)
+{
+    $result = mysqli_query($conn, $sql);
+
+    if (!$result) {
+        return 0;
+    }
+
+    $row = mysqli_fetch_row($result);
+
+    return (int) $row[0];
+}
+
+// sort options, only these are allowed
+$sort = $_GET['sort'] ?? 'newest';
+
+if ($sort === 'oldest') {
+    $orderBy = 'p.post_id ASC';
+} elseif ($sort === 'comments') {
+    $orderBy = 'comment_count DESC, p.post_id DESC';
+} else {
+    $sort = 'newest';
+    $orderBy = 'p.post_id DESC';
+}
+
+// handle post / comment submit
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $action = $_POST['action'] ?? '';
+
+    if ($action === 'post') {
+
+        $content = trim($_POST['content'] ?? '');
+        $upload = $_FILES['post_image'] ?? null;
+
+        if (!$upload || $upload['name'] === '' || $upload['error'] === UPLOAD_ERR_NO_FILE) {
+            $error = 'Choose a photo for your post.';
+        } elseif ($upload['error'] !== UPLOAD_ERR_OK) {
+            $error = 'The photo did not upload. Please try again.';
+        } elseif ($upload['size'] > 2 * 1024 * 1024) {
+            $error = 'The photo must be 2MB or smaller.';
+        } else {
+            // jpeg and png only
+            $info = @getimagesize($upload['tmp_name']);
+            $mime = $info['mime'] ?? '';
+            $types = ['image/jpeg' => 'jpg', 'image/png' => 'png'];
+
+            if (!isset($types[$mime])) {
+                $error = 'Only JPEG or PNG photos are allowed.';
+            } elseif (strlen($content) > 255) {
+                $error = 'Your caption is too long, keep it under 255 characters.';
+            } else {
+                $fileName = uniqid('post_') . '.' . $types[$mime];
+                $folder = __DIR__ . '/../../../public/uploads/posts/';
+
+                // make the folder if it isnt there yet
+                if (!is_dir($folder)) {
+                    mkdir($folder, 0777, true);
+                }
+
+                if (move_uploaded_file($upload['tmp_name'], $folder . $fileName)) {
+                    $insert = mysqli_prepare($conn,
+                        "INSERT INTO posts (user_id, image_path, content, date_created, status)
+                         VALUES (?, ?, ?, NOW(), 'Pending')");
+                    mysqli_stmt_bind_param($insert, "iss", $userId, $fileName, $content);
+
+                    if (mysqli_stmt_execute($insert)) {
+                        mysqli_stmt_close($insert);
+                        header('Location: /RWDD2507/public/?page=community&sort=' . $sort);
+                        exit;
+                    }
+
+                    mysqli_stmt_close($insert);
+                    $error = 'Your post could not be saved. Please try again.';
+                } else {
+                    $error = 'The photo could not be saved on the server.';
+                }
+            }
+        }
+    }
+
+    if ($action === 'comment') {
+
+        $postId = (int) ($_POST['post_id'] ?? 0);
+        $content = trim($_POST['comment'] ?? '');
+
+        if ($content === '') {
+            $error = 'Write something before sending your comment.';
+        } elseif (strlen($content) > 255) {
+            $error = 'Your comment is too long, keep it under 255 characters.';
+        } else {
+            $exists = mysqli_query($conn, "SELECT post_id FROM posts WHERE post_id = $postId");
+
+            if (!mysqli_fetch_row($exists)) {
+                $error = 'That post no longer exists.';
+            } else {
+                $insert = mysqli_prepare($conn,
+                    "INSERT INTO comments (user_id, post_id, content, date_created, status)
+                     VALUES (?, ?, ?, NOW(), 'Active')");
+                mysqli_stmt_bind_param($insert, "iis", $userId, $postId, $content);
+
+                if (mysqli_stmt_execute($insert)) {
+                    mysqli_stmt_close($insert);
+                    header('Location: /RWDD2507/public/?page=community&sort=' . $sort);
+                    exit;
+                }
+
+                mysqli_stmt_close($insert);
+                $error = 'Your comment could not be saved. Please try again.';
+            }
+        }
+    }
+}
+
+// approved posts, plus your own pending ones
+$feedQuery = "SELECT p.post_id, p.content, p.image_path, p.date_created, p.status,
+        u.full_name, u.user_role,
+        (SELECT COUNT(*) FROM comments c WHERE c.post_id = p.post_id AND c.status = 'Active') AS comment_count
+    FROM posts p
+    JOIN users u ON p.user_id = u.user_id
+    WHERE p.status = 'Active' OR p.user_id = $userId
+    ORDER BY $orderBy";
+
+$feed = mysqli_query($conn, $feedQuery);
+
+// counts for the side column
+$totalPosts = countRows($conn, "SELECT COUNT(*) FROM posts WHERE status = 'Active'");
+$waitingPosts = countRows($conn, "SELECT COUNT(*) FROM posts WHERE status <> 'Active'");
+$myPosts = countRows($conn, "SELECT COUNT(*) FROM posts WHERE user_id = $userId");
+$myComments = countRows($conn, "SELECT COUNT(*) FROM comments WHERE user_id = $userId AND status = 'Active'");
+
+// role names to show on the page
+$roleNames = [
+    'admin' => 'Admin',
+    'moderator' => 'Moderator',
+    'business' => 'Business Partner',
+    'member' => 'Member'
+];
+
 ?>
 
 <!DOCTYPE html>
@@ -16,6 +169,8 @@ include __DIR__ . '/../../config/conn.php';
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/sidebar.css">
 
     <script src="/RWDD2507/public/assets/js/sidebar.js" defer></script>
+
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/community.css">
 </head>
 
 <body>
@@ -25,7 +180,7 @@ include __DIR__ . '/../../config/conn.php';
     include __DIR__ . '/../../layouts/user-header.php';
     ?>
 
-    <!-- Main Layout + Sidebar -->
+    <!-- Main Layout/ Sidebar -->
     <div class="main-layout">
 
         <!-- Sidebar -->
@@ -34,18 +189,237 @@ include __DIR__ . '/../../config/conn.php';
         ?>
 
         <!-- Main Body -->
-        <main>
-            <h>You can scroll down!</h>
-            <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
-            <h>You can scroll down!</h>
-            <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
-            <h>You can scroll down!</h>
-            <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
-            <h>You can scroll down!</h>
-            <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
-            <h>You can scroll down!</h>
-            <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
-            <h>You can scroll down!</h>
+        <main class="community-page">
+
+            <!-- Page Head -->
+            <div class="community-head">
+
+                <div>
+                    <h2>Community Posts</h2>
+                    <p class="community-sub">Photos and updates shared by members and business partners.</p>
+                </div>
+
+                <form method="GET" action="/RWDD2507/public/" class="community-sort">
+
+                    <input type="hidden" name="page" value="community">
+
+                    <label for="sort">Sort by</label>
+
+                    <select name="sort" id="sort">
+                        <option value="newest" <?= $sort === 'newest' ? 'selected' : '' ?>>Newest first</option>
+                        <option value="oldest" <?= $sort === 'oldest' ? 'selected' : '' ?>>Oldest first</option>
+                        <option value="comments" <?= $sort === 'comments' ? 'selected' : '' ?>>Most comments</option>
+                    </select>
+
+                    <button type="submit">Apply</button>
+
+                </form>
+
+            </div>
+
+            <?php if ($error !== ''): ?>
+                <p class="community-error"><?= htmlspecialchars($error) ?></p>
+            <?php endif; ?>
+
+            <div class="community-layout">
+
+                <div class="community-feed">
+
+                    <!-- New Post -->
+                    <form class="post-form" method="POST"
+                        action="/RWDD2507/public/?page=community&amp;sort=<?= $sort ?>"
+                        enctype="multipart/form-data">
+
+                        <input type="hidden" name="action" value="post">
+
+                        <h3>Share something</h3>
+
+                        <p class="post-form-hint">
+                            Your post is sent to a moderator for approval before it appears for everyone else.
+                        </p>
+
+                        <label class="post-form-label" for="post_image">Photo (JPEG or PNG, up to 2MB)</label>
+                        <input type="file" name="post_image" id="post_image" accept="image/jpeg,image/png" required>
+
+                        <label class="post-form-label" for="content">Caption</label>
+                        <textarea name="content" id="content" rows="3" maxlength="255"
+                            placeholder="Say something..."></textarea>
+
+                        <button type="submit" class="post-form-button">Post</button>
+
+                    </form>
+
+                    <!-- Posts -->
+                    <?php if ($feed && mysqli_num_rows($feed) > 0): ?>
+
+                        <div class="post-list">
+
+                            <?php while ($post = mysqli_fetch_assoc($feed)): ?>
+
+                                <?php
+                                $postId = (int) $post['post_id'];
+                                $imageFile = __DIR__ . '/../../../public/uploads/posts/' . $post['image_path'];
+                                ?>
+
+                                <div class="post-card">
+
+                                    <div class="post-head">
+
+                                        <div class="post-avatar">
+                                            <?= htmlspecialchars(strtoupper(substr($post['full_name'], 0, 1))) ?>
+                                        </div>
+
+                                        <div class="post-identity">
+                                            <p class="post-author"><?= htmlspecialchars($post['full_name']) ?></p>
+                                            <p class="post-meta">
+                                                <?= htmlspecialchars($roleNames[$post['user_role']] ?? 'Member') ?>
+                                                &middot;
+                                                <?= date('d M Y', strtotime($post['date_created'])) ?>
+                                            </p>
+                                        </div>
+
+                                        <?php if ($post['status'] !== 'Active'): ?>
+                                            <span class="post-status">Waiting for approval</span>
+                                        <?php endif; ?>
+
+                                    </div>
+
+                                    <p class="post-text">
+                                        <?= $post['content'] !== '' ? htmlspecialchars($post['content']) : 'Shared a photo with the community.' ?>
+                                    </p>
+
+                                    <?php if (file_exists($imageFile)): ?>
+                                        <img class="post-media"
+                                            src="/RWDD2507/public/uploads/posts/<?= htmlspecialchars($post['image_path']) ?>"
+                                            alt="Photo shared by <?= htmlspecialchars($post['full_name']) ?>">
+                                    <?php else: ?>
+                                        <div class="post-media post-media-empty"><span>Photo</span></div>
+                                    <?php endif; ?>
+
+                                    <div class="post-foot">
+                                        <span><?= (int) $post['comment_count'] ?> comment<?= (int) $post['comment_count'] === 1 ? '' : 's' ?></span>
+                                    </div>
+
+                                    <div class="post-comments">
+
+                                        <?php
+                                        $commentQuery = "SELECT c.content, c.date_created, u.full_name
+                                            FROM comments c JOIN users u ON c.user_id = u.user_id
+                                            WHERE c.post_id = $postId AND c.status = 'Active'
+                                            ORDER BY c.comment_id ASC";
+                                        $commentResult = mysqli_query($conn, $commentQuery);
+                                        ?>
+
+                                        <?php if ($commentResult && mysqli_num_rows($commentResult) > 0): ?>
+
+                                            <div class="comment-list">
+
+                                                <?php while ($comment = mysqli_fetch_assoc($commentResult)): ?>
+                                                    <p class="comment">
+                                                        <strong><?= htmlspecialchars($comment['full_name']) ?></strong>
+                                                        <span class="comment-text"><?= htmlspecialchars($comment['content']) ?></span>
+                                                    </p>
+                                                <?php endwhile; ?>
+
+                                            </div>
+
+                                        <?php else: ?>
+
+                                            <p class="comment-empty">No comments yet.</p>
+
+                                        <?php endif; ?>
+
+                                        <form class="comment-form" method="POST"
+                                            action="/RWDD2507/public/?page=community&amp;sort=<?= $sort ?>">
+
+                                            <input type="hidden" name="action" value="comment">
+                                            <input type="hidden" name="post_id" value="<?= $postId ?>">
+
+                                            <input type="text" name="comment" maxlength="255"
+                                                placeholder="Write a comment" required>
+
+                                            <button type="submit">Send</button>
+
+                                        </form>
+
+                                    </div>
+
+                                </div>
+
+                            <?php endwhile; ?>
+
+                        </div>
+
+                    <?php else: ?>
+
+                        <p class="post-empty">No posts yet. Be the first to share something with the community.</p>
+
+                    <?php endif; ?>
+
+                </div>
+
+                <!-- Side Column -->
+                <aside class="community-side">
+
+                    <!-- At a glance -->
+                    <section class="side-card">
+
+                        <h3 class="side-title">Community at a glance</h3>
+
+                        <p class="side-stat">
+                            <span>Approved posts</span>
+                            <strong><?= $totalPosts ?></strong>
+                        </p>
+
+                        <p class="side-stat">
+                            <span>Waiting for approval</span>
+                            <strong><?= $waitingPosts ?></strong>
+                        </p>
+
+                        <p class="side-stat">
+                            <span>Your posts</span>
+                            <strong><?= $myPosts ?></strong>
+                        </p>
+
+                        <p class="side-stat">
+                            <span>Your comments</span>
+                            <strong><?= $myComments ?></strong>
+                        </p>
+
+                    </section>
+
+                    <!-- Posting rules -->
+                    <section class="side-card">
+
+                        <h3 class="side-title">How posting works</h3>
+
+                        <p class="side-text">
+                            Every post needs a photo. Your caption is optional but helps other members
+                            understand what you shared.
+                        </p>
+
+                        <p class="side-text">
+                            Posts and Comments are checked with a moderator before they publish for everyone else.
+
+                        </p>
+
+                    </section>
+
+                    <!-- Quick links -->
+                    <section class="side-card">
+
+                        <h3 class="side-title">Quick links</h3>
+
+                        <a href="/RWDD2507/public/?page=activities" class="side-link">Activities</a>
+                        <a href="/RWDD2507/public/?page=rewards" class="side-link">Rewards</a>
+                        <a href="/RWDD2507/public/?page=myprofile" class="side-link">My Profile</a>
+
+                    </section>
+
+                </aside>
+
+            </div>
+
         </main>
 
     </div>

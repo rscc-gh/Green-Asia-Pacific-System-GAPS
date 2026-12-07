@@ -1,0 +1,175 @@
+/* Main page */
+
+.my-badges-page {
+    padding: 10px 30px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.my-badges-page h1 {
+    font-size: 26px;
+    font-weight: 500;
+    margin-bottom: 40px;
+}
+
+
+/* Filter */
+
+.badge-filter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 45px 5px;
+    font-size: 15px;
+}
+
+.badge-filter select {
+    padding: 4px 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+
+/* Badge grid */
+
+.my-badge-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 30px;
+    row-gap: 45px;
+    padding: 0 20px;
+}
+
+
+/* Individual badge */
+
+.my-badge-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-width: 0;
+}
+
+.my-badge-image-wrapper {
+    width: 120px;
+    height: 120px;
+    background-color: #ddd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5px;
+    box-sizing: border-box;
+}
+
+.my-badge-image {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+
+/* Badge name */
+
+.my-badge-name {
+    margin: 7px 0 2px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #222;
+}
+
+
+/* Details link */
+
+.my-badge-details {
+    font-size: 13px;
+    color: #333;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.my-badge-details:hover {
+    color: #16834a;
+}
+
+
+/* Empty state */
+
+.empty-badges {
+    text-align: center;
+    margin-top: 60px;
+    color: #777;
+}
+
+
+/* Details modal */
+
+.earned-badge-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+}
+
+.earned-badge-modal-content {
+    position: relative;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    width: 350px;
+    max-width: 85%;
+    text-align: center;
+}
+
+.earned-badge-modal-content h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.earned-badge-modal-content p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* Close button */
+
+.close-modal {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    border: none;
+    background: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+    .my-badge-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .my-badge-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 35px 15px;
+        padding: 0;
+    }
+}
+
+@media (max-width: 380px) {
+    .my-badge-grid {
+        grid-template-columns: 1fr;
+    }
+}

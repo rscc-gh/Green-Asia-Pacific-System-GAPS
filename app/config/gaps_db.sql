@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 27, 2026 at 06:05 AM
+-- Generation Time: Dec 03, 2026 at 09:40 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -190,6 +190,17 @@ CREATE TABLE `member_badges` (
   `date_earned` date NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `member_badges`
+--
+
+INSERT INTO `member_badges` (`user_id`, `badge_id`, `date_earned`) VALUES
+(4, 1, '2026-12-02'),
+(4, 2, '2026-12-02'),
+(4, 5, '2026-12-02'),
+(4, 11, '2026-12-02'),
+(4, 12, '2026-12-02');
+
 -- --------------------------------------------------------
 
 --
@@ -199,9 +210,19 @@ CREATE TABLE `member_badges` (
 CREATE TABLE `notifications` (
   `notification_id` int(11) NOT NULL,
   `user_id` int(11) NOT NULL,
+  `title` varchar(32) NOT NULL,
   `content` varchar(255) NOT NULL,
   `date_sent` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `notifications`
+--
+
+INSERT INTO `notifications` (`notification_id`, `user_id`, `title`, `content`, `date_sent`) VALUES
+(1, 1, 'Scheduled Maintenance', 'Happening on 10/1/2027 so please be aware', '2026-12-03 16:00:01'),
+(2, 5, 'APU Closure', 'Campus will be closed for all green activities and events from 5/1/2027 to 2/2/2027. Sorry for inconvenience. Do prepare accordingly.', '2026-12-03 16:00:01'),
+(3, 1, 'New Partners!', 'A very big announcement that we are all excited for. Ryanalysis Sdn Bhd will be joining GAPS with exclusive rewards and events! Don\'t miss it and await their arrival on 31/2/2027', '2026-12-03 16:00:01');
 
 -- --------------------------------------------------------
 
@@ -211,8 +232,7 @@ CREATE TABLE `notifications` (
 
 CREATE TABLE `notification_reads` (
   `notification_id` int(11) NOT NULL,
-  `user_id` int(11) NOT NULL,
-  `status` varchar(8) NOT NULL
+  `user_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -395,6 +415,7 @@ ALTER TABLE `login_streak`
 --
 ALTER TABLE `member_badges`
   ADD PRIMARY KEY (`user_id`,`badge_id`),
+  ADD UNIQUE KEY `user_id` (`user_id`,`badge_id`),
   ADD KEY `badge_id` (`badge_id`);
 
 --
@@ -469,7 +490,7 @@ ALTER TABLE `comments`
 -- AUTO_INCREMENT for table `notifications`
 --
 ALTER TABLE `notifications`
-  MODIFY `notification_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `notification_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `points_ledger`
