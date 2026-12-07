@@ -14,6 +14,19 @@ document.addEventListener("DOMContentLoaded", function () {
     var statusFilter = document.getElementById("statusFilter");
     var rows         = document.querySelectorAll("#accountsBody .data-row");
 
+    // reads only the text cells of a row, skipping the action cell with the
+    // buttons, so typing a letter like d does not match every row.
+    function rowText(row) {
+        var text = "";
+        row.querySelectorAll("td").forEach(function (cell) {
+            if (cell.querySelector("a, button")) {
+                return;
+            }
+            text += " " + cell.textContent;
+        });
+        return text.toLowerCase();
+    }
+
     // runs on every keypress in the search box and on every dropdown change.
     function applyFilters() {
         var text   = (searchBox.value || "").trim().toLowerCase();
@@ -22,7 +35,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         rows.forEach(function (row) {
             // each row carries its role and status in data-* attributes.
-            var matchesText   = text === "" || row.textContent.toLowerCase().indexOf(text) !== -1;
+            var matchesText   = text === "" || rowText(row).indexOf(text) !== -1;
             var matchesRole   = role === "" || row.dataset.role === role;
             var matchesStatus = status === "" || row.dataset.status === status;
 

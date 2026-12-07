@@ -119,11 +119,11 @@ $sentOn = date('d M Y, g:i A', strtotime($announcement['date_sent']));
                 </dl>
 
                 <?php
-                // this posts to the announcements action file, and action=delete
+                // this posts to the announcements page, and action=delete
                 // removes every copy of the announcement plus its read rows
                 ?>
                 <div class="delete-actions">
-                    <form method="post" action="/RWDD2507/public/?page=createnotification">
+                    <form method="post" action="/RWDD2507/public/?page=createnotifications">
                         <input type="hidden" name="action" value="delete">
                         <input type="hidden" name="notification_id" value="<?= (int) $id ?>">
                         <button type="submit" class="btn btn-danger">

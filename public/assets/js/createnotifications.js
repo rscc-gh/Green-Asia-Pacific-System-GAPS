@@ -3,7 +3,7 @@
 //   1. keeps the "0 / 255" counter in step with the text box
 //   2. hides announcements that do not match the search box
 //   3. empties the text box when cancel is pressed
-// sending and deleting are normal form posts to app/actions/createnotification.php.
+// sending and deleting are normal form posts back to the page itself.
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -30,6 +30,19 @@ document.addEventListener("DOMContentLoaded", function () {
     const searchBox = document.getElementById("announcementSearch");
     const rows = document.querySelectorAll("#announcementsBody .data-row");
 
+    // reads only the text cells of a row, skipping the action cell with the
+    // delete button, so typing a letter like d does not match every row.
+    function rowText(row) {
+        let text = "";
+        row.querySelectorAll("td").forEach(function (cell) {
+            if (cell.querySelector("a, button")) {
+                return;
+            }
+            text += " " + cell.textContent;
+        });
+        return text.toLowerCase();
+    }
+
     if (searchBox) {
         // runs on every keypress in the search box.
         searchBox.addEventListener("input", function () {
@@ -37,7 +50,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             rows.forEach(function (row) {
                 // the row stays when the typed text is empty or is found in the row.
-                const matches = text === "" || row.textContent.toLowerCase().indexOf(text) !== -1;
+                const matches = text === "" || rowText(row).indexOf(text) !== -1;
 
                 // "" puts the row back to its normal table display.
                 row.style.display = matches ? "" : "none";

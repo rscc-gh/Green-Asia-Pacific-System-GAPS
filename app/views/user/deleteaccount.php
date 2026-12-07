@@ -129,11 +129,11 @@ if (!$account) {
                 <?php endif; ?>
 
                 <?php
-                // this posts to the same action file as create and edit, and
+                // this posts to the same page as create and edit, and
                 // action=delete only sets the status to inactive
                 ?>
                 <div class="delete-actions">
-                    <form method="post" action="/RWDD2507/public/?page=manageaccount">
+                    <form method="post" action="/RWDD2507/public/?page=manageaccounts">
                         <input type="hidden" name="action" value="delete">
                         <input type="hidden" name="user_id" value="<?= (int) $account['user_id'] ?>">
                         <button type="submit" class="btn btn-danger">

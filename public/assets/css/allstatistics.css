@@ -124,10 +124,10 @@
 }
 
 
-/* the four number cards, four across on desktop. */
+/* the six number cards, three across on desktop so they sit in two even rows. */
 .stat-cards {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
     margin-bottom: 18px;
 }

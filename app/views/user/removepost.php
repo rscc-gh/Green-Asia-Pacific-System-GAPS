@@ -139,8 +139,8 @@ if (!$post || $post['status'] !== 'Flagged') {
                     </div>
                 </dl>
 
-                <?php // the confirm form. action=remove is what the action file looks for ?>
-                <form method="post" action="/RWDD2507/public/?page=flaggedpost" class="delete-actions">
+                <?php // the confirm form. action=remove is what the flagged posts page looks for ?>
+                <form method="post" action="/RWDD2507/public/?page=flaggedposts" class="delete-actions">
 
                     <input type="hidden" name="action" value="remove">
                     <input type="hidden" name="post_id" value="<?= (int) $post['post_id'] ?>">

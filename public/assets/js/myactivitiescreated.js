@@ -15,6 +15,19 @@ document.addEventListener("DOMContentLoaded", function () {
         return Array.from(body.querySelectorAll("tr.data-row"));
     }
 
+    // reads only the text cells of a row, skipping the action cell, so typing a
+    // letter from a button label does not match every row.
+    function rowText(row) {
+        let text = "";
+        row.querySelectorAll("td").forEach(function (cell) {
+            if (cell.querySelector("a, button")) {
+                return;
+            }
+            text += " " + cell.textContent;
+        });
+        return text.toLowerCase();
+    }
+
     // hides the rows that do not match, and shows the empty line when nothing is left.
     function applyFilters() {
         const term = search.value.trim().toLowerCase();
@@ -23,7 +36,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         rows.forEach(function (row) {
             // the row stays when the search is empty and the status matches.
-            const matchesText = !term || row.textContent.toLowerCase().indexOf(term) !== -1;
+            const matchesText = !term || rowText(row).indexOf(term) !== -1;
             const matchesStatus = !pick || row.dataset.status === pick;
             row.hidden = !(matchesText && matchesStatus);
         });

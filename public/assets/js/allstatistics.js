@@ -1,4 +1,4 @@
-// this script is for the all statistics page. it puts the four numbers in the
+// this script is for the all statistics page. it puts the six numbers in the
 // stat cards and draws the bar chart next to them.
 // the numbers are not written here: allstatistics.php runs the count queries and
 // prints them into the page before this file loads,
@@ -9,7 +9,9 @@ const postStats = window.gapsStats || {
     totalPosts: 0,
     totalComments: 0,
     reportedPosts: 0,
-    userComments: 0
+    userComments: 0,
+    totalActivities: 0,
+    totalCompleted: 0
 };
 
 const chartData = window.gapsChart || [];
@@ -21,6 +23,8 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("totalComments").textContent = postStats.totalComments;
     document.getElementById("reportedPosts").textContent = postStats.reportedPosts;
     document.getElementById("userComments").textContent = postStats.userComments;
+    document.getElementById("totalActivities").textContent = postStats.totalActivities;
+    document.getElementById("totalCompleted").textContent = postStats.totalCompleted;
 
     // the empty box the bars go into.
     const chart = document.getElementById("postChart");
