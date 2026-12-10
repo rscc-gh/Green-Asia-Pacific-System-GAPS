@@ -26,3 +26,92 @@ for (var i = 0; i < commentFields.length; i++) {
         countChars(commentFields[i], countBox);
     }
 }
+
+// show the comments after the first five
+var moreButtons = document.querySelectorAll('.comment-more');
+
+for (var j = 0; j < moreButtons.length; j++) {
+    moreButtons[j].addEventListener('click', function () {
+        var extras = this.parentNode.querySelectorAll('.comment-extra');
+        var opening = this.getAttribute('data-open') !== 'yes';
+
+        for (var k = 0; k < extras.length; k++) {
+            extras[k].hidden = !opening;
+        }
+
+        this.setAttribute('data-open', opening ? 'yes' : 'no');
+        this.textContent = opening ? 'Show fewer comments' : 'View more comments';
+    });
+}
+
+// search the posts and show them three at a time
+var postSearch = document.getElementById('postSearch');
+var postList = document.getElementById('postList');
+var postMore = document.getElementById('postMore');
+var postEmpty = document.getElementById('postSearchEmpty');
+var showAllPosts = false;
+
+function renderPosts() {
+    if (!postList) {
+        return;
+    }
+
+    var term = postSearch ? postSearch.value.toLowerCase() : '';
+    var cards = postList.querySelectorAll('.post-card');
+    var shown = 0;
+
+    for (var a = 0; a < cards.length; a++) {
+        var extra = cards[a].className.indexOf('post-extra') !== -1;
+        var match = cards[a].textContent.toLowerCase().indexOf(term) !== -1;
+        var visible = match && (showAllPosts || !extra);
+
+        cards[a].hidden = !visible;
+
+        if (visible) {
+            shown = shown + 1;
+        }
+    }
+
+    if (postEmpty) {
+        postEmpty.hidden = !(term !== '' && shown === 0);
+    }
+}
+
+if (postSearch) {
+    postSearch.addEventListener('input', renderPosts);
+}
+
+if (postMore) {
+    postMore.addEventListener('click', function () {
+        showAllPosts = !showAllPosts;
+        this.textContent = showAllPosts ? 'Show fewer posts' : 'View more posts';
+        renderPosts();
+    });
+}
+
+// big photo popup
+var photoModal = document.getElementById('photoModal');
+
+if (photoModal) {
+    var photoImage = document.getElementById('photoModalImage');
+    var photoText = document.getElementById('photoModalText');
+    var photos = document.querySelectorAll('img.post-media');
+
+    for (var b = 0; b < photos.length; b++) {
+        photos[b].addEventListener('click', function () {
+            photoImage.src = this.getAttribute('data-full');
+            photoText.textContent = this.getAttribute('data-caption');
+            photoModal.classList.add('open');
+        });
+    }
+
+    document.getElementById('photoModalClose').addEventListener('click', function () {
+        photoModal.classList.remove('open');
+    });
+
+    photoModal.addEventListener('click', function (event) {
+        if (event.target === photoModal) {
+            photoModal.classList.remove('open');
+        }
+    });
+}

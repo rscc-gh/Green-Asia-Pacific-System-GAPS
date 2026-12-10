@@ -11,6 +11,30 @@ $userId = (int) $_SESSION['user_id'];
 $fullName = $_SESSION['full_name'];
 $userRole = $_SESSION['user_role'];
 
+// the status buttons ride beside the search box, members only
+$statusSwitch = '';
+
+if ($userRole === 'member') {
+    $statusSwitch = '
+                <div class="dash-status-switch">
+                    <button type="button" class="dash-status-btn"
+                        data-status="Complete">Complete</button>
+                    <button type="button" class="dash-status-btn"
+                        data-status="Pending">Pending</button>
+                </div>';
+}
+
+// search box, printed above the tables of each role
+$filterBox = '
+            <div class="dash-filter">
+                <label class="dash-filter-label" for="rowFilter">Filter the tables</label>
+                <input type="text" id="rowFilter" class="dash-filter-input"
+                    placeholder="Search by name">' . $statusSwitch . '
+                <p class="dash-filter-note" id="rowFilterEmpty" hidden>No rows match that search.</p>
+            </div>
+
+';
+
 // return 0 if the query fails so the page still loads
 function countRows($conn, $sql)
 {
@@ -79,10 +103,10 @@ if ($userRole === 'member') {
         ['Rewards redeemed', $myRewards]
     ];
 
-    // open activities
-    $tileQuery = "SELECT title, points, end_date FROM activities
-        WHERE status = 'Active' AND end_date >= NOW()
-        ORDER BY end_date ASC LIMIT 3";
+    // open activities, same rule as the activities page
+    $tileQuery = "SELECT title, points, start_date, end_date FROM activities
+        WHERE status = 'Active'
+        ORDER BY start_date ASC LIMIT 3";
 
     $tileResult = mysqli_query($conn, $tileQuery);
 
@@ -278,17 +302,6 @@ if ($userRole === 'member') {
 
             </section>
 
-            <div class="dash-filter">
-
-                <label class="dash-filter-label" for="rowFilter">Filter the tables</label>
-
-                <input type="text" id="rowFilter" class="dash-filter-input"
-                    placeholder="Type a name or a status">
-
-                <p class="dash-filter-note" id="rowFilterEmpty" hidden>No rows match that search.</p>
-
-            </div>
-
             <div class="dash-columns">
 
                 <div class="dash-main">
@@ -306,17 +319,38 @@ if ($userRole === 'member') {
 
                                 <div class="dash-tiles">
 
+                                    <?php
+                                    $tileIcons = ['fa-seedling', 'fa-leaf', 'fa-recycle', 'fa-bicycle'];
+                                    $tileNo = 0;
+                                    ?>
+
                                     <?php while ($tile = mysqli_fetch_assoc($tileResult)): ?>
 
                                         <div class="dash-tile">
 
-                                            <p class="dash-tile-points"><?= (int) $tile['points'] ?> pts</p>
+                                            <div class="dash-tile-head">
+                                                <span class="dash-tile-icon"><i class="fa-solid <?= $tileIcons[$tileNo % 4] ?>"></i></span>
+                                                <p class="dash-tile-points"><?= (int) $tile['points'] ?> pts</p>
+                                            </div>
+
                                             <p class="dash-tile-title"><?= htmlspecialchars($tile['title']) ?></p>
                                             <p class="dash-tile-meta">
-                                                Closes <?= date('d M Y', strtotime($tile['end_date'])) ?>
+                                                <?php
+                                                $startsOn = strtotime($tile['start_date']);
+                                                $endsOn = strtotime($tile['end_date']);
+                                                ?>
+                                                <?php if ($startsOn > time()): ?>
+                                                    Starts <?= date('d M Y', $startsOn) ?>
+                                                <?php elseif ($endsOn && $endsOn < time()): ?>
+                                                    Closed
+                                                <?php else: ?>
+                                                    Closes <?= date('d M Y', $endsOn) ?>
+                                                <?php endif; ?>
                                             </p>
 
                                         </div>
+
+                                        <?php $tileNo++; ?>
 
                                     <?php endwhile; ?>
 
@@ -330,6 +364,8 @@ if ($userRole === 'member') {
 
                         </section>
 
+                        <?= $filterBox ?>
+
                         <section class="dash-card">
 
                             <div class="dash-card-head">
@@ -338,7 +374,7 @@ if ($userRole === 'member') {
 
                             <?php if (mysqli_num_rows($joinResult) > 0): ?>
 
-                                <table class="dash-table">
+                                <table class="dash-table" id="joinTable">
 
                                     <thead>
                                         <tr>
@@ -353,7 +389,7 @@ if ($userRole === 'member') {
 
                                         <?php while ($join = mysqli_fetch_assoc($joinResult)): ?>
 
-                                            <tr>
+                                            <tr data-status="<?= htmlspecialchars($join['status']) ?>">
                                                 <td><?= htmlspecialchars($join['title']) ?></td>
                                                 <td>+<?= (int) $join['points'] ?></td>
                                                 <td><?= date('d M Y', strtotime($join['date_joined'])) ?></td>
@@ -377,6 +413,8 @@ if ($userRole === 'member') {
                         </section>
 
                     <?php elseif ($userRole === 'business'): ?>
+
+                        <?= $filterBox ?>
 
                         <section class="dash-card">
 
@@ -476,6 +514,8 @@ if ($userRole === 'member') {
 
                     <?php elseif ($userRole === 'admin'): ?>
 
+                        <?= $filterBox ?>
+
                         <section class="dash-card">
 
                             <div class="dash-card-head">
@@ -551,6 +591,8 @@ if ($userRole === 'member') {
                         </section>
 
                     <?php else: ?>
+
+                        <?= $filterBox ?>
 
                         <section class="dash-card">
 

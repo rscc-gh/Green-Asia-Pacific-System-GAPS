@@ -1,7 +1,7 @@
 /* Community */
 .community-page {
     padding: 30px;
-    background-color: #f6f8f7;
+    background-color: #f5f6f8;
 }
 
 /* Page head */
@@ -16,7 +16,7 @@
 .community-head h1 {
     margin: 0 0 6px;
     font-size: 24px;
-    color: #1f2937;
+    color: #0e3b25;
 }
 
 .community-sub {
@@ -43,7 +43,7 @@
     background-color: #ffffff;
     border: 1px solid #d1d5db;
     border-radius: 6px;
-    color: #1f2937;
+    color: #0e3b25;
 }
 
 .community-sort button {
@@ -93,14 +93,14 @@
     margin-bottom: 22px;
 
     background-color: #ffffff;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #e6ece8;
     border-radius: 10px;
 }
 
 .post-form h3 {
     margin: 0 0 6px;
     font-size: 18px;
-    color: #1f2937;
+    color: #0e3b25;
 }
 
 .post-form-hint {
@@ -159,7 +159,7 @@
     margin-bottom: 18px;
 
     background-color: #ffffff;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #e6ece8;
     border-radius: 10px;
 }
 
@@ -194,7 +194,7 @@
 .post-author {
     margin: 0;
     font-weight: 700;
-    color: #1f2937;
+    color: #0e3b25;
 }
 
 .post-meta {
@@ -225,7 +225,7 @@
     object-fit: cover;
     margin-bottom: 12px;
     border-radius: 8px;
-    background-color: #e5e7eb;
+    background-color: #e6ece8;
 }
 
 .post-media-empty {
@@ -236,7 +236,7 @@
     justify-content: center;
 
     background-color: #eef2f0;
-    color: #9ca3af;
+    color: #9aa8a1;
     font-size: 15px;
 }
 
@@ -276,7 +276,111 @@
 .comment-empty {
     margin: 0 0 10px;
     font-size: 14px;
-    color: #9ca3af;
+    color: #9aa8a1;
+}
+
+.comment-date {
+    margin-left: 6px;
+    font-size: 12px;
+    color: #9aa8a1;
+}
+
+.comment-more {
+    margin: 0 0 10px;
+    padding: 6px 14px;
+    font-size: 13px;
+
+    background-color: #ffffff;
+    color: #23845b;
+    border: 1px solid #23845b;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.comment-more:hover {
+    background-color: #f1f7f3;
+}
+
+.post-search {
+    width: 260px;
+    padding: 9px 12px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+}
+
+.post-more {
+    width: 100%;
+    margin-bottom: 14px;
+    padding: 10px 16px;
+    font-size: 14px;
+
+    background-color: #ffffff;
+    color: #23845b;
+    border: 1px solid #23845b;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.post-more:hover {
+    background-color: #f1f7f3;
+}
+
+.post-media {
+    cursor: pointer;
+}
+
+.photo-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background-color: #111827;
+    z-index: 60;
+}
+
+.photo-modal.open {
+    display: block;
+}
+
+.photo-modal-box {
+    max-width: 640px;
+    margin: 40px auto;
+    padding: 14px;
+
+    background-color: #ffffff;
+    border-radius: 10px;
+}
+
+.photo-modal-box img {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+    border-radius: 6px;
+}
+
+.photo-modal-text {
+    margin: 0;
+    font-size: 14px;
+    color: #374151;
+}
+
+.photo-modal-close {
+    margin-bottom: 10px;
+    padding: 6px 14px;
+
+    background-color: #23845b;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.photo-modal-close:hover {
+    background-color: #1b6b49;
 }
 
 .comment-form {
@@ -319,7 +423,7 @@
 .post-empty {
     padding: 40px;
     background-color: #ffffff;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #e6ece8;
     border-radius: 10px;
     text-align: center;
     color: #6b7280;
@@ -331,7 +435,7 @@
     margin-bottom: 16px;
 
     background-color: #ffffff;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #e6ece8;
     border-radius: 10px;
 }
 
@@ -340,7 +444,30 @@
     padding-bottom: 10px;
     border-bottom: 1px solid #f0f0f0;
     font-size: 16px;
-    color: #1f2937;
+    color: #0e3b25;
+}
+
+/* Green card */
+.side-card-green {
+    background-color: #0e3b25;
+    background-image:
+        radial-gradient(320px 200px at 6% 0%, #1f7d55 0%, rgba(31, 125, 85, 0) 65%),
+        linear-gradient(135deg, #0e3b25 0%, #196b48 100%);
+    background-repeat: no-repeat;
+    border-color: #0e3b25;
+}
+
+.side-card-green .side-title {
+    border-bottom-color: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+}
+
+.side-card-green .side-stat {
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.side-card-green .side-stat strong {
+    color: #a7f3d0;
 }
 
 .side-stat {
@@ -410,5 +537,13 @@
 
     .comment-form button {
         width: 100%;
+    }
+
+    .post-search {
+        width: 100%;
+    }
+
+    .photo-modal-box {
+        margin: 20px auto;
     }
 }

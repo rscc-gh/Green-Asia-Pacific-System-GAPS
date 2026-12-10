@@ -11,6 +11,9 @@ $userId = (int) $_SESSION['user_id'];
 $userRole = $_SESSION['user_role'];
 $fullName = $_SESSION['full_name'];
 
+// moderators check the posts, they do not create them
+$canPost = $userRole !== 'moderator';
+
 $error = '';
 
 // return 0 if the query fails so the page still loads
@@ -44,7 +47,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $action = $_POST['action'] ?? '';
 
-    if ($action === 'post') {
+    if ($action === 'post' && !$canPost) {
+
+        $error = 'Moderators check posts, they do not create them.';
+    } elseif ($action === 'post') {
 
         $content = trim($_POST['content'] ?? '');
         $upload = $_FILES['post_image'] ?? null;
@@ -105,10 +111,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif (strlen($content) > 255) {
             $error = 'Your comment is too long, keep it under 255 characters.';
         } else {
-            $exists = mysqli_query($conn, "SELECT post_id FROM posts WHERE post_id = $postId");
+            $exists = mysqli_query($conn, "SELECT status FROM posts WHERE post_id = $postId");
+            $postRow = $exists ? mysqli_fetch_assoc($exists) : null;
 
-            if (!mysqli_fetch_row($exists)) {
+            if (!$postRow) {
                 $error = 'That post no longer exists.';
+            } elseif ($postRow['status'] !== 'Active') {
+                $error = 'You can comment once a moderator approves the post.';
             } else {
                 $insert = mysqli_prepare($conn,
                     "INSERT INTO comments (user_id, post_id, content, date_created, status)
@@ -217,6 +226,9 @@ $roleNames = [
 
                 </form>
 
+                <input type="text" id="postSearch" class="post-search"
+                    placeholder="Search posts by name or words">
+
             </div>
 
             <?php if ($error !== ''): ?>
@@ -228,6 +240,7 @@ $roleNames = [
                 <div class="community-feed">
 
                     <!-- New Post -->
+                    <?php if ($canPost): ?>
                     <form class="post-form" method="POST"
                         action="/RWDD2507/public/?page=community"
                         enctype="multipart/form-data">
@@ -252,20 +265,30 @@ $roleNames = [
                         <button type="submit" class="post-form-button">Post</button>
 
                     </form>
+                    <?php else: ?>
+                    <p class="post-form-hint">
+                        Moderators check the community posts. Only members and business partners can post.
+                    </p>
+                    <?php endif; ?>
 
                     <!-- Posts -->
                     <?php if ($feed && mysqli_num_rows($feed) > 0): ?>
 
-                        <div class="post-list">
+                        <?php $postTotal = mysqli_num_rows($feed); ?>
+                        <?php $postIndex = 0; ?>
+
+                        <div class="post-list" id="postList">
 
                             <?php while ($post = mysqli_fetch_assoc($feed)): ?>
 
                                 <?php
+                                $postIndex = $postIndex + 1;
+                                $isHiddenPost = $postIndex > 3;
                                 $postId = (int) $post['post_id'];
                                 $imageFile = __DIR__ . '/../../../public/uploads/posts/' . $post['image_path'];
                                 ?>
 
-                                <div class="post-card">
+                                <div class="post-card<?= $isHiddenPost ? ' post-extra' : '' ?>"<?= $isHiddenPost ? ' hidden' : '' ?>>
 
                                     <div class="post-head">
 
@@ -295,6 +318,8 @@ $roleNames = [
                                     <?php if (file_exists($imageFile)): ?>
                                         <img class="post-media"
                                             src="/RWDD2507/public/uploads/posts/<?= htmlspecialchars($post['image_path']) ?>"
+                                            data-full="/RWDD2507/public/uploads/posts/<?= htmlspecialchars($post['image_path']) ?>"
+                                            data-caption="<?= htmlspecialchars($post['content']) ?>"
                                             alt="Photo shared by <?= htmlspecialchars($post['full_name']) ?>">
                                     <?php else: ?>
                                         <div class="post-media post-media-empty"><span>Photo</span></div>
@@ -314,18 +339,32 @@ $roleNames = [
                                         $commentResult = mysqli_query($conn, $commentQuery);
                                         ?>
 
-                                        <?php if ($commentResult && mysqli_num_rows($commentResult) > 0): ?>
+                                        <?php
+                                        $commentTotal = $commentResult ? mysqli_num_rows($commentResult) : 0;
+                                        $commentIndex = 0;
+                                        ?>
+
+                                        <?php if ($commentTotal > 0): ?>
 
                                             <div class="comment-list">
 
                                                 <?php while ($comment = mysqli_fetch_assoc($commentResult)): ?>
-                                                    <p class="comment">
+                                                    <?php
+                                                    $commentIndex = $commentIndex + 1;
+                                                    $isExtra = $commentIndex > 5;
+                                                    ?>
+                                                    <p class="comment<?= $isExtra ? ' comment-extra' : '' ?>"<?= $isExtra ? ' hidden' : '' ?>>
                                                         <strong><?= htmlspecialchars($comment['full_name']) ?></strong>
                                                         <span class="comment-text"><?= htmlspecialchars($comment['content']) ?></span>
+                                                        <span class="comment-date"><?= date('d M Y, H:i', strtotime($comment['date_created'])) ?></span>
                                                     </p>
                                                 <?php endwhile; ?>
 
                                             </div>
+
+                                            <?php if ($commentTotal > 5): ?>
+                                                <button type="button" class="comment-more">View more comments</button>
+                                            <?php endif; ?>
 
                                         <?php else: ?>
 
@@ -333,6 +372,7 @@ $roleNames = [
 
                                         <?php endif; ?>
 
+                                        <?php if ($post['status'] === 'Active'): ?>
                                         <form class="comment-form" method="POST"
                                             action="/RWDD2507/public/?page=community&amp;sort=<?= $sort ?>">
 
@@ -347,6 +387,11 @@ $roleNames = [
                                             <button type="submit">Send</button>
 
                                         </form>
+                                        <?php else: ?>
+                                        <p class="comment-empty">
+                                            Comments open once a moderator approves this post.
+                                        </p>
+                                        <?php endif; ?>
 
                                     </div>
 
@@ -355,6 +400,12 @@ $roleNames = [
                             <?php endwhile; ?>
 
                         </div>
+
+                        <?php if ($postTotal > 3): ?>
+                            <button type="button" class="post-more" id="postMore">View more posts</button>
+                        <?php endif; ?>
+
+                        <p class="post-empty" id="postSearchEmpty" hidden>No posts match that search.</p>
 
                     <?php else: ?>
 
@@ -368,7 +419,7 @@ $roleNames = [
                 <aside class="community-side">
 
                     <!-- At a glance -->
-                    <section class="side-card">
+                    <section class="side-card side-card-green">
 
                         <h3 class="side-title">Community at a glance</h3>
 
@@ -377,10 +428,12 @@ $roleNames = [
                             <strong><?= $totalPosts ?></strong>
                         </p>
 
-                        <p class="side-stat">
-                            <span>Waiting for approval</span>
-                            <strong><?= $waitingPosts ?></strong>
-                        </p>
+                        <?php if ($userRole === 'moderator'): ?>
+                            <p class="side-stat">
+                                <span>Waiting for approval</span>
+                                <strong><?= $waitingPosts ?></strong>
+                            </p>
+                        <?php endif; ?>
 
                         <p class="side-stat">
                             <span>Your posts</span>
@@ -416,6 +469,15 @@ $roleNames = [
             </div>
 
         </main>
+
+        <!-- Photo Popup -->
+        <div class="photo-modal" id="photoModal">
+            <div class="photo-modal-box">
+                <button type="button" class="photo-modal-close" id="photoModalClose">Close</button>
+                <img id="photoModalImage" src="" alt="Community photo">
+                <p class="photo-modal-text" id="photoModalText"></p>
+            </div>
+        </div>
 
     </div>
 

@@ -9,13 +9,13 @@
     margin: 0 0 16px;
     font-size: 44px;
     line-height: 1.2;
-    color: #14532d;
+    color: #0e3b25;
 }
 
 .home-page h2 {
     margin: 0 0 12px;
     font-size: 28px;
-    color: #14532d;
+    color: #0e3b25;
 }
 
 /* Hero */
@@ -23,7 +23,7 @@
 .home-hero {
     padding: 70px 4% 60px;
     background-color: #e8f8ef;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e6ece8;
 }
 
 .home-hero-container {
@@ -31,8 +31,6 @@
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    max-width: 1120px;
-    margin: 0 auto;
 }
 
 .home-hero-text {
@@ -119,7 +117,7 @@
 .home-panel-value {
     font-size: 26px;
     font-weight: 700;
-    color: #14532d;
+    color: #0e3b25;
 }
 
 .home-panel-text {
@@ -143,9 +141,9 @@
 }
 
 .home-section-alt {
-    background-color: #f8fafc;
-    border-top: 1px solid #e5e7eb;
-    border-bottom: 1px solid #e5e7eb;
+    background-color: #f5f6f8;
+    border-top: 1px solid #e6ece8;
+    border-bottom: 1px solid #e6ece8;
 }
 
 .home-lead {
@@ -158,7 +156,6 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    max-width: 1100px;
 }
 
 .home-card {
@@ -166,7 +163,7 @@
     box-sizing: border-box;
     margin-bottom: 20px;
     padding: 22px;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #e6ece8;
     border-top: 3px solid #23845b;
     border-radius: 8px;
     background-color: #ffffff;
@@ -211,7 +208,6 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    max-width: 1100px;
 }
 
 .home-role {
@@ -219,15 +215,15 @@
     box-sizing: border-box;
     margin-bottom: 18px;
     padding: 20px;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #e6ece8;
     border-radius: 8px;
-    background-color: #f8fafc;
+    background-color: #f5f6f8;
 }
 
 .home-role h3 {
     margin: 0 0 8px;
     font-size: 16px;
-    color: #14532d;
+    color: #0e3b25;
 }
 
 .home-role p {
@@ -241,7 +237,7 @@
 .home-closing {
     padding: 60px 4%;
     text-align: center;
-    background-color: #14532d;
+    background-color: #0e3b25;
 }
 
 .home-closing h2 {
@@ -257,13 +253,13 @@
 .home-closing .home-cta {
     background-color: #ffffff;
     border-color: #ffffff;
-    color: #14532d;
+    color: #0e3b25;
 }
 
 .home-closing .home-cta:hover {
     background-color: #e8f8ef;
     border-color: #e8f8ef;
-    color: #14532d;
+    color: #0e3b25;
 }
 
 .home-closing-actions {
@@ -277,7 +273,7 @@
 }
 
 .home-closing .home-cta-clear {
-    background-color: #14532d;
+    background-color: #0e3b25;
     border-color: #ffffff;
     color: #ffffff;
 }
