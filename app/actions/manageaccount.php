@@ -61,6 +61,7 @@ function backToForm(string $mode, int $userId, array $errors, array $old): void
 }
 
 $action = $_POST['action'] ?? '';
+$changed = false;
 
 // delete only sets the status to inactive. this is what the confirm form on
 // the delete account page sends
