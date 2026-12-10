@@ -171,6 +171,8 @@ $roleNames = [
     <script src="/RWDD2507/public/assets/js/sidebar.js" defer></script>
 
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/community.css">
+
+    <script src="/RWDD2507/public/assets/js/community.js" defer></script>
 </head>
 
 <body>
@@ -195,7 +197,7 @@ $roleNames = [
             <div class="community-head">
 
                 <div>
-                    <h2>Community Posts</h2>
+                    <h1>Community Posts</h1>
                     <p class="community-sub">Photos and updates shared by members and business partners.</p>
                 </div>
 
@@ -227,7 +229,7 @@ $roleNames = [
 
                     <!-- New Post -->
                     <form class="post-form" method="POST"
-                        action="/RWDD2507/public/?page=community&amp;sort=<?= $sort ?>"
+                        action="/RWDD2507/public/?page=community"
                         enctype="multipart/form-data">
 
                         <input type="hidden" name="action" value="post">
@@ -244,6 +246,8 @@ $roleNames = [
                         <label class="post-form-label" for="content">Caption</label>
                         <textarea name="content" id="content" rows="3" maxlength="255"
                             placeholder="Say something..."></textarea>
+
+                        <p class="char-count" id="captionCount">0 / 255</p>
 
                         <button type="submit" class="post-form-button">Post</button>
 
@@ -338,6 +342,8 @@ $roleNames = [
                                             <input type="text" name="comment" maxlength="255"
                                                 placeholder="Write a comment" required>
 
+                                            <span class="char-count">0 / 255</span>
+
                                             <button type="submit">Send</button>
 
                                         </form>
@@ -399,20 +405,9 @@ $roleNames = [
                         </p>
 
                         <p class="side-text">
-                            Posts and Comments are checked with a moderator before they publish for everyone else.
-
+                            Posts are checked by a moderator before they show for everyone else.
+                            Comments appear straight away.
                         </p>
-
-                    </section>
-
-                    <!-- Quick links -->
-                    <section class="side-card">
-
-                        <h3 class="side-title">Quick links</h3>
-
-                        <a href="/RWDD2507/public/?page=activities" class="side-link">Activities</a>
-                        <a href="/RWDD2507/public/?page=rewards" class="side-link">Rewards</a>
-                        <a href="/RWDD2507/public/?page=myprofile" class="side-link">My Profile</a>
 
                     </section>
 

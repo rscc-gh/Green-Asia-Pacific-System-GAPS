@@ -1,0 +1,527 @@
+/* Dashboard */
+.dashboard-page {
+    box-sizing: border-box;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 26px;
+    background-color: #f3f7f4;
+}
+
+/* Welcome banner */
+.dash-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    padding: 22px;
+    border-radius: 12px;
+    background-color: #124d3a;
+    background-image: url('/RWDD2507/public/assets/images/dashboard-hero.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.dash-hero-text {
+    box-sizing: border-box;
+    width: 63%;
+    padding: 22px;
+    border-radius: 10px;
+    background-color: rgba(11, 52, 38, 0.78);
+}
+
+.dash-hero-tag {
+    display: inline-block;
+    margin: 0 0 10px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    background-color: #cbe8d6;
+    color: #14513c;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.dash-hero-text h1 {
+    margin: 0 0 8px;
+    color: #ffffff;
+    font-size: 24px;
+}
+
+.dash-hero-line {
+    margin: 0 0 16px;
+    color: #d8ece1;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.dash-btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #14513c;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.dash-btn:hover {
+    background-color: #cbe8d6;
+}
+
+.dash-btn-light {
+    background-color: #cbe8d6;
+    color: #0d3b2c;
+}
+
+.dash-btn-light:hover {
+    background-color: #ffffff;
+}
+
+.dash-hero-card {
+    box-sizing: border-box;
+    width: 34%;
+    padding: 18px;
+    border-radius: 10px;
+    background-color: #ffffff;
+}
+
+.dash-hero-label {
+    margin: 0 0 6px;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.dash-hero-value {
+    margin: 0 0 6px;
+    color: #124d3a;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.dash-hero-note {
+    margin: 0;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+/* Stat cards */
+.dash-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.dash-stat {
+    box-sizing: border-box;
+    width: 23.5%;
+    margin-bottom: 14px;
+    padding: 16px;
+    border: 1px solid #e2ece6;
+    border-radius: 10px;
+    background-color: #ffffff;
+}
+
+.dash-stat-label {
+    margin: 0 0 6px;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.dash-stat-value {
+    margin: 0;
+    color: #124d3a;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+/* Filter box */
+.dash-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 18px;
+    padding: 14px 16px;
+    border: 1px solid #dceae1;
+    border-radius: 10px;
+    background-color: #ffffff;
+}
+
+.dash-filter-label {
+    margin-right: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #14513c;
+}
+
+.dash-filter-input {
+    box-sizing: border-box;
+    width: 260px;
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.dash-filter-note {
+    width: 100%;
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* Two columns */
+.dash-columns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-top: 6px;
+}
+
+.dash-main {
+    width: 65%;
+}
+
+.dash-side {
+    width: 33%;
+}
+
+/* Cards */
+.dash-card {
+    margin-bottom: 18px;
+    padding: 18px;
+    border: 1px solid #e2ece6;
+    border-radius: 10px;
+    background-color: #ffffff;
+}
+
+.dash-card h3 {
+    margin: 0 0 12px;
+    color: #1f2937;
+    font-size: 16px;
+}
+
+.dash-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.dash-card-head h3 {
+    margin: 0;
+}
+
+.dash-card-link {
+    color: #23845b;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.dash-card-link:hover {
+    text-decoration: underline;
+}
+
+.dash-tiles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.dash-tile {
+    box-sizing: border-box;
+    width: 32%;
+    margin-bottom: 10px;
+    padding: 14px;
+    border-radius: 8px;
+    background-color: #f1f7f3;
+}
+
+.dash-tile-points {
+    display: inline-block;
+    margin: 0 0 10px;
+    padding: 3px 9px;
+    border-radius: 12px;
+    background-color: #124d3a;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.dash-tile-title {
+    margin: 0 0 6px;
+    color: #1f2937;
+    font-weight: 700;
+}
+
+.dash-tile-meta {
+    margin: 0;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.dash-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #eef4f0;
+}
+
+.dash-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.dash-row-title {
+    margin: 0 0 3px;
+    color: #1f2937;
+    font-weight: 700;
+}
+
+.dash-row-meta {
+    margin: 0;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.dash-row-points {
+    color: #23845b;
+    font-weight: 700;
+}
+
+.dash-rank {
+    width: 26px;
+    height: 26px;
+    margin-right: 10px;
+    border-radius: 50%;
+    background-color: #e8f4ec;
+    color: #1b7a51;
+    text-align: center;
+    line-height: 26px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Table */
+.dash-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.dash-table th {
+    padding: 8px;
+    border-bottom: 1px solid #e2ece6;
+    color: #6b7280;
+    text-align: left;
+    font-size: 12px;
+}
+
+.dash-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #eef4f0;
+    color: #1f2937;
+    font-size: 14px;
+}
+
+.dash-table tr:last-child td {
+    border-bottom: none;
+}
+
+.dash-small {
+    display: block;
+    color: #6b7280;
+    font-size: 11px;
+}
+
+.dash-pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.dash-pill-ok {
+    background-color: #e6f5ec;
+    color: #1b7a51;
+}
+
+.dash-pill-wait {
+    background-color: #fdf0dd;
+    color: #a86a12;
+}
+
+.dash-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.dash-bar-label {
+    width: 34%;
+    margin: 0;
+    color: #4b5563;
+    font-size: 13px;
+}
+
+.dash-bar-track {
+    width: 52%;
+    margin-right: 8px;
+    background-color: #eef4f0;
+    border-radius: 5px;
+}
+
+.dash-bar-fill {
+    height: 10px;
+    border-radius: 5px;
+    background-color: #23845b;
+}
+
+.dash-bar-value {
+    color: #1f2937;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.dash-side-big {
+    margin: 0 0 14px;
+    color: #124d3a;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.dash-text {
+    margin: 0;
+    color: #4b5563;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.dash-streak,
+.dash-attention {
+    background-color: #124d3a;
+    border-color: #124d3a;
+}
+
+.dash-streak h3,
+.dash-attention h3 {
+    color: #ffffff;
+}
+
+.dash-streak .dash-text,
+.dash-attention .dash-text {
+    color: #cfe6d8;
+}
+
+.dash-streak .dash-stat-label,
+.dash-attention .dash-stat-label {
+    color: #b8d8c6;
+}
+
+.dash-streak-days {
+    margin: 0;
+    color: #a6e0c0;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.dash-streak-label {
+    margin: 0 0 12px;
+    color: #cfe6d8;
+    font-size: 13px;
+}
+
+.dash-attention .dash-side-big {
+    color: #a6e0c0;
+}
+
+.dash-quote {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px;
+    border-radius: 12px;
+    background-color: #124d3a;
+}
+
+.dash-quote h3 {
+    margin: 0 0 6px;
+    color: #ffffff;
+    font-size: 18px;
+}
+
+.dash-quote p {
+    margin: 0;
+    color: #cfe6d8;
+    font-size: 14px;
+}
+
+.dash-empty {
+    margin: 0;
+    color: #6b7280;
+}
+
+/* Phones */
+@media screen and (max-width: 768px) {
+
+    .dash-filter-input {
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    .dashboard-page {
+        padding: 14px;
+    }
+
+    .dash-hero {
+        padding: 14px;
+    }
+
+    .dash-hero-text {
+        width: 100%;
+        margin-bottom: 12px;
+        padding: 16px;
+    }
+
+    .dash-hero-text h1 {
+        font-size: 20px;
+    }
+
+    .dash-hero-card {
+        width: 100%;
+    }
+
+    .dash-stat {
+        width: 100%;
+    }
+
+    .dash-main,
+    .dash-side {
+        width: 100%;
+    }
+
+    .dash-tile {
+        width: 100%;
+    }
+
+    .dash-table th,
+    .dash-table td {
+        padding: 8px 4px;
+        font-size: 13px;
+    }
+
+    .dash-bar-label {
+        width: 40%;
+    }
+
+    .dash-bar-track {
+        width: 42%;
+    }
+}
