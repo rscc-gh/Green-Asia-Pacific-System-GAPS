@@ -1,8 +1,8 @@
 <?php
-// the confirmation page for deleting an announcement, opened from create
+// the confirmation page for deleting an announcement. it opens from create
 // announcements.
 //
-// unlike an account, an announcement really is deleted, but it was copied to
+// unlike an account, an announcement really is deleted. it was copied to
 // every recipient, so this page shows what is about to go and how many copies
 // it has before deleting them all.
 

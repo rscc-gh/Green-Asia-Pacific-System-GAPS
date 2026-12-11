@@ -1,12 +1,12 @@
 <?php
 // this page shows six numbers, a bar chart and a table of posts, all read
-// from the database. the date filters sit in the url, so a refresh or a
+// from the database. the date filters live in the url, so a refresh or a
 // shared link keeps them.
 
 // connects to the database and sets its timezone
 include __DIR__ . '/../../config/conn.php';
 
-// admins only, and login is checked before the role. roles are saved in
+// admins only. login is checked first, then the role. roles are saved in
 // lowercase, so this compares against 'admin'
 if (empty($_SESSION['user_id'])) {
     header('Location: /RWDD2507/public/?page=login');
@@ -76,7 +76,7 @@ if ($start !== '') {
     $completeCond .= " AND ac.date_completed >= DATE_FORMAT(NOW(), '%Y-01-01')";
 }
 
-// the four numbers at the top. each one is a simple count(*) read as the
+// the numbers at the top. each one is a simple count(*) read as the
 // first row and first column of its result
 
 // every post in the chosen period
@@ -108,8 +108,8 @@ $totalActivities = (int) mysqli_fetch_row(mysqli_query($conn,
 $totalCompleted = (int) mysqli_fetch_row(mysqli_query($conn,
     "SELECT COUNT(*) FROM activity_completion ac WHERE ac.status = 'Complete' {$completeCond}"))[0];
 
-// the chart always shows the last six months instead of following the
-// filter, because "last 7 days" would usually draw a single bar
+// the chart always shows the last six months, not the chosen filter,
+// because "last 7 days" would usually draw a single bar
 $monthRows = mysqli_query($conn,
     "SELECT DATE_FORMAT(date_created, '%Y-%m') AS ym, COUNT(*) AS total
      FROM posts

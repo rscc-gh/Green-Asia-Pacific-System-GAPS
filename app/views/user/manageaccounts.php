@@ -2,7 +2,7 @@
 // connects to the database and sets its timezone
 include __DIR__ . '/../../config/conn.php';
 
-// this page is only for an admin who is logged in, so the two checks below
+// this page is for a logged-in admin only. the two checks below
 // send everyone else away before any data is loaded
 
 // no user id in the session means nobody is logged in, so go to login
@@ -23,7 +23,7 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
 // below runs first and then redirects, and a refresh never sends it twice.
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // the only roles and statuses the users table accepts, anything else is refused
+    // the roles and statuses the users table accepts. anything else is refused
     $roles    = ['admin', 'moderator', 'business', 'member'];
     $statuses = ['Active', 'Inactive', 'Banned'];
 
@@ -53,8 +53,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $action = $_POST['action'] ?? '';
 
-    // delete only sets the status to inactive. this is what the confirm form on
-    // the delete account page sends
+    // delete does not remove the row. it only sets the status to inactive,
+    // and this is what the confirm form on the delete account page sends
     if ($action === 'delete') {
 
         $id = (int) ($_POST['user_id'] ?? 0);
@@ -63,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             backToList('That account was not found.');
         }
 
-        // an admin must not lock themselves out of the system
+        // an admin must not lock themselves out
         if ($id === (int) $_SESSION['user_id']) {
             backToList('You cannot delete the account you are logged in with.');
         }
@@ -118,7 +118,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         backToList('That account was not found.');
     }
 
-    // checks every field and collects all the problems, then shows them together
+    // checks every field and gathers all the problems, then shows them together
     // in the popup. the lengths match the column sizes in the database
     $errors = [];
 
@@ -275,7 +275,7 @@ $formOld    = $form['old'] ?? [];
 $roles    = ['admin', 'moderator', 'business', 'member'];
 $statuses = ['Active', 'Inactive', 'Banned'];
 
-// the edit popup opens with these values when it has to show an error again
+// the edit popup uses these values when it has to show an error again
 $editOld = $formMode === 'update' ? $formOld : [];
 ?>
 

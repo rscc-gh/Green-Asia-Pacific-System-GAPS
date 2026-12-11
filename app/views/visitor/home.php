@@ -1,47 +1,46 @@
 <?php
 /*
 |--------------------------------------------------------------------------
-| Public landing page (Home)
+| the public home page
 |--------------------------------------------------------------------------
-| This is the only page a visitor sees before signing up, so it pulls real
-| numbers and a short preview of what is on offer straight from gaps_db.
-| It needs no login - every query below is a read-only public listing.
+| the first page a visitor sees. it reads a few counts and a short preview
+| of what is on offer from gaps_db. no login is needed, because every query
+| below only reads.
 */
 
-// Database connection + timezone setup.
+// connect to the database and set the timezone.
 include __DIR__ . '/../../config/conn.php';
 
 /*
 |--------------------------------------------------------------------------
-| 1. Headline numbers
+| 1. the numbers next to the hero text
 |--------------------------------------------------------------------------
-| Three small counts shown in the stat strip next to the hero text. COUNT(*)
-| is used with a WHERE so closed activities, out-of-stock rewards and expired
-| ones are not advertised on the public page.
+| three small counts. each one has a WHERE, so closed activities,
+| out-of-stock rewards and expired ones are not shown to visitors.
 */
 $stats = [
-    // Activities currently open for joining.
+    // activities open to join right now.
     'activities' => (int) mysqli_fetch_row(mysqli_query($conn,
         "SELECT COUNT(*) FROM activities WHERE status = 'Active'"))[0],
 
-    // Rewards still in stock and not past their expiry date.
+    // rewards still in stock and not past their expiry date.
     'rewards'    => (int) mysqli_fetch_row(mysqli_query($conn,
         "SELECT COUNT(*) FROM rewards
          WHERE status = 'Active'
            AND quantity > 0
            AND (expiry_date IS NULL OR expiry_date >= CURDATE())"))[0],
 
-    // Achievements a member can unlock.
+    // badges a member can work towards.
     'badges'     => (int) mysqli_fetch_row(mysqli_query($conn,
         "SELECT COUNT(*) FROM badges"))[0],
 ];
 
 /*
 |--------------------------------------------------------------------------
-| 2. Next few activities
+| 2. the next few activities
 |--------------------------------------------------------------------------
-| Only open ones that have not finished yet, soonest first, so the cards
-| always look current instead of showing old events.
+| only open ones that have not finished, soonest first, so the cards never
+| show an old event.
 */
 $activities = mysqli_query($conn,
     "SELECT title, content, points, start_date, end_date
@@ -52,10 +51,10 @@ $activities = mysqli_query($conn,
 
 /*
 |--------------------------------------------------------------------------
-| 3. Rewards on offer
+| 3. rewards on offer
 |--------------------------------------------------------------------------
-| In stock, still Active, and not expired (expiry_date may be empty, which
-| means "no expiry"). Cheapest first so new members see something reachable.
+| in stock, still Active, and not expired (an empty expiry_date means it
+| never expires). cheapest first, so a new member sees something reachable.
 */
 $rewards = mysqli_query($conn,
     "SELECT title, discount, rebate, point_cost, quantity, expiry_date
@@ -80,7 +79,7 @@ $rewards = mysqli_query($conn,
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/footer.css">
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/home.css">
 
-    <?php // Icon set, same Font Awesome version the logged-in pages use. ?>
+    <?php // the icon font, the same version the logged-in pages use ?>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
@@ -94,7 +93,7 @@ $rewards = mysqli_query($conn,
     <!-- Main Body -->
     <main class="home-main">
 
-        <!-- Hero: the one sentence that explains the site -->
+        <!-- the top of the page: one line that says what the site does -->
         <section class="hero">
             <div class="home-container hero-inner">
 
@@ -124,9 +123,8 @@ $rewards = mysqli_query($conn,
 
                 <?php
                 /*
-                 * Numbers pulled from the database above, inside a card so the
-                 * hero has a visual anchor next to the text instead of three
-                 * loose boxes.
+                 * the counts from above, in a card so the text has a visual
+                 * anchor next to it.
                  */
                 ?>
                 <aside class="hero-panel">
@@ -158,7 +156,7 @@ $rewards = mysqli_query($conn,
             </div>
         </section>
 
-        <!-- How it works: three plain steps, no database needed -->
+        <!-- how it works: three steps, no database needed -->
         <section class="steps">
             <div class="home-container">
 
@@ -189,7 +187,7 @@ $rewards = mysqli_query($conn,
             </div>
         </section>
 
-        <!-- Upcoming activities from the database -->
+        <!-- upcoming activities, read from the database -->
         <section class="showcase">
             <div class="home-container">
 
@@ -205,7 +203,7 @@ $rewards = mysqli_query($conn,
 
                 <?php if (mysqli_num_rows($activities) === 0): ?>
 
-                    <!-- Nothing open right now: say so instead of showing an empty grid. -->
+                    <!-- nothing open right now, so say that -->
                     <p class="empty-note">No activities are open at the moment. Check back soon.</p>
 
                 <?php else: ?>
@@ -221,8 +219,8 @@ $rewards = mysqli_query($conn,
                                 <h3><?= htmlspecialchars($activity['title']) ?></h3>
 
                                 <?php
-                                // Content is capped at 255 chars in the DB, but long text
-                                // still needs trimming here so all cards stay the same height.
+                                // long text is cut short here so every card keeps
+                                // about the same height.
                                 ?>
                                 <p class="card-text"><?= htmlspecialchars($activity['content']) ?></p>
 
@@ -244,7 +242,7 @@ $rewards = mysqli_query($conn,
             </div>
         </section>
 
-        <!-- Rewards on offer from the database -->
+        <!-- rewards on offer, read from the database -->
         <section class="showcase showcase-alt">
             <div class="home-container">
 
@@ -275,7 +273,7 @@ $rewards = mysqli_query($conn,
                                 <h3><?= htmlspecialchars($reward['title']) ?></h3>
 
                                 <p class="card-text">
-                                    <?php // Show whichever offer exists; both are 0 for some rewards. ?>
+                                    <?php // show the offer that exists. some rewards have neither. ?>
                                     <?php if ((int) $reward['discount'] > 0): ?>
                                         <?= (int) $reward['discount'] ?>% discount
                                     <?php elseif ((int) $reward['rebate'] > 0): ?>
@@ -304,7 +302,7 @@ $rewards = mysqli_query($conn,
             </div>
         </section>
 
-        <!-- Closing call to action -->
+        <!-- the last call to action before the footer -->
         <section class="cta">
             <div class="home-container cta-inner">
                 <h2>Ready to start counting your impact?</h2>

@@ -1,22 +1,22 @@
-// this script is for the my rewards created page. the rows come from php, so the
-// js only filters them: it looks at the search box and the status dropdown and
-// hides the rows that do not match, then shows a "no results" line when none are left.
+// my rewards created page. php prints the rows, so the script only filters
+// them: it reads the search box and the status dropdown, hides the rows that do
+// not match, and shows a "no results" line when nothing is left.
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // the pieces of the page this script works with.
+    // the page pieces this script uses.
     const search = document.getElementById("rewardSearch");
     const status = document.getElementById("rewardStatus");
     const reset = document.getElementById("rewardReset");
     const body = document.getElementById("rewardBody");
 
-    // every reward row, as a normal array so it can be filtered.
+    // all reward rows, as an array so they can be filtered.
     function getRows() {
         return Array.from(body.querySelectorAll("tr.data-row"));
     }
 
-    // reads only the text cells of a row, skipping the action cell, so typing a
-    // letter from a button label does not match every row.
+    // reads the text cells only, so a letter from a button label does not
+    // match every row.
     function rowText(row) {
         let text = "";
         row.querySelectorAll("td").forEach(function (cell) {
@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return text.toLowerCase();
     }
 
-    // hides the rows that do not match, and shows the empty line when nothing is left.
+    // hides the rows that do not match, and shows the empty line when none are left.
     function applyFilters() {
         const term = search.value.trim().toLowerCase();
         const pick = status.value;
@@ -43,44 +43,44 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const empty = body.querySelector(".no-results");
 
-        // how many rows are still showing.
+        // how many rows are still visible.
         const visible = rows.filter(function (row) { return !row.hidden; }).length;
 
         if (empty) {
-            // the line only shows when there are rows but none of them match.
+            // the line shows only when rows exist but none match.
             empty.hidden = visible > 0 || rows.length === 0;
         }
     }
 
-    // runs on every keypress and on every status change.
+    // runs on each keypress and each status change.
     search.addEventListener("input", applyFilters);
     status.addEventListener("change", applyFilters);
 
-    // "reset" clears both filters and puts every row back.
+    // reset clears both filters and puts every row back.
     reset.addEventListener("click", function () {
         search.value = "";
         status.value = "";
         applyFilters();
     });
 
-    // the page number buttons under the table are only a look for now.
+    // the page buttons are only a look for now.
     document.querySelectorAll(".pager-btn").forEach(function (button) {
         button.addEventListener("click", function () {
-            // arrows like < and > are ignored, only real numbers are page buttons.
+            // arrows like < and > are ignored, only numbers are page buttons.
             if (!button.textContent.trim().match(/^\d+$/)) {
                 return;
             }
 
-            // take the highlight off the old page number.
+            // move the highlight off the old number.
             document.querySelectorAll(".pager-btn").forEach(function (other) {
                 other.classList.remove("is-current");
             });
 
-            // put it on the one that was clicked.
+            // and onto the one clicked.
             button.classList.add("is-current");
         });
     });
 
-    // run the filter once on load, so the table starts in the right state.
+    // run it once on load, so the table starts right.
     applyFilters();
 });

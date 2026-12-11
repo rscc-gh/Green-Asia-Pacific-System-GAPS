@@ -2,8 +2,8 @@
 // the moderation queue: every post with status 'Flagged'.
 //
 // nothing here deletes a post row. approve sets the status back to 'Active'
-// and remove sets it to 'Removed', the same rule the leader uses for accounts:
-// change the status, never delete the row.
+// and remove sets it to 'Removed'. same rule as accounts: change the status,
+// never delete the row.
 //
 // the search box is a normal get form, so the words stay in the url and
 // survive a refresh or a shared link.
@@ -27,7 +27,7 @@ if (!in_array($_SESSION['user_role'] ?? '', ['admin', 'moderator'], true)) {
 }
 
 // reads the search words. trim() drops stray spaces, and the value only
-// reaches the database through a prepared statement, so it cannot be read
+// reaches the database through a prepared statement, so it can't be read
 // as sql
 $search = trim($_GET['q'] ?? '');
 

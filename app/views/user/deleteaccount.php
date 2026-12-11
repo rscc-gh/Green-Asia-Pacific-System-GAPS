@@ -1,8 +1,8 @@
 <?php
-// the confirmation page for deleting an account, opened from manage accounts.
+// the confirmation page for deleting an account. it opens from manage accounts.
 //
 // deleting does not remove anything. the row is only switched to status
-// 'Inactive', so its posts, points and badges stay and login refuses it.
+// 'Inactive', so its posts, points and badges stay, and login refuses it.
 // this page exists so an admin has to confirm first.
 
 // connects to the database and sets its timezone

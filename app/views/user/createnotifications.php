@@ -1,8 +1,8 @@
 <?php
 // this page has the compose box and the list of announcements already sent.
-// sending is handled by this same page, which saves one
-// notifications row per active user plus an unread notification_reads row,
-// and that unread row is what the bell in the header counts.
+// sending is handled here too. it saves one notifications row per active
+// user plus an unread notification_reads row, and that unread row is what
+// the bell in the header counts.
 
 // connects to the database and sets its timezone
 include __DIR__ . '/../../config/conn.php';
@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             backToNotifications('', 'Please write the announcement before sending it.', $content);
         }
 
-        // the content column holds 255 characters, so longer text would be cut off
+        // the content column holds 255 characters, so longer text gets cut off
         if (strlen($content) > 255) {
             backToNotifications('', 'The announcement must be 255 characters or fewer.', $content);
         }

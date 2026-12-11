@@ -1,8 +1,8 @@
 <?php
-// the confirmation page for removing a flagged post, opened from flagged
+// the confirmation page for removing a flagged post. it opens from flagged
 // posts.
 //
-// same idea as the delete account page: the destructive action gets its own
+// same idea as the delete account page: a destructive action gets its own
 // page showing what is about to go, and only the button on that page changes
 // anything.
 //

@@ -1,8 +1,9 @@
-/* Home / landing page - palette matches visitor-header.css and footer.css */
+/* the home page. it is the first page a visitor sees, and the colours match
+   the visitor header and the footer. */
 
-/* ---------------- Shared furniture ---------------- */
+/* ---------------- shared pieces ---------------- */
 
-/* Width wrapper so every section lines up on the same grid. */
+/* keeps every section inside the same width. */
 .home-container {
     width: 100%;
     max-width: 1120px;
@@ -17,7 +18,7 @@
     color: #111827;
 }
 
-/* Small uppercase label used above section titles. */
+/* the small uppercase label above a section title. */
 .eyebrow {
     display: inline-block;
     margin: 0 0 10px;
@@ -28,7 +29,7 @@
     color: #23845b;
 }
 
-/* ---------------- Hero ---------------- */
+/* ---------------- top section ---------------- */
 
 .hero {
     position: relative;
@@ -63,7 +64,7 @@
     text-transform: uppercase;
 }
 
-/* The little green dot inside the tag. */
+/* the small green dot inside the tag. */
 .hero-tag::before {
     content: "";
     width: 6px;
@@ -81,7 +82,7 @@
     color: #0f172a;
 }
 
-/* Highlighted words: a soft green marker under the text. */
+/* marked words get a soft green line under them. */
 .hero-mark {
     position: relative;
     color: #196b48;
@@ -104,7 +105,7 @@
     align-items: center;
 }
 
-/* ---------------- Buttons ---------------- */
+/* ---------------- buttons ---------------- */
 
 .home-btn {
     display: inline-flex;
@@ -143,7 +144,7 @@
     border-color: #23845b;
 }
 
-/* Button sitting on the green call-to-action band. */
+/* the white button on the green band. */
 .home-btn-light {
     background: #ffffff;
     color: #196b48;
@@ -155,7 +156,7 @@
     transform: translateY(-1px);
 }
 
-/* ---------------- Hero numbers panel ---------------- */
+/* ---------------- numbers panel ---------------- */
 
 .hero-panel {
     background: #ffffff;
@@ -181,7 +182,7 @@
     font-size: 12px;
 }
 
-/* The three database counts, one per row. */
+/* three counts from the database, one per row. */
 .hero-stats {
     margin-top: 8px;
 }
@@ -224,7 +225,7 @@
     color: #9ca3af;
 }
 
-/* ---------------- Section furniture ---------------- */
+/* ---------------- section pieces ---------------- */
 
 .steps,
 .showcase,
@@ -293,7 +294,7 @@
     text-align: center;
 }
 
-/* ---------------- How it works ---------------- */
+/* ---------------- how it works ---------------- */
 
 .step-grid {
     display: grid;
@@ -311,7 +312,7 @@
     transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
 }
 
-/* Green line across the top of every step card. */
+/* the green line across the top of a step card. */
 .step-card::before {
     content: "";
     position: absolute;
@@ -360,7 +361,7 @@
     color: #6b7280;
 }
 
-/* ---------------- Activity / reward cards ---------------- */
+/* ---------------- activity and reward cards ---------------- */
 
 .card-grid {
     display: grid;
@@ -402,7 +403,7 @@
     line-height: 1.35;
     font-weight: 600;
     color: #0f172a;
-    /* Long titles never spill out of the card. */
+    /* long titles wrap instead of spilling out. */
     overflow-wrap: anywhere;
 }
 
@@ -427,7 +428,7 @@
     color: #23845b;
 }
 
-/* ---------------- Closing call to action ---------------- */
+/* ---------------- closing band ---------------- */
 
 .cta {
     position: relative;
@@ -437,7 +438,7 @@
     overflow: hidden;
 }
 
-/* Soft glow behind the text so the band does not look flat. */
+/* a soft glow behind the text, so the band is not flat. */
 .cta::before {
     content: "";
     position: absolute;
@@ -470,7 +471,7 @@
     color: #d1fae5;
 }
 
-/* ---------------- Responsive ---------------- */
+/* ---------------- small screens ---------------- */
 
 @media (max-width: 900px) {
     .hero {
