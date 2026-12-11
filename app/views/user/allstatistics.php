@@ -1,18 +1,13 @@
 <?php
-/*
-|--------------------------------------------------------------------------
-| All Post Statistics (admin)
-|--------------------------------------------------------------------------
-| Four headline numbers, a bar chart and a table of posts - all read from
-| gaps_db. The date filters live in the URL (?page=allstatistics&range=week
-| &start=2026-01-01&end=2026-12-31) so a refresh or a shared link keeps them.
-*/
+// this page shows six numbers, a bar chart and a table of posts, all read
+// from the database. the date filters live in the url, so a refresh or a
+// shared link keeps them.
 
 // connects to the database and sets its timezone
 include __DIR__ . '/../../config/conn.php';
 
-// Admins only. Same order as Manage Accounts: login first, then the role.
-// The database stores roles in lowercase, so compare against 'admin'.
+// admins only. login is checked first, then the role. roles are saved in
+// lowercase, so this compares against 'admin'
 if (empty($_SESSION['user_id'])) {
     header('Location: /RWDD2507/public/?page=login');
     exit;
@@ -50,14 +45,19 @@ if ($startDate && $endDate && $startDate <= $endDate) {
     $end   = '';
 }
 
-// Turn the chosen filter into one SQL condition per table.
-$postCond    = '';
-$commentCond = '';
+// turns the chosen filter into one sql condition per table
+$postCond     = '';
+$commentCond  = '';
+$activityCond = '';
+$completeCond = '';
 
 if ($start !== '') {
-    // Fixed, validated dates: "2026-01-01 00:00:00" to "2026-12-31 23:59:59".
-    $postCond    .= " AND p.date_created BETWEEN '{$start} 00:00:00' AND '{$end} 23:59:59'";
-    $commentCond .= " AND c.date_created BETWEEN '{$start} 00:00:00' AND '{$end} 23:59:59'";
+    // checked dates, so this becomes 2026-01-01 00:00:00 to 2026-12-31 23:59:59
+    $postCond     .= " AND p.date_created BETWEEN '{$start} 00:00:00' AND '{$end} 23:59:59'";
+    $commentCond  .= " AND c.date_created BETWEEN '{$start} 00:00:00' AND '{$end} 23:59:59'";
+    // activities are counted from the day they start
+    $activityCond .= " AND a.start_date BETWEEN '{$start} 00:00:00' AND '{$end} 23:59:59'";
+    $completeCond .= " AND ac.date_completed BETWEEN '{$start} 00:00:00' AND '{$end} 23:59:59'";
 } elseif ($range === 'week') {
     $postCond     .= " AND p.date_created >= NOW() - INTERVAL 7 DAY";
     $commentCond  .= " AND c.date_created >= NOW() - INTERVAL 7 DAY";
@@ -69,19 +69,17 @@ if ($start !== '') {
     $activityCond .= " AND a.start_date >= NOW() - INTERVAL 30 DAY";
     $completeCond .= " AND ac.date_completed >= NOW() - INTERVAL 30 DAY";
 } elseif ($range === 'year') {
-    // From 1 January of the current year.
-    $postCond    .= " AND p.date_created >= DATE_FORMAT(NOW(), '%Y-01-01')";
-    $commentCond .= " AND c.date_created >= DATE_FORMAT(NOW(), '%Y-01-01')";
+    // from the first day of this year
+    $postCond     .= " AND p.date_created >= DATE_FORMAT(NOW(), '%Y-01-01')";
+    $commentCond  .= " AND c.date_created >= DATE_FORMAT(NOW(), '%Y-01-01')";
+    $activityCond .= " AND a.start_date >= DATE_FORMAT(NOW(), '%Y-01-01')";
+    $completeCond .= " AND ac.date_completed >= DATE_FORMAT(NOW(), '%Y-01-01')";
 }
 
-/*
-|--------------------------------------------------------------------------
-| 2. The four summary numbers
-|--------------------------------------------------------------------------
-| Plain COUNT(*) queries. Each is read as row 0, column 0 of the result.
-*/
+// the numbers at the top. each one is a simple count(*) read as the
+// first row and first column of its result
 
-// Every post in the chosen period.
+// every post in the chosen period
 $totalPosts = (int) mysqli_fetch_row(mysqli_query($conn,
     "SELECT COUNT(*) FROM posts p WHERE 1=1 {$postCond}"))[0];
 
@@ -101,13 +99,17 @@ $userComments = (int) mysqli_fetch_row(mysqli_query($conn,
      JOIN users u ON u.user_id = c.user_id
      WHERE u.user_role = 'member' {$commentCond}"))[0];
 
-/*
-|--------------------------------------------------------------------------
-| 3. Chart data: posts per month for the last 6 months
-|--------------------------------------------------------------------------
-| The chart always shows recent months rather than following the filter,
-| otherwise "Last 7 days" would usually draw one single bar.
-*/
+// activities created in the chosen period, so this number moves as soon as an
+// admin posts a new activity
+$totalActivities = (int) mysqli_fetch_row(mysqli_query($conn,
+    "SELECT COUNT(*) FROM activities a WHERE 1=1 {$activityCond}"))[0];
+
+// members who finished an activity in the chosen period
+$totalCompleted = (int) mysqli_fetch_row(mysqli_query($conn,
+    "SELECT COUNT(*) FROM activity_completion ac WHERE ac.status = 'Complete' {$completeCond}"))[0];
+
+// the chart always shows the last six months, not the chosen filter,
+// because "last 7 days" would usually draw a single bar
 $monthRows = mysqli_query($conn,
     "SELECT DATE_FORMAT(date_created, '%Y-%m') AS ym, COUNT(*) AS total
      FROM posts
@@ -162,7 +164,7 @@ $statCards = [
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>All Statistics</title>
 
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/global.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/global.css') ?>">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/global.css">
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/user-header.css">
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/footer.css">
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/sidebar.css">

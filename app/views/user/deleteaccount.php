@@ -1,15 +1,9 @@
 <?php
-/*
-|--------------------------------------------------------------------------
-| Delete Account (confirmation page)
-|--------------------------------------------------------------------------
-| Reached from the Delete button on Manage Accounts: ?page=deleteaccount&id=N
-|
-| Deleting an account does NOT remove it from the database. The leader's
-| rule is that the row is only switched to status = 'Inactive', so its
-| posts, points and badges stay and login.php refuses the account.
-| This page exists so an admin has to confirm before that happens.
-*/
+// the confirmation page for deleting an account. it opens from manage accounts.
+//
+// deleting does not remove anything. the row is only switched to status
+// 'Inactive', so its posts, points and badges stay, and login refuses it.
+// this page exists so an admin has to confirm first.
 
 // connects to the database and sets its timezone
 include __DIR__ . '/../../config/conn.php';
@@ -61,7 +55,7 @@ if (!$account) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Delete Account</title>
 
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/global.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/global.css') ?>">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/global.css">
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/user-header.css">
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/footer.css">
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/sidebar.css">
@@ -135,10 +129,8 @@ if (!$account) {
                 <?php endif; ?>
 
                 <?php
-                /*
-                 * The confirm button posts to the same action file that handles
-                 * create and edit. action=delete only sets status = 'Inactive'.
-                 */
+                // this posts to the same page as create and edit, and
+                // action=delete only sets the status to inactive
                 ?>
                 <div class="delete-actions">
                     <form method="post" action="/RWDD2507/public/?page=manageaccounts">

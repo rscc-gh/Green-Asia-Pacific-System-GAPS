@@ -1,12 +1,7 @@
-/*
- * All statistics page: prints the numbers and draws the bar chart.
- *
- * The numbers do not live in this file any more. allstatistics.php runs the
- * COUNT(*) queries and prints them as window.gapsStats / window.gapsChart
- * just before this script loads, so the page always shows real data.
- * The old hardcoded values below are kept only as a fallback in case the
- * script is ever loaded on a page that forgot to set them.
- */
+// all statistics page: fills the six cards and draws the bar chart.
+// the numbers come from allstatistics.php, which counts them in the database
+// and writes them into the page before this file runs.
+// the zeroes below only cover a page that forgot to set them.
 
 const postStats = window.gapsStats || {
     totalPosts: 0,
@@ -21,7 +16,7 @@ const chartData = window.gapsChart || [];
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Summary cards - one value per stat card in the HTML.
+    // one card per id from the html.
     document.getElementById("totalPosts").textContent = postStats.totalPosts;
     document.getElementById("totalComments").textContent = postStats.totalComments;
     document.getElementById("reportedPosts").textContent = postStats.reportedPosts;
@@ -29,15 +24,15 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("totalActivities").textContent = postStats.totalActivities;
     document.getElementById("totalCompleted").textContent = postStats.totalCompleted;
 
-    // Bar chart
+    // the empty box that the bars go into.
     const chart = document.getElementById("postChart");
 
-    // Nothing to draw (or no chart container on the page): stop here.
+    // nothing to draw, so stop here.
     if (!chart || chartData.length === 0) {
         return;
     }
 
-    // The tallest bar becomes 100%, every other bar is relative to it.
+    // the tallest bar is 100%, the rest are measured against it.
     const highest = Math.max.apply(null, chartData.map(function (item) {
         return item.value;
     }));

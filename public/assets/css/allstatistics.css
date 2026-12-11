@@ -1,10 +1,15 @@
+/* styles for the all statistics page. it covers the pale green background,
+   the six number cards, the bar chart and the table under it.
+   all colours come from the shared set, so new pages keep the same look. */
 
+/* page wrapper: padding plus the pale green background. */
 .page-main {
     padding: 22px 24px 48px;
     background: #f0fdf5;
 }
 
 
+/* title on the left, the back button on the right. */
 .page-head {
     display: flex;
     flex-wrap: wrap;
@@ -21,6 +26,7 @@
     color: #0f172a;
 }
 
+/* small grey line under the title. */
 .page-sub {
     margin: 4px 0 0;
     font-size: 12.5px;
@@ -28,6 +34,7 @@
 }
 
 
+/* every button on this page starts from this look. */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -44,6 +51,7 @@
     white-space: nowrap;
 }
 
+/* the quiet button: white with a grey edge. */
 .btn-ghost {
     color: #4b5563;
     background: #fff;
@@ -59,6 +67,7 @@
 }
 
 
+/* the two date boxes and the filter dropdown in one row. */
 .filter-row {
     display: flex;
     flex-wrap: wrap;
@@ -101,6 +110,7 @@
     cursor: pointer;
 }
 
+/* green ring on the field you are using. */
 .filter-field input:focus,
 .filter-field select:focus {
     outline: none;
@@ -109,6 +119,7 @@
 }
 
 
+/* the six number cards, three across, so two even rows. */
 .stat-cards {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -130,6 +141,7 @@
     color: #6b7280;
 }
 
+/* the big green number on a card. */
 .stat-value {
     margin: 6px 0 0;
     font-size: 24px;
@@ -139,6 +151,7 @@
 }
 
 
+/* the card around the bar chart. */
 .chart-card {
     padding: 18px 18px 12px;
     background: #fff;
@@ -147,6 +160,7 @@
     margin-bottom: 18px;
 }
 
+/* the bars sit on one line, so they line up at the bottom. */
 .chart {
     display: flex;
     align-items: flex-end;
@@ -168,6 +182,7 @@
     height: 100%;
 }
 
+/* the bar itself. allstatistics.js sets the height, as a % of the tallest. */
 .bar {
     width: 100%;
     max-width: 62px;
@@ -176,12 +191,14 @@
     border-radius: 4px 4px 0 0;
 }
 
+/* the count above a bar. */
 .bar-value {
     font-size: 11.5px;
     font-weight: 600;
     color: #4b5563;
 }
 
+/* the month under a bar. */
 .bar-label {
     padding-top: 6px;
     font-size: 11px;
@@ -196,6 +213,7 @@
 }
 
 
+/* the table card scrolls sideways on a small screen. */
 .table-card {
     background: #fff;
     border: 1px solid #e9eaee;
@@ -203,12 +221,14 @@
     overflow-x: auto;
 }
 
+/* the recent posts behind the numbers. */
 .data-table {
     width: 100%;
     border-collapse: collapse;
     font-size: 13px;
 }
 
+/* table head: mint fill and small uppercase labels. */
 .data-table th {
     text-align: left;
     padding: 12px 16px;
@@ -222,6 +242,7 @@
     white-space: nowrap;
 }
 
+/* body cells with a thin line between rows. */
 .data-table td {
     padding: 12px 16px;
     color: #4b5563;
@@ -241,12 +262,14 @@
 }
 
 
+/* tablet: two cards per row instead of three. */
 @media (max-width: 900px) {
     .stat-cards {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
+/* phone: less padding, a shorter chart, fewer columns. */
 @media (max-width: 640px) {
     .page-main {
         padding: 16px 14px 36px;
