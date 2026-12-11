@@ -1,16 +1,10 @@
-/* styles for the manage accounts page and the delete account page, which
-   share this file. it covers the search row, the account table, the create
-   and edit popups, and the small delete card.
-   all colours come from the shared set, so the pages look the same. */
 
-/* page wrapper: padding plus the pale green background. */
 .page-main {
     padding: 22px 24px 48px;
     background: #f0fdf5;
 }
 
 
-/* title on the left, create account on the right. */
 .page-head {
     display: flex;
     flex-wrap: wrap;
@@ -27,7 +21,6 @@
     color: #0f172a;
 }
 
-/* small grey line under the title. */
 .page-sub {
     margin: 4px 0 0;
     font-size: 12.5px;
@@ -35,7 +28,6 @@
 }
 
 
-/* every button on this page starts from this look. */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -52,7 +44,6 @@
     white-space: nowrap;
 }
 
-/* the main green button. */
 .btn-primary {
     color: #fff;
     background: #23845b;
@@ -64,7 +55,6 @@
     border-color: #196b48;
 }
 
-/* the quiet button: white with a grey edge. */
 .btn-ghost {
     color: #4b5563;
     background: #fff;
@@ -80,7 +70,6 @@
 }
 
 
-/* search box on the left, role and status dropdowns beside it. */
 .filter-row {
     display: flex;
     flex-wrap: wrap;
@@ -89,14 +78,12 @@
     margin-bottom: 16px;
 }
 
-/* the search box holds its icon, so it needs a relative box. */
 .filter-search {
     position: relative;
     flex: 1 1 240px;
     min-width: 0;
 }
 
-/* the magnifier sits on the input and lets clicks through. */
 .filter-search i {
     position: absolute;
     left: 12px;
@@ -107,7 +94,6 @@
     pointer-events: none;
 }
 
-/* extra left padding, so text starts after the icon. */
 .filter-search input {
     width: 100%;
     box-sizing: border-box;
@@ -131,7 +117,6 @@
     cursor: pointer;
 }
 
-/* green ring on the field you are using. */
 .filter-search input:focus,
 .filter-row select:focus {
     outline: none;
@@ -140,7 +125,6 @@
 }
 
 
-/* the table card scrolls sideways on a small screen. */
 .table-card {
     background: #fff;
     border: 1px solid #e9eaee;
@@ -148,14 +132,12 @@
     overflow-x: auto;
 }
 
-/* the table with every account. */
 .data-table {
     width: 100%;
     border-collapse: collapse;
     font-size: 13px;
 }
 
-/* table head: mint fill and small uppercase labels. */
 .data-table th {
     text-align: left;
     padding: 12px 16px;
@@ -169,7 +151,6 @@
     white-space: nowrap;
 }
 
-/* body cells with a thin line between rows. */
 .data-table td {
     padding: 12px 16px;
     color: #4b5563;
@@ -183,14 +164,12 @@
 }
 
 
-/* edit and delete sit side by side in the action column. */
 .row-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
 }
 
-/* the small button inside a table row. */
 .row-btn {
     padding: 5px 10px;
     font-family: inherit;
@@ -228,8 +207,8 @@
 
 /* ---------------- create / edit popup ---------------- */
 
-/* the dark sheet behind an open popup. the card is centred in the space
-   that is left under the header. */
+/* Dark backdrop that covers the page while a popup is open.
+align-items: center puts the card in the middle of the screen. */
 .modal-overlay {
     position: fixed;
     inset: 0;
@@ -247,7 +226,7 @@
     backdrop-filter: blur(2px);
 }
 
-/* the card slides up as the dark sheet fades in. */
+/* The card slides up slightly while the backdrop fades in. */
 @keyframes modalIn {
     from {
         opacity: 0;
@@ -297,7 +276,7 @@
     color: #0f172a;
 }
 
-/* the round grey close button, top right. */
+/* Round grey close button in the top-right corner. */
 .modal-close {
     display: flex;
     align-items: center;
@@ -324,7 +303,7 @@
     padding: 16px 22px 18px;
 }
 
-/* two columns when wide, one column when narrow. */
+/* Two columns on desktop, one column on narrow screens. */
 .form-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -375,7 +354,7 @@
     color: #6b7280;
 }
 
-/* the red box that lists what the server refused. */
+/* Red box listing everything the server rejected. */
 .form-errors {
     margin: 0 0 14px;
     padding: 10px 12px 10px 26px;
@@ -527,7 +506,6 @@
     overflow-wrap: anywhere;
 }
 
-/* the amber line that warns what delete does. */
 .delete-note {
     margin: 0 0 16px;
     font-size: 13px;
@@ -555,7 +533,6 @@
 }
 
 
-/* tablet: drop the fourth column so the table fits. */
 @media (max-width: 900px) {
     .data-table th:nth-child(4),
     .data-table td:nth-child(4) {

@@ -1,8 +1,4 @@
-/* styles for the my activities created page, where an admin or moderator
-   sees the activities they made. it covers the search row, the activity table,
-   the status pills and the page buttons under the table. */
 
-/* page wrapper: padding plus the pale green background. */
 .page-main {
     padding: 22px 24px 48px;
     background: #f0fdf5;
@@ -34,7 +30,6 @@
 }
 
 
-/* every button on this page starts from this look. */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -51,7 +46,6 @@
     white-space: nowrap;
 }
 
-/* the main green button. */
 .btn-primary {
     color: #fff;
     background: #23845b;
@@ -63,7 +57,6 @@
     border-color: #196b48;
 }
 
-/* the quiet button: white with a grey edge. */
 .btn-ghost {
     color: #4b5563;
     background: #fff;
@@ -79,7 +72,6 @@
 }
 
 
-/* search box, status dropdown and reset, all in one row. */
 .filter-row {
     display: flex;
     flex-wrap: wrap;
@@ -88,14 +80,12 @@
     margin-bottom: 16px;
 }
 
-/* the search box holds its icon, so it needs a relative box. */
 .filter-search {
     position: relative;
     flex: 1 1 240px;
     min-width: 0;
 }
 
-/* the magnifier sits on the input and lets clicks through. */
 .filter-search i {
     position: absolute;
     left: 12px;
@@ -106,7 +96,6 @@
     pointer-events: none;
 }
 
-/* extra left padding, so text starts after the icon. */
 .filter-search input {
     width: 100%;
     box-sizing: border-box;
@@ -130,7 +119,6 @@
     cursor: pointer;
 }
 
-/* green ring on the field you are using. */
 .filter-search input:focus,
 .filter-row select:focus {
     outline: none;
@@ -139,7 +127,6 @@
 }
 
 
-/* the table card scrolls sideways on a small screen. */
 .table-card {
     background: #fff;
     border: 1px solid #e9eaee;
@@ -154,7 +141,6 @@
     font-size: 13px;
 }
 
-/* table head: mint fill and small uppercase labels. */
 .data-table th {
     text-align: left;
     padding: 12px 16px;
@@ -168,7 +154,6 @@
     white-space: nowrap;
 }
 
-/* body cells with a thin line between rows. */
 .data-table td {
     padding: 12px 16px;
     color: #4b5563;
@@ -182,7 +167,6 @@
 }
 
 
-/* the activity name, darker so it stands out. */
 .cell-title {
     font-weight: 500;
     color: #0f172a;
@@ -199,7 +183,6 @@
     white-space: nowrap;
 }
 
-/* open activities get the green pill. */
 .badge-open {
     color: #196b48;
     background: #c5f9d7;
@@ -211,7 +194,6 @@
     background: #e9eaee;
 }
 
-/* drafts are amber, since they are not live yet. */
 .badge-draft {
     color: #92400e;
     background: #fef3c7;
@@ -225,7 +207,6 @@
     gap: 6px;
 }
 
-/* the small button inside a table row. */
 .row-btn {
     padding: 5px 10px;
     font-family: inherit;
@@ -261,7 +242,6 @@
 }
 
 
-/* the page buttons under the table. */
 .pager {
     display: flex;
     justify-content: flex-end;
@@ -294,7 +274,6 @@
 }
 
 
-/* tablet: drop columns 4 and 5 so the table fits. */
 @media (max-width: 900px) {
     .data-table th:nth-child(4),
     .data-table td:nth-child(4),
