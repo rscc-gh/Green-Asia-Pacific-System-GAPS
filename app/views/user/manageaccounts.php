@@ -2,12 +2,10 @@
 // connects to the database and sets its timezone
 include __DIR__ . '/../../config/conn.php';
 
-<<<<<<< HEAD
-// this page is only for an admin who is logged in, so the two checks below
-=======
 // this page is for a logged-in admin only. the two checks below
->>>>>>> origin/rwdd2507tj11
 // send everyone else away before any data is loaded
+
+$changed = false;
 
 // no user id in the session means nobody is logged in, so go to login
 if (empty($_SESSION['user_id'])) {
@@ -22,8 +20,6 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
     exit;
 }
 
-<<<<<<< HEAD
-=======
 // ---- the forms on this page post back to here ----
 // create, edit and delete all send their form to this same page, so the code
 // below runs first and then redirects, and a refresh never sends it twice.
@@ -254,7 +250,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     backToList($changed > 0 ? 'Account updated.' : 'Nothing changed.');
 }
 
->>>>>>> origin/rwdd2507tj11
 // this pulls every account with only the columns the table and the edit
 // popup need
 $result = mysqli_query($conn,
@@ -262,20 +257,12 @@ $result = mysqli_query($conn,
      FROM users
      ORDER BY user_id ASC");
 
-<<<<<<< HEAD
-// the action file leaves a message here after a create, edit or delete, and
-=======
 // this page leaves a message here after a create, edit or delete, and
->>>>>>> origin/rwdd2507tj11
 // it is cleared right away so a refresh does not show it twice
 $msg = $_SESSION['account_msg'] ?? '';
 unset($_SESSION['account_msg']);
 
-<<<<<<< HEAD
-// when a form comes back with errors the action file saves what was typed
-=======
 // when a form comes back with errors it saves what was typed
->>>>>>> origin/rwdd2507tj11
 // plus the errors, so this reopens the same popup with them instead of an
 // empty one
 $form       = $_SESSION['account_form'] ?? null;
@@ -290,11 +277,7 @@ $formOld    = $form['old'] ?? [];
 $roles    = ['admin', 'moderator', 'business', 'member'];
 $statuses = ['Active', 'Inactive', 'Banned'];
 
-<<<<<<< HEAD
-// the edit popup opens with these values when it has to show an error again
-=======
 // the edit popup uses these values when it has to show an error again
->>>>>>> origin/rwdd2507tj11
 $editOld = $formMode === 'update' ? $formOld : [];
 ?>
 
