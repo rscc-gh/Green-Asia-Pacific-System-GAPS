@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /* this is the stylesheet for the all statistics page, the page the admin and
    the moderator open from the sidebar. it styles the mint page background, the
    four number cards, the bar chart and the table under the chart.
@@ -8,13 +9,24 @@
    red and amber stay as they are, the set has no danger or warning colour. */
 
 /* page wrapper: space around the content and the pale mint background. */
+=======
+/* styles for the all statistics page. it covers the pale green background,
+   the six number cards, the bar chart and the table under it.
+   all colours come from the shared set, so new pages keep the same look. */
+
+/* page wrapper: padding plus the pale green background. */
+>>>>>>> origin/rwdd2507tj11
 .page-main {
     padding: 22px 24px 48px;
     background: #f0fdf5;
 }
 
 
+<<<<<<< HEAD
 /* title on the left, the export button on the right. */
+=======
+/* title on the left, the back button on the right. */
+>>>>>>> origin/rwdd2507tj11
 .page-head {
     display: flex;
     flex-wrap: wrap;
@@ -31,7 +43,11 @@
     color: #0f172a;
 }
 
+<<<<<<< HEAD
 /* small grey line under the page title. */
+=======
+/* small grey line under the title. */
+>>>>>>> origin/rwdd2507tj11
 .page-sub {
     margin: 4px 0 0;
     font-size: 12.5px;
@@ -39,7 +55,11 @@
 }
 
 
+<<<<<<< HEAD
 /* the shared look of every button on this page. */
+=======
+/* every button on this page starts from this look. */
+>>>>>>> origin/rwdd2507tj11
 .btn {
     display: inline-flex;
     align-items: center;
@@ -56,7 +76,11 @@
     white-space: nowrap;
 }
 
+<<<<<<< HEAD
 /* the quiet version: white with a grey edge. */
+=======
+/* the quiet button: white with a grey edge. */
+>>>>>>> origin/rwdd2507tj11
 .btn-ghost {
     color: #4b5563;
     background: #fff;
@@ -72,7 +96,11 @@
 }
 
 
+<<<<<<< HEAD
 /* search box and the two dropdowns, all in one row. */
+=======
+/* the two date boxes and the filter dropdown in one row. */
+>>>>>>> origin/rwdd2507tj11
 .filter-row {
     display: flex;
     flex-wrap: wrap;
@@ -115,7 +143,11 @@
     cursor: pointer;
 }
 
+<<<<<<< HEAD
 /* green ring while the field is in use, so you can see where you are typing. */
+=======
+/* green ring on the field you are using. */
+>>>>>>> origin/rwdd2507tj11
 .filter-field input:focus,
 .filter-field select:focus {
     outline: none;
@@ -124,10 +156,14 @@
 }
 
 
+<<<<<<< HEAD
 /* the four number cards, four across on desktop. */
+=======
+/* the six number cards, three across, so two even rows. */
+>>>>>>> origin/rwdd2507tj11
 .stat-cards {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
     margin-bottom: 18px;
 }
@@ -146,7 +182,11 @@
     color: #6b7280;
 }
 
+<<<<<<< HEAD
 /* the big green number inside a card. */
+=======
+/* the big green number on a card. */
+>>>>>>> origin/rwdd2507tj11
 .stat-value {
     margin: 6px 0 0;
     font-size: 24px;
@@ -156,7 +196,11 @@
 }
 
 
+<<<<<<< HEAD
 /* the white card that holds the bar chart. */
+=======
+/* the card around the bar chart. */
+>>>>>>> origin/rwdd2507tj11
 .chart-card {
     padding: 18px 18px 12px;
     background: #fff;
@@ -165,7 +209,11 @@
     margin-bottom: 18px;
 }
 
+<<<<<<< HEAD
 /* flex row of bars, pushed to the bottom so they all stand on the same line. */
+=======
+/* the bars sit on one line, so they line up at the bottom. */
+>>>>>>> origin/rwdd2507tj11
 .chart {
     display: flex;
     align-items: flex-end;
@@ -187,7 +235,11 @@
     height: 100%;
 }
 
+<<<<<<< HEAD
 /* the bar itself. allstatistics.js sets the height as a % of the tallest bar. */
+=======
+/* the bar itself. allstatistics.js sets the height, as a % of the tallest. */
+>>>>>>> origin/rwdd2507tj11
 .bar {
     width: 100%;
     max-width: 62px;
@@ -196,14 +248,22 @@
     border-radius: 4px 4px 0 0;
 }
 
+<<<<<<< HEAD
 /* the number above a bar. */
+=======
+/* the count above a bar. */
+>>>>>>> origin/rwdd2507tj11
 .bar-value {
     font-size: 11.5px;
     font-weight: 600;
     color: #4b5563;
 }
 
+<<<<<<< HEAD
 /* the month label under a bar. */
+=======
+/* the month under a bar. */
+>>>>>>> origin/rwdd2507tj11
 .bar-label {
     padding-top: 6px;
     font-size: 11px;
@@ -218,7 +278,11 @@
 }
 
 
+<<<<<<< HEAD
 /* card around the table, it scrolls sideways on a small screen. */
+=======
+/* the table card scrolls sideways on a small screen. */
+>>>>>>> origin/rwdd2507tj11
 .table-card {
     background: #fff;
     border: 1px solid #e9eaee;
@@ -226,14 +290,22 @@
     overflow-x: auto;
 }
 
+<<<<<<< HEAD
 /* the table that lists the recent posts behind the numbers. */
+=======
+/* the recent posts behind the numbers. */
+>>>>>>> origin/rwdd2507tj11
 .data-table {
     width: 100%;
     border-collapse: collapse;
     font-size: 13px;
 }
 
+<<<<<<< HEAD
 /* table head: mint background and small upper case labels. */
+=======
+/* table head: mint fill and small uppercase labels. */
+>>>>>>> origin/rwdd2507tj11
 .data-table th {
     text-align: left;
     padding: 12px 16px;
@@ -247,7 +319,11 @@
     white-space: nowrap;
 }
 
+<<<<<<< HEAD
 /* body cells, with a thin line between the rows. */
+=======
+/* body cells with a thin line between rows. */
+>>>>>>> origin/rwdd2507tj11
 .data-table td {
     padding: 12px 16px;
     color: #4b5563;
@@ -267,14 +343,22 @@
 }
 
 
+<<<<<<< HEAD
 /* tablet: two cards per row instead of four. */
+=======
+/* tablet: two cards per row instead of three. */
+>>>>>>> origin/rwdd2507tj11
 @media (max-width: 900px) {
     .stat-cards {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
+<<<<<<< HEAD
 /* phone: less padding, a shorter chart and fewer table columns. */
+=======
+/* phone: less padding, a shorter chart, fewer columns. */
+>>>>>>> origin/rwdd2507tj11
 @media (max-width: 640px) {
     .page-main {
         padding: 16px 14px 36px;

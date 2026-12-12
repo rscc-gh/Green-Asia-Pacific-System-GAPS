@@ -1,8 +1,15 @@
 <?php
+<<<<<<< HEAD
 // the confirmation page for removing a flagged post, opened from flagged
 // posts.
 //
 // same idea as the delete account page: the destructive action gets its own
+=======
+// the confirmation page for removing a flagged post. it opens from flagged
+// posts.
+//
+// same idea as the delete account page: a destructive action gets its own
+>>>>>>> origin/rwdd2507tj11
 // page showing what is about to go, and only the button on that page changes
 // anything.
 //
@@ -139,8 +146,13 @@ if (!$post || $post['status'] !== 'Flagged') {
                     </div>
                 </dl>
 
+<<<<<<< HEAD
                 <?php // the confirm form. action=remove is what the action file looks for ?>
                 <form method="post" action="/RWDD2507/public/?page=flaggedpost" class="delete-actions">
+=======
+                <?php // the confirm form. action=remove is what the flagged posts page looks for ?>
+                <form method="post" action="/RWDD2507/public/?page=flaggedposts" class="delete-actions">
+>>>>>>> origin/rwdd2507tj11
 
                     <input type="hidden" name="action" value="remove">
                     <input type="hidden" name="post_id" value="<?= (int) $post['post_id'] ?>">

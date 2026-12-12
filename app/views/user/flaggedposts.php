@@ -2,8 +2,13 @@
 // the moderation queue: every post with status 'Flagged'.
 //
 // nothing here deletes a post row. approve sets the status back to 'Active'
+<<<<<<< HEAD
 // and remove sets it to 'Removed', the same rule the leader uses for accounts:
 // change the status, never delete the row.
+=======
+// and remove sets it to 'Removed'. same rule as accounts: change the status,
+// never delete the row.
+>>>>>>> origin/rwdd2507tj11
 //
 // the search box is a normal get form, so the words stay in the url and
 // survive a refresh or a shared link.
@@ -27,11 +32,74 @@ if (!in_array($_SESSION['user_role'] ?? '', ['admin', 'moderator'], true)) {
 }
 
 // reads the search words. trim() drops stray spaces, and the value only
+<<<<<<< HEAD
 // reaches the database through a prepared statement, so it cannot be read
 // as sql
 $search = trim($_GET['q'] ?? '');
 
 // the message left behind by the action file after an approve or remove
+=======
+// reaches the database through a prepared statement, so it can't be read
+// as sql
+$search = trim($_GET['q'] ?? '');
+
+// ---- the buttons on this page post back to here ----
+// approve and remove both post to this same page, so the code below runs first
+// and then redirects, and a refresh never repeats the change.
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // sends the browser back to the queue with a message, so a refresh never
+    // repeats the change. the page reads that message and clears it
+    function backToFlaggedPosts(string $msg): void
+    {
+        $_SESSION['flagged_msg'] = $msg;
+        header('Location: /RWDD2507/public/?page=flaggedposts');
+        exit;
+    }
+
+    $action = $_POST['action'] ?? '';
+    $postId = (int) ($_POST['post_id'] ?? 0);
+
+    // a post id is needed for both actions
+    if ($postId <= 0) {
+        backToFlaggedPosts('That post was not found.');
+    }
+
+    // works out the new status from the action, and anything else is refused
+    $newStatus = [
+        'approve' => 'Active',
+        'remove'  => 'Removed',
+    ][$action] ?? null;
+
+    if ($newStatus === null) {
+        backToFlaggedPosts('That request was not valid.');
+    }
+
+    // makes the change. the where clause also asks for 'Flagged', so a post that
+    // someone else already handled is left alone, and affected_rows says whether
+    // anything actually changed
+    try {
+        $stmt = mysqli_prepare($conn,
+            "UPDATE posts SET status = ? WHERE post_id = ? AND status = 'Flagged'");
+        mysqli_stmt_bind_param($stmt, "si", $newStatus, $postId);
+        mysqli_stmt_execute($stmt);
+        $changed = mysqli_stmt_affected_rows($stmt) > 0;
+        mysqli_stmt_close($stmt);
+    } catch (mysqli_sql_exception $e) {
+        backToFlaggedPosts('The post could not be updated. Please try again.');
+    }
+
+    if (!$changed) {
+        backToFlaggedPosts('That post was already reviewed.');
+    }
+
+    backToFlaggedPosts($action === 'approve'
+        ? 'Post #' . $postId . ' approved. It is visible again.'
+        : 'Post #' . $postId . ' removed. Its status is now Removed.');
+}
+
+// the message left behind by this page after an approve or remove
+>>>>>>> origin/rwdd2507tj11
 $notice = $_SESSION['flagged_msg'] ?? '';
 unset($_SESSION['flagged_msg']);
 
@@ -209,7 +277,11 @@ $flaggedCount = mysqli_num_rows($posts);
                                         <div class="row-actions">
 
                                             <?php // approve is a one button form post, so the change happens on the server and a refresh can never repeat it ?>
+<<<<<<< HEAD
                                             <form method="post" action="/RWDD2507/public/?page=flaggedpost">
+=======
+                                            <form method="post" action="/RWDD2507/public/?page=flaggedposts">
+>>>>>>> origin/rwdd2507tj11
                                                 <input type="hidden" name="action" value="approve">
                                                 <input type="hidden" name="post_id" value="<?= (int) $post['post_id'] ?>">
                                                 <button type="submit" class="row-btn row-btn-approve">

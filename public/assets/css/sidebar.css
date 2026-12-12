@@ -1,6 +1,6 @@
 
 
-/* Sidebar container */
+/* the sidebar itself. it stays on the left and the page scrolls beside it. */
 .sidebar {
     width: 250px;
     min-width: 250px;
@@ -14,13 +14,13 @@
     flex-direction: column;
 }
 
-/* Collapsed sidebar */
+/* closed: the width goes to zero, so only the page is left. */
 .sidebar.closed {
     width: 0;
     min-width: 0;
 }
 
-/* Main navigation */
+/* the main links, one under the other. */
 .sidebar-nav {
     display: flex;
     flex-direction: column;
@@ -28,7 +28,7 @@
     gap: 5px;
 }
 
-/* General navigation */
+/* the bottom links. the auto margin pushes them down. */
 .sidebar-bottom {
     display: flex;
     flex-direction: column;
@@ -37,7 +37,7 @@
     margin-top: auto;
 }
 
-/* Navigation links */
+/* one link: white text, no underline. */
 .nav-link {
     display: block;
     padding: 12px 15px;
@@ -51,12 +51,12 @@
     background-color: #444;
 }
 
-/* Active page */
+/* the page you are on gets a blue fill. */
 .nav-link.active {
     background-color: #526b85;
 }
 
-/* Logout */
+/* logout is red, so it stands out from the rest. */
 .logout-link {
     background-color: #e60000;
 }
