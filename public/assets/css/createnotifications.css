@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /* this is the stylesheet for the create announcements page and for the delete
    announcement confirmation page, which reuses the same file.
    it styles the write box, the announcement table and the small delete card.
@@ -8,13 +9,24 @@
    red and amber stay as they are, the set has no danger or warning colour. */
 
 /* page wrapper: space around the content and the pale mint background. */
+=======
+/* styles for the announcements page and the delete announcement page, which
+   share this file. it covers the write box, the announcements table and the
+   small delete card. all colours come from the shared set. */
+
+/* page wrapper: padding plus the pale green background. */
+>>>>>>> origin/rwdd2507tj11
 .page-main {
     padding: 22px 24px 48px;
     background: #f0fdf5;
 }
 
 
+<<<<<<< HEAD
 /* the page title and the small line under it. */
+=======
+/* the page title and the line under it. */
+>>>>>>> origin/rwdd2507tj11
 .page-head {
     margin-bottom: 16px;
 }
@@ -33,7 +45,11 @@
 }
 
 
+<<<<<<< HEAD
 /* the shared look of every button on this page. */
+=======
+/* every button on this page starts from this look. */
+>>>>>>> origin/rwdd2507tj11
 .btn {
     display: inline-flex;
     align-items: center;
@@ -51,7 +67,11 @@
     white-space: nowrap;
 }
 
+<<<<<<< HEAD
 /* the main green button, white text stays bold because 4.6:1 needs the weight. */
+=======
+/* the main green button. */
+>>>>>>> origin/rwdd2507tj11
 .btn-primary {
     color: #fff;
     background: #23845b;
@@ -63,7 +83,11 @@
     border-color: #196b48;
 }
 
+<<<<<<< HEAD
 /* the quiet version: white with a grey edge. */
+=======
+/* the quiet button: white with a grey edge. */
+>>>>>>> origin/rwdd2507tj11
 .btn-ghost {
     color: #4b5563;
     background: #fff;
@@ -75,7 +99,11 @@
 }
 
 
+<<<<<<< HEAD
 /* the white card with the text box for a new announcement. */
+=======
+/* the white card around the write box. */
+>>>>>>> origin/rwdd2507tj11
 .compose-card {
     padding: 16px;
     margin-bottom: 16px;
@@ -84,7 +112,11 @@
     border-radius: 12px;
 }
 
+<<<<<<< HEAD
 /* the box the admin types the announcement in. */
+=======
+/* the box where the admin writes the announcement. */
+>>>>>>> origin/rwdd2507tj11
 .compose-card textarea {
     width: 100%;
     box-sizing: border-box;
@@ -96,7 +128,11 @@
     border: 1px solid #e9eaee;
     border-radius: 8px;
     background: #fff;
+<<<<<<< HEAD
     /* the admin can make it taller by dragging the corner. */
+=======
+    /* the admin can drag the corner to make it taller. */
+>>>>>>> origin/rwdd2507tj11
     resize: vertical;
     min-height: 140px;
 }
@@ -118,7 +154,11 @@
     margin-top: 12px;
 }
 
+<<<<<<< HEAD
 /* the "0 / 255" counter under the box. createnotifications.js keeps it up to date. */
+=======
+/* the "0 / 255" counter. createnotifications.js updates it. */
+>>>>>>> origin/rwdd2507tj11
 .compose-count {
     font-size: 12px;
     color: #6b7280;
@@ -144,7 +184,11 @@
     max-width: 320px;
 }
 
+<<<<<<< HEAD
 /* the magnifier icon sits on top of the input and lets clicks through. */
+=======
+/* the magnifier sits on the input and lets clicks through. */
+>>>>>>> origin/rwdd2507tj11
 .filter-search i {
     position: absolute;
     left: 12px;
@@ -155,7 +199,11 @@
     pointer-events: none;
 }
 
+<<<<<<< HEAD
 /* extra left padding so the text starts after the icon. */
+=======
+/* extra left padding, so text starts after the icon. */
+>>>>>>> origin/rwdd2507tj11
 .filter-search input {
     width: 100%;
     box-sizing: border-box;
@@ -175,7 +223,11 @@
 }
 
 
+<<<<<<< HEAD
 /* card around the table, it scrolls sideways on a small screen. */
+=======
+/* the table card scrolls sideways on a small screen. */
+>>>>>>> origin/rwdd2507tj11
 .table-card {
     background: #fff;
     border: 1px solid #e9eaee;
@@ -190,7 +242,11 @@
     font-size: 13px;
 }
 
+<<<<<<< HEAD
 /* table head: mint background and small upper case labels. */
+=======
+/* table head: mint fill and small uppercase labels. */
+>>>>>>> origin/rwdd2507tj11
 .data-table th {
     text-align: left;
     padding: 12px 16px;
@@ -204,7 +260,11 @@
     white-space: nowrap;
 }
 
+<<<<<<< HEAD
 /* body cells, with a thin line between the rows. */
+=======
+/* body cells with a thin line between rows. */
+>>>>>>> origin/rwdd2507tj11
 .data-table td {
     padding: 12px 16px;
     color: #4b5563;
@@ -217,7 +277,11 @@
     border-bottom: none;
 }
 
+<<<<<<< HEAD
 /* the small button used inside a table row. */
+=======
+/* the small button inside a table row. */
+>>>>>>> origin/rwdd2507tj11
 .row-btn {
     padding: 5px 12px;
     font-family: inherit;
@@ -241,7 +305,11 @@
 }
 
 
+<<<<<<< HEAD
 /* the page number buttons under the table. */
+=======
+/* the page buttons under the table. */
+>>>>>>> origin/rwdd2507tj11
 .pager {
     display: flex;
     justify-content: flex-end;
@@ -274,14 +342,22 @@
 }
 
 
+<<<<<<< HEAD
 /* the delete link in the action column is an <a> styled like a small button. */
+=======
+/* the delete link wears the small button look. */
+>>>>>>> origin/rwdd2507tj11
 .row-btn {
     display: inline-block;
     text-decoration: none;
     line-height: 1.4;
 }
 
+<<<<<<< HEAD
 /* the "12 recipients" line under the announcement text. */
+=======
+/* the "12 recipients" line under the text. */
+>>>>>>> origin/rwdd2507tj11
 .muted-note {
     display: block;
     margin-top: 2px;
@@ -315,8 +391,13 @@
 
 /* ---------------- delete announcement confirmation ---------------- */
 
+<<<<<<< HEAD
 /* the same card as the delete account page, kept here so this page needs
    only its own stylesheet. */
+=======
+/* the same card as the delete account page. it is copied here so this page
+   needs only its own stylesheet. */
+>>>>>>> origin/rwdd2507tj11
 .delete-card {
     max-width: 520px;
     margin: 0 auto;

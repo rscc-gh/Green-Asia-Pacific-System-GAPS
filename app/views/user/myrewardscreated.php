@@ -1,4 +1,8 @@
 <?php
+// my rewards created: the rewards this user has put up.
+// the list, the filters and the pager are filled in by the page script.
+
+// connect to the database and set the timezone
 include __DIR__ . '/../../config/conn.php';
 ?>
 
@@ -54,6 +58,7 @@ include __DIR__ . '/../../config/conn.php';
             </div>
 
 
+            <!-- search and status filter. the page script reads these ids -->
             <div class="filter-row">
 
                 <div class="filter-search">
@@ -92,6 +97,7 @@ include __DIR__ . '/../../config/conn.php';
                     </thead>
 
                     <tbody id="rewardBody">
+                        <!-- rows are added here by the script. this line shows when the list is empty -->
                         <tr class="table-placeholder">
                             <td colspan="8">Rewards you create will show up here.</td>
                         </tr>
@@ -100,6 +106,7 @@ include __DIR__ . '/../../config/conn.php';
             </div>
 
 
+            <!-- page buttons. the script redraws these when the list is filtered -->
             <nav class="pager" aria-label="Reward pages">
                 <button type="button" class="pager-btn" aria-label="Previous page">&#8249;</button>
                 <button type="button" class="pager-btn is-current">1</button>

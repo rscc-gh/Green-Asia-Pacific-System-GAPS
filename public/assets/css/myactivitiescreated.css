@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /* this is the stylesheet for the my activities created page, where an admin or
    a moderator sees the activities they made.
    it styles the search row, the activities table, the status pills and the
@@ -9,6 +10,13 @@
    red and amber stay as they are, the set has no danger or warning colour. */
 
 /* page wrapper: space around the content and the pale mint background. */
+=======
+/* styles for the my activities created page, where an admin or moderator
+   sees the activities they made. it covers the search row, the activity table,
+   the status pills and the page buttons under the table. */
+
+/* page wrapper: padding plus the pale green background. */
+>>>>>>> origin/rwdd2507tj11
 .page-main {
     padding: 22px 24px 48px;
     background: #f0fdf5;
@@ -40,7 +48,11 @@
 }
 
 
+<<<<<<< HEAD
 /* the shared look of every button on this page. */
+=======
+/* every button on this page starts from this look. */
+>>>>>>> origin/rwdd2507tj11
 .btn {
     display: inline-flex;
     align-items: center;
@@ -57,7 +69,11 @@
     white-space: nowrap;
 }
 
+<<<<<<< HEAD
 /* the main green button, white text stays bold because 4.6:1 needs the weight. */
+=======
+/* the main green button. */
+>>>>>>> origin/rwdd2507tj11
 .btn-primary {
     color: #fff;
     background: #23845b;
@@ -69,7 +85,11 @@
     border-color: #196b48;
 }
 
+<<<<<<< HEAD
 /* the quiet version: white with a grey edge. */
+=======
+/* the quiet button: white with a grey edge. */
+>>>>>>> origin/rwdd2507tj11
 .btn-ghost {
     color: #4b5563;
     background: #fff;
@@ -85,7 +105,11 @@
 }
 
 
+<<<<<<< HEAD
 /* search box, the status dropdown and the reset button, all in one row. */
+=======
+/* search box, status dropdown and reset, all in one row. */
+>>>>>>> origin/rwdd2507tj11
 .filter-row {
     display: flex;
     flex-wrap: wrap;
@@ -94,14 +118,22 @@
     margin-bottom: 16px;
 }
 
+<<<<<<< HEAD
 /* the search box keeps the icon inside it, so it needs a relative box. */
+=======
+/* the search box holds its icon, so it needs a relative box. */
+>>>>>>> origin/rwdd2507tj11
 .filter-search {
     position: relative;
     flex: 1 1 240px;
     min-width: 0;
 }
 
+<<<<<<< HEAD
 /* the magnifier icon sits on top of the input and lets clicks through. */
+=======
+/* the magnifier sits on the input and lets clicks through. */
+>>>>>>> origin/rwdd2507tj11
 .filter-search i {
     position: absolute;
     left: 12px;
@@ -112,7 +144,11 @@
     pointer-events: none;
 }
 
+<<<<<<< HEAD
 /* extra left padding so the text starts after the icon. */
+=======
+/* extra left padding, so text starts after the icon. */
+>>>>>>> origin/rwdd2507tj11
 .filter-search input {
     width: 100%;
     box-sizing: border-box;
@@ -136,7 +172,11 @@
     cursor: pointer;
 }
 
+<<<<<<< HEAD
 /* green ring while the field is in use, so you can see where you are typing. */
+=======
+/* green ring on the field you are using. */
+>>>>>>> origin/rwdd2507tj11
 .filter-search input:focus,
 .filter-row select:focus {
     outline: none;
@@ -145,7 +185,11 @@
 }
 
 
+<<<<<<< HEAD
 /* card around the table, it scrolls sideways on a small screen. */
+=======
+/* the table card scrolls sideways on a small screen. */
+>>>>>>> origin/rwdd2507tj11
 .table-card {
     background: #fff;
     border: 1px solid #e9eaee;
@@ -160,7 +204,11 @@
     font-size: 13px;
 }
 
+<<<<<<< HEAD
 /* table head: mint background and small upper case labels. */
+=======
+/* table head: mint fill and small uppercase labels. */
+>>>>>>> origin/rwdd2507tj11
 .data-table th {
     text-align: left;
     padding: 12px 16px;
@@ -174,7 +222,11 @@
     white-space: nowrap;
 }
 
+<<<<<<< HEAD
 /* body cells, with a thin line between the rows. */
+=======
+/* body cells with a thin line between rows. */
+>>>>>>> origin/rwdd2507tj11
 .data-table td {
     padding: 12px 16px;
     color: #4b5563;
@@ -188,7 +240,11 @@
 }
 
 
+<<<<<<< HEAD
 /* the activity name, a bit darker so it stands out in the row. */
+=======
+/* the activity name, darker so it stands out. */
+>>>>>>> origin/rwdd2507tj11
 .cell-title {
     font-weight: 500;
     color: #0f172a;
@@ -205,7 +261,11 @@
     white-space: nowrap;
 }
 
+<<<<<<< HEAD
 /* open activities get the mint pill. */
+=======
+/* open activities get the green pill. */
+>>>>>>> origin/rwdd2507tj11
 .badge-open {
     color: #196b48;
     background: #c5f9d7;
@@ -217,7 +277,11 @@
     background: #e9eaee;
 }
 
+<<<<<<< HEAD
 /* drafts are amber, because they are not live yet. */
+=======
+/* drafts are amber, since they are not live yet. */
+>>>>>>> origin/rwdd2507tj11
 .badge-draft {
     color: #92400e;
     background: #fef3c7;
@@ -231,7 +295,11 @@
     gap: 6px;
 }
 
+<<<<<<< HEAD
 /* the small button used inside a table row. */
+=======
+/* the small button inside a table row. */
+>>>>>>> origin/rwdd2507tj11
 .row-btn {
     padding: 5px 10px;
     font-family: inherit;
@@ -267,7 +335,11 @@
 }
 
 
+<<<<<<< HEAD
 /* the page number buttons under the table. */
+=======
+/* the page buttons under the table. */
+>>>>>>> origin/rwdd2507tj11
 .pager {
     display: flex;
     justify-content: flex-end;
@@ -300,7 +372,11 @@
 }
 
 
+<<<<<<< HEAD
 /* tablet: hide columns 4 and 5 so the table still fits. */
+=======
+/* tablet: drop columns 4 and 5 so the table fits. */
+>>>>>>> origin/rwdd2507tj11
 @media (max-width: 900px) {
     .data-table th:nth-child(4),
     .data-table td:nth-child(4),

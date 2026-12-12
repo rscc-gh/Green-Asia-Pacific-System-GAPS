@@ -1,8 +1,15 @@
 <?php
+<<<<<<< HEAD
 // the confirmation page for deleting an account, opened from manage accounts.
 //
 // deleting does not remove anything. the row is only switched to status
 // 'Inactive', so its posts, points and badges stay and login refuses it.
+=======
+// the confirmation page for deleting an account. it opens from manage accounts.
+//
+// deleting does not remove anything. the row is only switched to status
+// 'Inactive', so its posts, points and badges stay, and login refuses it.
+>>>>>>> origin/rwdd2507tj11
 // this page exists so an admin has to confirm first.
 
 // connects to the database and sets its timezone
@@ -129,11 +136,15 @@ if (!$account) {
                 <?php endif; ?>
 
                 <?php
+<<<<<<< HEAD
                 // this posts to the same action file as create and edit, and
+=======
+                // this posts to the same page as create and edit, and
+>>>>>>> origin/rwdd2507tj11
                 // action=delete only sets the status to inactive
                 ?>
                 <div class="delete-actions">
-                    <form method="post" action="/RWDD2507/public/?page=manageaccount">
+                    <form method="post" action="/RWDD2507/public/?page=manageaccounts">
                         <input type="hidden" name="action" value="delete">
                         <input type="hidden" name="user_id" value="<?= (int) $account['user_id'] ?>">
                         <button type="submit" class="btn btn-danger">

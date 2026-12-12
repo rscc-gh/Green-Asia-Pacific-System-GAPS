@@ -1,8 +1,15 @@
 <?php
+<<<<<<< HEAD
 // the confirmation page for deleting an announcement, opened from create
 // announcements.
 //
 // unlike an account, an announcement really is deleted, but it was copied to
+=======
+// the confirmation page for deleting an announcement. it opens from create
+// announcements.
+//
+// unlike an account, an announcement really is deleted. it was copied to
+>>>>>>> origin/rwdd2507tj11
 // every recipient, so this page shows what is about to go and how many copies
 // it has before deleting them all.
 
@@ -119,11 +126,19 @@ $sentOn = date('d M Y, g:i A', strtotime($announcement['date_sent']));
                 </dl>
 
                 <?php
+<<<<<<< HEAD
                 // this posts to the announcements action file, and action=delete
                 // removes every copy of the announcement plus its read rows
                 ?>
                 <div class="delete-actions">
                     <form method="post" action="/RWDD2507/public/?page=createnotification">
+=======
+                // this posts to the announcements page, and action=delete
+                // removes every copy of the announcement plus its read rows
+                ?>
+                <div class="delete-actions">
+                    <form method="post" action="/RWDD2507/public/?page=createnotifications">
+>>>>>>> origin/rwdd2507tj11
                         <input type="hidden" name="action" value="delete">
                         <input type="hidden" name="notification_id" value="<?= (int) $id ?>">
                         <button type="submit" class="btn btn-danger">
