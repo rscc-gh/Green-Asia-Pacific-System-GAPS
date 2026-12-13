@@ -97,6 +97,16 @@ $showRewards = mysqli_query($conn, "SELECT r.title, r.point_cost, u.full_name FR
                         <span class="home-panel-text">rewards waiting to be claimed</span>
                     </div>
 
+                    <div class="home-panel-row">
+                        <span class="home-panel-value"><?= $memberCount ?></span>
+                        <span class="home-panel-text">green members on board</span>
+                    </div>
+
+                    <div class="home-panel-row">
+                        <span class="home-panel-value"><?= $partnerCount ?></span>
+                        <span class="home-panel-text">business partners sharing activities</span>
+                    </div>
+
                 </div>
 
             </div>

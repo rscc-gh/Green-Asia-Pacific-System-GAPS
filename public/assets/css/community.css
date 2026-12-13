@@ -109,32 +109,8 @@
     color: #6b7280;
 }
 
-.post-form-label {
-    display: block;
-    margin-bottom: 6px;
-    font-size: 14px;
-    font-weight: 700;
-    color: #4b5563;
-}
-
-.post-form input[type="file"] {
-    margin-bottom: 16px;
-    font-size: 14px;
-}
-
-.post-form textarea {
-    width: 100%;
-    padding: 10px 12px;
-    margin-bottom: 16px;
-    box-sizing: border-box;
-
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    font-family: inherit;
-    resize: vertical;
-}
-
 .post-form-button {
+    display: inline-block;
     padding: 11px 26px;
 
     background-color: #23845b;
@@ -142,6 +118,7 @@
     border: none;
     border-radius: 6px;
     font-weight: 700;
+    text-decoration: none;
     cursor: pointer;
 }
 
@@ -450,10 +427,6 @@
 /* Green card */
 .side-card-green {
     background-color: #0e3b25;
-    background-image:
-        radial-gradient(320px 200px at 6% 0%, #1f7d55 0%, rgba(31, 125, 85, 0) 65%),
-        linear-gradient(135deg, #0e3b25 0%, #196b48 100%);
-    background-repeat: no-repeat;
     border-color: #0e3b25;
 }
 

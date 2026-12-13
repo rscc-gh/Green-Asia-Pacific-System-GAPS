@@ -122,6 +122,27 @@
             require __DIR__ . '/../app/views/user/community.php';
             break;
 
+        // My Posts (member / business partner), and the profile of another user.
+        case 'myposts':
+            require __DIR__ . '/../app/views/user/myposts.php';
+            break;
+
+        case 'profile':
+            require __DIR__ . '/../app/views/user/profile.php';
+            break;
+
+        case 'createpost':
+            require __DIR__ . '/../app/views/user/createpost.php';
+            break;
+
+        case 'mystatistics':
+            require __DIR__ . '/../app/views/user/mystatistics.php';
+            break;
+
+        case 'verifyreward':
+            require __DIR__ . '/../app/views/user/verifyreward.php';
+            break;
+
         case 'redeem':
             require __DIR__ . '/../app/actions/redeem.php';
             break;
