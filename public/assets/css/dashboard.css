@@ -15,6 +15,10 @@
     padding: 26px;
     border-radius: 16px;
     background-color: #0e3b25;
+    background-image:
+        radial-gradient(620px 300px at 8% 0%, #1f7d55 0%, rgba(31, 125, 85, 0) 62%),
+        linear-gradient(135deg, #0e3b25 0%, #196b48 100%);
+    background-repeat: no-repeat;
 }
 
 .dash-hero-text {

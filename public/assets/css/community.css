@@ -427,6 +427,10 @@
 /* Green card */
 .side-card-green {
     background-color: #0e3b25;
+    background-image:
+        radial-gradient(320px 200px at 6% 0%, #1f7d55 0%, rgba(31, 125, 85, 0) 65%),
+        linear-gradient(135deg, #0e3b25 0%, #196b48 100%);
+    background-repeat: no-repeat;
     border-color: #0e3b25;
 }
 

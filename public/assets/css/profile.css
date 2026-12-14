@@ -351,6 +351,10 @@
 /* Green identity card */
 .profile-card.profile-identity {
     background-color: #0e3b25;
+    background-image:
+        radial-gradient(420px 260px at 10% 0%, #1f7d55 0%, rgba(31, 125, 85, 0) 64%),
+        linear-gradient(135deg, #0e3b25 0%, #196b48 100%);
+    background-repeat: no-repeat;
     border-color: #0e3b25;
 }
 

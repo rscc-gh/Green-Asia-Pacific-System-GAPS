@@ -11,8 +11,8 @@ $userId = (int) $_SESSION['user_id'];
 $userRole = $_SESSION['user_role'];
 $fullName = $_SESSION['full_name'];
 
-// only members and business partners share posts
-$canPost = $userRole === 'member' || $userRole === 'business';
+// moderators check the posts, they do not create them
+$canPost = ($userRole !== 'moderator') || ($userRole !== 'admin');
 
 $error = '';
 
@@ -46,6 +46,60 @@ if ($sort === 'oldest') {
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $action = $_POST['action'] ?? '';
+
+    if ($action === 'post' && !$canPost) {
+
+        $error = 'Cannot make posts.';
+    } elseif ($action === 'post') {
+
+        $content = trim($_POST['content'] ?? '');
+        $upload = $_FILES['post_image'] ?? null;
+
+        if (!$upload || $upload['name'] === '' || $upload['error'] === UPLOAD_ERR_NO_FILE) {
+            $error = 'Choose a photo for your post.';
+        } elseif ($upload['error'] !== UPLOAD_ERR_OK) {
+            $error = 'The photo did not upload. Please try again.';
+        } elseif ($upload['size'] > 2 * 1024 * 1024) {
+            $error = 'The photo must be 2MB or smaller.';
+        } else {
+            // jpeg and png only
+            $info = @getimagesize($upload['tmp_name']);
+            $mime = $info['mime'] ?? '';
+            $types = ['image/jpeg' => 'jpg', 'image/png' => 'png'];
+
+            if (!isset($types[$mime])) {
+                $error = 'Only JPEG or PNG photos are allowed.';
+            } elseif (strlen($content) > 255) {
+                $error = 'Your caption is too long, keep it under 255 characters.';
+            } else {
+                $fileName = uniqid('post_') . '.' . $types[$mime];
+                $folder = __DIR__ . '/../../../public/uploads/posts/';
+
+                // make the folder if it isnt there yet
+                if (!is_dir($folder)) {
+                    mkdir($folder, 0777, true);
+                }
+
+                if (move_uploaded_file($upload['tmp_name'], $folder . $fileName)) {
+                    $insert = mysqli_prepare($conn,
+                        "INSERT INTO posts (user_id, image_path, content, date_created, status)
+                         VALUES (?, ?, ?, NOW(), 'Pending')");
+                    mysqli_stmt_bind_param($insert, "iss", $userId, $fileName, $content);
+
+                    if (mysqli_stmt_execute($insert)) {
+                        mysqli_stmt_close($insert);
+                        header('Location: /RWDD2507/public/?page=community&sort=' . $sort);
+                        exit;
+                    }
+
+                    mysqli_stmt_close($insert);
+                    $error = 'Your post could not be saved. Please try again.';
+                } else {
+                    $error = 'The photo could not be saved on the server.';
+                }
+            }
+        }
+    }
 
     if ($action === 'comment') {
 
@@ -185,9 +239,13 @@ $roleNames = [
 
                 <div class="community-feed">
 
-                    <!-- Create Post -->
+                    <!-- New Post -->
                     <?php if ($canPost): ?>
-                    <section class="post-form">
+                    <form class="post-form" method="POST"
+                        action="/RWDD2507/public/?page=community"
+                        enctype="multipart/form-data">
+
+                        <input type="hidden" name="action" value="post">
 
                         <h3>Share something</h3>
 
@@ -195,9 +253,18 @@ $roleNames = [
                             Your post goes to a moderator first. It shows here for everyone once it is approved.
                         </p>
 
-                        <a href="/RWDD2507/public/?page=createpost" class="post-form-button">Create post</a>
+                        <label class="post-form-label" for="post_image">Photo (JPEG or PNG, up to 2MB)</label>
+                        <input type="file" name="post_image" id="post_image" accept="image/jpeg,image/png" required>
 
-                    </section>
+                        <label class="post-form-label" for="content">Caption</label>
+                        <textarea name="content" id="content" rows="3" maxlength="255"
+                            placeholder="Say something..."></textarea>
+
+                        <p class="char-count" id="captionCount">0 / 255</p>
+
+                        <button type="submit" class="post-form-button">Post</button>
+
+                    </form>
                     <?php else: ?>
                     <p class="post-form-hint">
                         Moderators check the community posts. Only members and business partners can post.

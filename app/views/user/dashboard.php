@@ -11,7 +11,7 @@ $userId = (int) $_SESSION['user_id'];
 $fullName = $_SESSION['full_name'];
 $userRole = $_SESSION['user_role'];
 
-// the status buttons ride beside the search box
+// the status buttons ride beside the search box, members only
 $statusSwitch = '';
 
 if ($userRole === 'member') {
@@ -21,26 +21,6 @@ if ($userRole === 'member') {
                         data-status="Complete">Complete</button>
                     <button type="button" class="dash-status-btn"
                         data-status="Pending">Pending</button>
-                </div>';
-}
-
-if ($userRole === 'business') {
-    $statusSwitch = '
-                <div class="dash-status-switch">
-                    <button type="button" class="dash-status-btn"
-                        data-status="Active">Active</button>
-                    <button type="button" class="dash-status-btn"
-                        data-status="Pending">Pending</button>
-                </div>';
-}
-
-if ($userRole === 'admin') {
-    $statusSwitch = '
-                <div class="dash-status-switch">
-                    <button type="button" class="dash-status-btn"
-                        data-status="Active">Active</button>
-                    <button type="button" class="dash-status-btn"
-                        data-status="Inactive">Inactive</button>
                 </div>';
 }
 
@@ -434,6 +414,8 @@ if ($userRole === 'member') {
 
                     <?php elseif ($userRole === 'business'): ?>
 
+                        <?= $filterBox ?>
+
                         <section class="dash-card">
 
                             <div class="dash-card-head">
@@ -473,8 +455,6 @@ if ($userRole === 'member') {
 
                         </section>
 
-                        <?= $filterBox ?>
-
                         <section class="dash-card">
 
                             <div class="dash-card-head">
@@ -506,7 +486,7 @@ if ($userRole === 'member') {
                                             }
                                             ?>
 
-                                            <tr data-status="<?= htmlspecialchars($mine['status']) ?>">
+                                            <tr>
                                                 <td><?= htmlspecialchars($excerpt) ?></td>
                                                 <td><?= date('d M Y', strtotime($mine['date_created'])) ?></td>
                                                 <td>
@@ -557,7 +537,7 @@ if ($userRole === 'member') {
 
                                     <?php while ($account = mysqli_fetch_assoc($userResult)): ?>
 
-                                        <tr data-status="<?= htmlspecialchars($account['status']) ?>">
+                                        <tr>
                                             <td><?= htmlspecialchars($account['full_name']) ?></td>
                                             <td><?= $roleNames[$account['user_role']] ?? $account['user_role'] ?></td>
                                             <td>
@@ -732,6 +712,7 @@ if ($userRole === 'member') {
 
                             <div class="dash-card-head">
                                 <h3>Top point earners</h3>
+                                <a href="/RWDD2507/public/?page=badges" class="dash-card-link">Badges</a>
                             </div>
 
                             <?php $place = 0; ?>

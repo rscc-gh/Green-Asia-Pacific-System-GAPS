@@ -1,4 +1,4 @@
-// live character count for the comment boxes
+// live character count for the post and comment boxes
 
 function countChars(field, label) {
     function refresh() {
@@ -7,6 +7,13 @@ function countChars(field, label) {
 
     field.addEventListener('input', refresh);
     refresh();
+}
+
+var caption = document.getElementById('content');
+var captionCount = document.getElementById('captionCount');
+
+if (caption && captionCount) {
+    countChars(caption, captionCount);
 }
 
 // every comment box on the page gets its own count
