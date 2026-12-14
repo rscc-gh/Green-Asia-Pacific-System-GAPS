@@ -12,7 +12,7 @@ $userRole = $_SESSION['user_role'];
 $fullName = $_SESSION['full_name'];
 
 // moderators check the posts, they do not create them
-$canPost = $userRole !== 'moderator';
+$canPost = ($userRole !== 'moderator') || ($userRole !== 'admin');
 
 $error = '';
 
@@ -42,14 +42,14 @@ if ($sort === 'oldest') {
     $orderBy = 'p.post_id DESC';
 }
 
-// handle post / comment submit
+// handle the comment form
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $action = $_POST['action'] ?? '';
 
     if ($action === 'post' && !$canPost) {
 
-        $error = 'Moderators check posts, they do not create them.';
+        $error = 'Cannot make posts.';
     } elseif ($action === 'post') {
 
         $content = trim($_POST['content'] ?? '');
@@ -250,7 +250,7 @@ $roleNames = [
                         <h3>Share something</h3>
 
                         <p class="post-form-hint">
-                            Your post is sent to a moderator for approval before it appears for everyone else.
+                            Your post goes to a moderator first. It shows here for everyone once it is approved.
                         </p>
 
                         <label class="post-form-label" for="post_image">Photo (JPEG or PNG, up to 2MB)</label>

@@ -1,0 +1,267 @@
+/* My Posts */
+.myposts-page {
+    padding: 30px;
+    background-color: #f5f6f8;
+}
+
+/* Page head */
+.myposts-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.myposts-head h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    color: #0e3b25;
+}
+
+.myposts-sub {
+    margin: 0;
+    color: #6b7280;
+}
+
+.myposts-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.myposts-create {
+    display: inline-block;
+    padding: 9px 18px;
+    margin-right: 8px;
+
+    background-color: #23845b;
+    color: #ffffff;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.myposts-create:hover {
+    background-color: #1b6b49;
+}
+
+.myposts-sort {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-right: 12px;
+}
+
+.myposts-sort label {
+    margin-right: 8px;
+    color: #4b5563;
+}
+
+.myposts-sort select {
+    padding: 8px 10px;
+    margin-right: 8px;
+
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    color: #0e3b25;
+}
+
+.myposts-sort button {
+    padding: 8px 16px;
+
+    background-color: #e8f8ef;
+    color: #0e3b25;
+    border: 1px solid #d1fae5;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.myposts-sort button:hover {
+    background-color: #d1fae5;
+}
+
+.myposts-ok {
+    margin: 0 0 18px;
+    padding: 12px 16px;
+
+    background-color: #e8f8ef;
+    border: 1px solid #d1fae5;
+    border-radius: 8px;
+    color: #0e3b25;
+}
+
+/* Numbers */
+.myposts-counts {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -8px 18px;
+}
+
+.myposts-count {
+    width: 32%;
+    margin: 0 8px 12px;
+    padding: 16px 18px;
+    box-sizing: border-box;
+
+    background-color: #ffffff;
+    border: 1px solid #e6ece8;
+    border-radius: 10px;
+}
+
+.myposts-count-value {
+    margin: 0 0 4px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #23845b;
+}
+
+.myposts-count-label {
+    margin: 0;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* Posts */
+.myposts-list {
+    width: 100%;
+}
+
+.my-post {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-sizing: border-box;
+
+    background-color: #ffffff;
+    border: 1px solid #e6ece8;
+    border-radius: 10px;
+}
+
+.my-post-photo {
+    display: block;
+    width: 240px;
+    height: 170px;
+    margin-right: 18px;
+
+    border-radius: 8px;
+    background-color: #eef2f0;
+    object-fit: cover;
+}
+
+.my-post-photo-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #9aa8a1;
+    font-size: 14px;
+}
+
+.my-post-body {
+    flex: 1;
+    min-width: 180px;
+}
+
+.my-post-text {
+    margin: 0 0 8px;
+    color: #374151;
+    line-height: 1.6;
+}
+
+.my-post-date {
+    margin: 0;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.my-post-comments {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.my-post-status {
+    padding: 4px 10px;
+    margin-left: 12px;
+
+    background-color: #f1f3f2;
+    color: #5b6b62;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.my-post-status.is-live {
+    background-color: #e8f8ef;
+    color: #0e3b25;
+}
+
+.myposts-empty {
+    padding: 40px;
+
+    background-color: #ffffff;
+    border: 1px solid #e6ece8;
+    border-radius: 10px;
+    text-align: center;
+    color: #6b7280;
+}
+
+.myposts-empty-link {
+    display: inline-block;
+    margin-top: 10px;
+
+    color: #23845b;
+}
+
+.myposts-empty-link:hover {
+    color: #196b48;
+}
+
+/* Phones */
+@media screen and (max-width: 768px) {
+    .myposts-page {
+        padding: 15px;
+    }
+
+    .myposts-head h1 {
+        font-size: 21px;
+    }
+
+    .myposts-actions {
+        margin-top: 10px;
+    }
+
+    .myposts-sort {
+        width: 100%;
+        margin: 0 0 10px;
+    }
+
+    .myposts-create {
+        margin: 0;
+    }
+
+    .myposts-counts {
+        margin: 0 0 6px;
+    }
+
+    .myposts-count {
+        width: 100%;
+        margin: 0 0 12px;
+    }
+
+    .my-post-photo {
+        width: 100%;
+        height: 190px;
+        margin: 0 0 12px;
+    }
+
+    .my-post-body {
+        flex: 1 1 100%;
+    }
+
+    .my-post-status {
+        margin: 10px 0 0;
+    }
+}
