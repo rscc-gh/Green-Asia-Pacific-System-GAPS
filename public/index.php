@@ -72,6 +72,11 @@
             require __DIR__ . '/../app/views/user/deleteaccount.php';
             break;
 
+        // Action route: receives the create / edit / delete forms from Manage Accounts.
+        case 'manageaccount':
+            require __DIR__ . '/../app/actions/manageaccount.php';
+            break;
+
         case 'allstatistics':
             require __DIR__ . '/../app/views/user/allstatistics.php';
             break;
@@ -80,14 +85,11 @@
             require __DIR__ . '/../app/views/user/createnotifications.php';
             break;
 
-<<<<<<< HEAD
         // Action route: receives the send / delete forms from Create Announcements.
         case 'createnotification':
             require __DIR__ . '/../app/actions/createnotification.php';
             break;
 
-=======
->>>>>>> origin/rwdd2507tj11
         // Confirmation page opened by the Delete button on Create Announcements.
         case 'deletenotification':
             require __DIR__ . '/../app/views/user/deletenotification.php';
@@ -111,14 +113,11 @@
             require __DIR__ . '/../app/views/user/removepost.php';
             break;
 
-<<<<<<< HEAD
         // Action route: receives the Approve / Remove forms from Flagged Posts.
         case 'flaggedpost':
             require __DIR__ . '/../app/actions/flaggedpost.php';
             break;
 
-=======
->>>>>>> origin/rwdd2507tj11
         case 'community':
             require __DIR__ . '/../app/views/user/community.php';
             break;
