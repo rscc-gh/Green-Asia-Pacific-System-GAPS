@@ -1,0 +1,234 @@
+/* Main body */
+.main-layout main {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 20px 40px;
+    background: #fff;
+}
+
+/* Page heading */
+.my-rewards-header {
+    margin-bottom: 14px;
+}
+
+.my-rewards-header h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+/* Available / Used tabs */
+.reward-tabs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 220px;
+    margin: 14px 0 35px;
+}
+
+.tab-btn {
+    border: none;
+    background: none;
+    color: #888;
+    font-size: 17px;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+}
+
+.tab-btn.active {
+    color: #d33;
+}
+
+/* Reward containers */
+.my-rewards-container {
+    display: none;
+}
+
+.my-rewards-container.active {
+    display: block;
+}
+
+/* Reward grid */
+.my-rewards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px 30px;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* Individual reward */
+.my-reward-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    text-align: center;
+}
+
+.my-reward-card img {
+    display: block;
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    background: #d9d9d9;
+    border-radius: 2px;
+}
+
+.my-reward-card h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+.my-reward-card a {
+    color: #315a9b;
+    font-size: 12px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.my-reward-card a:hover {
+    color: #777;
+}
+
+/* Used rewards */
+.used-card img {
+    filter: grayscale(100%);
+    opacity: 0.65;
+}
+
+/* Empty rewards */
+.empty-rewards {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #777;
+    padding: 30px 0;
+}
+
+/* Redemption code section */
+#redemptionCodeSection {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    background: #f3f3f3;
+    border-radius: 8px;
+    text-align: center;
+}
+
+#redemptionCodeSection h4 {
+    margin: 0 0 12px;
+    font-size: 15px;
+}
+
+.redemption-code {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.redemption-code span {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #23845b;
+}
+
+#copyCodeBtn {
+    border: none;
+    background: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: #444;
+}
+
+#copyCodeBtn:hover {
+    color: #23845b;
+}
+
+/* =====================================
+   Reward Details Popup Modal
+===================================== */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.5);
+
+    align-items: center;
+    justify-content: center;
+
+    z-index: 1000;
+}
+
+.modal-overlay.open {
+    display: flex;
+}
+
+.modal {
+    position: relative;
+    background: white;
+
+    padding: 1.5rem;
+
+    width: 90%;
+    max-width: 400px;
+
+    max-height: 90vh;
+    overflow-y: auto;
+
+    border-radius: 10px;
+}
+
+.modal img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+#closeMyRewardBtn {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+
+    border: none;
+    background: none;
+
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+
+    .reward-tabs {
+        gap: 100px;
+    }
+
+    .my-rewards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px 15px;
+    }
+
+}
+
+@media (max-width: 450px) {
+
+    .main-layout main {
+        padding: 10px 12px 30px;
+    }
+
+    .reward-tabs {
+        gap: 70px;
+    }
+
+    .my-reward-card img {
+        width: 85px;
+        height: 85px;
+    }
+
+}

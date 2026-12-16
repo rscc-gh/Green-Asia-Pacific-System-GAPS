@@ -175,6 +175,18 @@
             require __DIR__ . '/../app/actions/readnotification.php';
             break;
 
+        case 'myrewardsredeemed':
+            require __DIR__ . '/../app/views/user/myrewardsredeemed.php';
+            break;
+
+        case 'mypoints':
+            require __DIR__ . '/../app/views/user/mypoints.php';
+            break;
+
+        case 'logout':
+            require __DIR__ . '/../app/actions/logout.php';
+            break;
+
         default:
             http_response_code(404);
             require __DIR__ . '/../app/views/errors/404.php';

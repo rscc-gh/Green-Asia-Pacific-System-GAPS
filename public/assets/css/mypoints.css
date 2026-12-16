@@ -1,0 +1,147 @@
+/* Main page */
+.mypoints-page {
+    width: 100%;
+    padding: 10px 20px 40px;
+}
+
+/* Page heading */
+.mypoints-header {
+    margin-bottom: 10px;
+}
+
+.mypoints-header h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+/* Points balance */
+.points-balance {
+    display: flex;
+    justify-content: center;
+    margin: 0 auto 40px;
+}
+
+.points-circle {
+    width: 150px;
+    height: 150px;
+    border: 12px solid #20b99a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.points-value {
+    color: #23845b;
+    font-size: 48px;
+    font-weight: 400;
+}
+
+.points-value span {
+    font-size: 17px;
+    margin-left: -5px;
+}
+
+/* Transaction history */
+.transactions-container {
+    width: 100%;
+    max-width: 515px;
+    margin: 0 auto;
+    padding: 12px 8px;
+    background: #f0f0f0;
+    border: 2px solid #23845b;
+    border-radius: 9px;
+}
+
+/* Date grouping */
+.transaction-date-group {
+    margin-bottom: 25px;
+}
+
+.transaction-date-group:last-child {
+    margin-bottom: 0;
+}
+
+.transaction-date {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 2px 5px;
+    background: #23845b;
+    color: white;
+    font-size: 16px;
+}
+
+/* Individual transaction */
+.transaction-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 0 5px 30px;
+    padding: 13px 10px;
+    min-height: 44px;
+    font-size: 14px;
+}
+
+.transaction-row:last-child {
+    margin-bottom: 0;
+}
+
+.transaction-row.earned {
+    background: #c9f2d7;
+    border-left: 4px solid #23845b;
+}
+
+.transaction-row.deducted {
+    background: #f8d0d0;
+    border-left: 4px solid #d9534f;
+}
+
+.transaction-description {
+    overflow-wrap: anywhere;
+}
+
+.transaction-points {
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+.earned .transaction-points {
+    color: #176b43;
+}
+
+.deducted .transaction-points {
+    color: #c0392b;
+}
+
+/* Empty state */
+.empty-transactions {
+    text-align: center;
+    color: #777;
+    padding: 25px 10px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .mypoints-page {
+        padding: 10px 12px 30px;
+    }
+
+    .points-circle {
+        width: 130px;
+        height: 130px;
+    }
+
+    .points-value {
+        font-size: 40px;
+    }
+
+    .transactions-container {
+        max-width: 100%;
+    }
+
+    .transaction-row {
+        font-size: 13px;
+    }
+}
