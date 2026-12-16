@@ -140,6 +140,12 @@
     border-radius: 10px;
 }
 
+.post-card.is-highlighted,
+.post-card:target {
+    background-color: #fee2e2;
+    border: 2px solid #b91c1c;
+}
+
 .post-head {
     display: flex;
     flex-wrap: wrap;
@@ -243,6 +249,14 @@
     font-size: 14px;
     color: #374151;
     line-height: 1.5;
+}
+
+.comment.is-highlighted,
+.comment:target {
+    padding: 6px 10px;
+    background-color: #fee2e2;
+    border-left: 4px solid #b91c1c;
+    border-radius: 6px;
 }
 
 .comment strong {

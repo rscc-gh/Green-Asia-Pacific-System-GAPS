@@ -1,69 +1,152 @@
 <?php
-// the moderation queue: every post with status 'Flagged'.
-//
-// nothing here deletes a post row. approve sets the status back to 'Active'
-// and remove sets it to 'Removed', the same rule the leader uses for accounts:
-// change the status, never delete the row.
-//
-// the search box is a normal get form, so the words stay in the url and
-// survive a refresh or a shared link.
-//
-// admins and moderators can both open this page, so the guard takes either.
-
-// connects to the database and sets its timezone
 include __DIR__ . '/../../config/conn.php';
 
-// nobody is logged in, so send them to the login page
-if (empty($_SESSION['user_id'])) {
+// admins and mods only can use this page, everyone else gets sent back
+if (!isset($_SESSION['user_id'])) {
     header('Location: /RWDD2507/public/?page=login');
     exit;
 }
 
-// admins and moderators only. roles are saved in lowercase, so everyone else
-// goes back to their dashboard
-if (!in_array($_SESSION['user_role'] ?? '', ['admin', 'moderator'], true)) {
+$role = $_SESSION['user_role'] ?? '';
+
+if ($role !== 'admin' && $role !== 'moderator') {
     header('Location: /RWDD2507/public/?page=dashboard');
     exit;
 }
 
-// reads the search words. trim() drops stray spaces, and the value only
-// reaches the database through a prepared statement, so it cannot be read
-// as sql
-$search = trim($_GET['q'] ?? '');
+// flagged posts and flagged comments both wait in this queue
+$postQuery = "SELECT p.post_id, p.content, p.image_path, p.date_created,
+        u.full_name, u.user_role
+    FROM posts p
+    JOIN users u ON u.user_id = p.user_id
+    WHERE p.status = 'Flagged'";
 
-// the message left behind by the action file after an approve or remove
-$notice = $_SESSION['flagged_msg'] ?? '';
-unset($_SESSION['flagged_msg']);
+$postResult = mysqli_query($conn, $postQuery);
 
-// the queue itself. only posts marked 'Flagged' are shown, and a join brings
-// in the author so the table can show a name instead of an id. the limit
-// stops a runaway queue from drawing an endless page
-$sql = "SELECT p.post_id, p.content, p.date_created, p.status,
-               u.username, u.full_name
-        FROM posts p
-        JOIN users u ON u.user_id = p.user_id
-        WHERE p.status = 'Flagged'";
+// grabs the post id too so a comment can link back to its post on Community
+$commentQuery = "SELECT c.comment_id, c.post_id, c.content, c.date_created,
+        u.full_name, u.user_role
+    FROM comments c
+    JOIN users u ON u.user_id = c.user_id
+    WHERE c.status = 'Flagged'";
 
-if ($search !== '') {
-    // one like pattern for the author's name and one for the post text
-    $sql .= " AND (u.username LIKE ? OR u.full_name LIKE ? OR p.content LIKE ?)";
+$commentResult = mysqli_query($conn, $commentQuery);
+
+$allItems = [];
+
+while ($postRow = mysqli_fetch_assoc($postResult)) {
+    $allItems[] = [
+        'key' => 'post-' . $postRow['post_id'],
+        'kind' => 'post',
+        'kindWord' => 'Post',
+        'id' => (int) $postRow['post_id'],
+        'post_id' => (int) $postRow['post_id'],
+        'content' => (string) $postRow['content'],
+        'image_path' => (string) $postRow['image_path'],
+        'date_created' => $postRow['date_created'],
+        'full_name' => $postRow['full_name'],
+        'user_role' => $postRow['user_role']
+    ];
 }
 
-// newest first, because a fresh report is the one to look at
-$sql .= " ORDER BY p.date_created DESC LIMIT 100";
-
-$stmt = mysqli_prepare($conn, $sql);
-
-if ($search !== '') {
-    $like = '%' . $search . '%';
-    mysqli_stmt_bind_param($stmt, "sss", $like, $like, $like);
+while ($commentRow = mysqli_fetch_assoc($commentResult)) {
+    $allItems[] = [
+        'key' => 'comment-' . $commentRow['comment_id'],
+        'kind' => 'comment',
+        'kindWord' => 'Comment',
+        'id' => (int) $commentRow['comment_id'],
+        'post_id' => (int) $commentRow['post_id'],
+        'content' => (string) $commentRow['content'],
+        'image_path' => '',
+        'date_created' => $commentRow['date_created'],
+        'full_name' => $commentRow['full_name'],
+        'user_role' => $commentRow['user_role']
+    ];
 }
 
-mysqli_stmt_execute($stmt);
-$posts = mysqli_stmt_get_result($stmt);
+// newest report first
+usort($allItems, function ($a, $b) {
+    return strtotime($b['date_created']) <=> strtotime($a['date_created']);
+});
 
-// how many rows the table is holding, for the line under the title
-$flaggedCount = mysqli_num_rows($posts);
+// the 3 tabs on top, anything else just goes back to All
+$type = $_GET['type'] ?? 'all';
+
+if (!in_array($type, ['all', 'post', 'comment'], true)) {
+    $type = 'all';
+}
+
+$memberCount = 0;
+$partnerCount = 0;
+$postCount = 0;
+$commentCount = 0;
+$flaggedRows = [];
+
+foreach ($allItems as $item) {
+    if ($item['user_role'] === 'member') {
+        $memberCount++;
+    }
+    if ($item['user_role'] === 'business') {
+        $partnerCount++;
+    }
+
+    if ($item['kind'] === 'post') {
+        $postCount++;
+    } else {
+        $commentCount++;
+    }
+
+    // keep only the ones for the tab they clicked
+    if ($type === 'all' || $item['kind'] === $type) {
+        $flaggedRows[] = $item;
+    }
+}
+
+// clicking a card adds its key to the url, like post-5 or comment-3
+$selectedKey = trim((string) ($_GET['id'] ?? ''));
+$selected = null;
+
+foreach ($flaggedRows as $rowCheck) {
+    if ($rowCheck['key'] === $selectedKey) {
+        $selected = $rowCheck;
+    }
+}
+
+// nothing picked yet so just open the first one for them
+if ($selected === null && count($flaggedRows) > 0) {
+    $selected = $flaggedRows[0];
+}
+
+$roleWords = [
+    'admin' => 'Admin',
+    'moderator' => 'Moderator',
+    'business' => 'Business Partner',
+    'member' => 'Member'
+];
+
+$tabLinks = [
+    'all' => ['label' => 'All', 'count' => count($allItems)],
+    'post' => ['label' => 'Posts', 'count' => $postCount],
+    'comment' => ['label' => 'Comments', 'count' => $commentCount]
+];
+
+// only show the pic if the file is actually there
+$flaggedImage = '';
+$selectedDate = '';
+$communityLink = '';
+
+if ($selected !== null) {
+    $selectedDate = date('d M Y', strtotime($selected['date_created']));
+    $communityLink = '/RWDD2507/public/?page=community#' . $selected['key'];
+
+    if ($selected['kind'] === 'post' && trim($selected['image_path']) !== '') {
+        $imageFile = __DIR__ . '/../../../public/uploads/posts/' . $selected['image_path'];
+
+        if (file_exists($imageFile)) {
+            $flaggedImage = '/RWDD2507/public/uploads/posts/' . $selected['image_path'];
+        }
+    }
+}
 ?>
 
 <!DOCTYPE html>
@@ -81,165 +164,234 @@ $flaggedCount = mysqli_num_rows($posts);
 
     <script src="/RWDD2507/public/assets/js/sidebar.js" defer></script>
 
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/flaggedposts.css">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/pendingreview.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 <body>
 
-
+    <!-- Header -->
     <?php
     include __DIR__ . '/../../layouts/user-header.php';
     ?>
 
-
+    <!-- Main Layout + Sidebar -->
     <div class="main-layout">
 
-
+        <!-- Sidebar -->
         <?php
         include __DIR__ . '/../../layouts/sidebar.php';
         ?>
 
-
+        <!-- Main Body -->
         <main class="page-main">
 
-            <div class="page-head">
+            <!-- Heading -->
+            <div class="review-head">
                 <div>
                     <h2>Flagged Posts</h2>
-                    <p class="page-sub">
-                        <?= $flaggedCount ?>
-                        <?= $flaggedCount === 1 ? 'post is' : 'posts are' ?>
-                        waiting for review
-                        <?= $search !== '' ? ' (filtered)' : '' ?>
-                    </p>
+                    <p class="page-sub">Home &rsaquo; Flagged Posts</p>
                 </div>
-
-                <a href="/RWDD2507/public/?page=allstatistics" class="btn btn-ghost">
-                    <i class="fa-solid fa-chart-simple"></i>
-                    All Statistics
-                </a>
             </div>
 
-
-            <?php if ($notice !== ''): ?>
-                <?php // the result of the last approve or remove ?>
-                <p class="notice notice-ok"><?= htmlspecialchars($notice) ?></p>
+            <!-- Message after keep or remove -->
+            <?php if (isset($_SESSION['review_msg'])): ?>
+                <div class="review-flash <?= ($_SESSION['review_msg_kind'] ?? 'ok') === 'bad' ? 'is-bad' : 'is-ok' ?>">
+                    <i class="fa-solid <?= ($_SESSION['review_msg_kind'] ?? 'ok') === 'bad' ? 'fa-circle-exclamation' : 'fa-circle-check' ?>"></i>
+                    <?= htmlspecialchars($_SESSION['review_msg']) ?>
+                </div>
+                <?php unset($_SESSION['review_msg'], $_SESSION['review_msg_kind']); ?>
             <?php endif; ?>
 
-
-            <?php // a plain get search. the hidden page field keeps the router here, so the form comes back to this page with the words in the url ?>
-            <form class="filter-row" method="get" action="/RWDD2507/public/">
-
-                <input type="hidden" name="page" value="flaggedposts">
-
-                <div class="filter-search">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="search" name="q" value="<?= htmlspecialchars($search) ?>"
-                           placeholder="Search author or post text" aria-label="Search flagged posts">
+            <!-- Green intro strip -->
+            <section class="review-strip">
+                <div class="strip-text">
+                    <span class="strip-tag">Admin &amp; moderator queue</span>
+                    <h3>Posts and comments that got flagged</h3>
+                    <p>Flagged items still show on Community. Keep clears the flag. Remove hides the item for everyone, but the row stays in the database.</p>
                 </div>
 
-                <button type="submit" class="btn btn-primary">
-                    <i class="fa-solid fa-filter"></i>
-                    Search
-                </button>
+                <div class="strip-stats">
+                    <div class="strip-stat">
+                        <strong><?= count($allItems) ?></strong>
+                        <span>Flagged</span>
+                    </div>
+                    <div class="strip-stat">
+                        <strong><?= $memberCount ?></strong>
+                        <span>Members</span>
+                    </div>
+                    <div class="strip-stat">
+                        <strong><?= $partnerCount ?></strong>
+                        <span>Partners</span>
+                    </div>
+                </div>
+            </section>
 
-                <?php if ($search !== ''): ?>
-                    <a href="/RWDD2507/public/?page=flaggedposts" class="btn btn-ghost">
-                        <i class="fa-solid fa-rotate-left"></i>
-                        Reset
+            <!-- All / Posts / Comments -->
+            <div class="review-tabs">
+                <?php foreach ($tabLinks as $tabKey => $tabInfo): ?>
+                    <a href="/RWDD2507/public/?page=flaggedposts&amp;type=<?= $tabKey ?>"
+                        class="review-tab <?= $type === $tabKey ? 'is-active' : '' ?>">
+                        <?= $tabInfo['label'] ?>
+                        <span class="review-tab-count"><?= $tabInfo['count'] ?></span>
                     </a>
-                <?php endif; ?>
-
-            </form>
-
-
-            <div class="table-card">
-                <table class="data-table">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Author</th>
-                            <th>Post</th>
-                            <th>Posted</th>
-                            <th>Status</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        <?php if ($flaggedCount === 0): ?>
-
-                            <?php // nothing waiting, or nothing matched the search ?>
-                            <tr class="table-placeholder">
-                                <td colspan="6">
-                                    <?= $search === ''
-                                        ? 'No posts are flagged right now.'
-                                        : 'No flagged posts match that search.' ?>
-                                </td>
-                            </tr>
-
-                        <?php else: ?>
-
-                            <?php while ($post = mysqli_fetch_assoc($posts)): ?>
-                                <tr>
-                                    <td><?= (int) $post['post_id'] ?></td>
-
-                                    <td>
-                                        <span class="cell-title"><?= htmlspecialchars($post['username']) ?></span>
-                                        <?php if (trim((string) $post['full_name']) !== ''): ?>
-                                            <span class="cell-sub"><?= htmlspecialchars($post['full_name']) ?></span>
-                                        <?php endif; ?>
-                                    </td>
-
-                                    <td class="cell-post">
-                                        <?php
-                                        // a post can be a photo with no text at all
-                                        $content = trim((string) $post['content']);
-                                        echo $content === ''
-                                            ? '<em>No text (image post)</em>'
-                                            : htmlspecialchars($content);
-                                        ?>
-                                    </td>
-
-                                    <td><?= date('d M Y', strtotime($post['date_created'])) ?></td>
-
-                                    <td><span class="badge badge-flagged"><?= htmlspecialchars($post['status']) ?></span></td>
-
-                                    <td>
-                                        <div class="row-actions">
-
-                                            <?php // approve is a one button form post, so the change happens on the server and a refresh can never repeat it ?>
-                                            <form method="post" action="/RWDD2507/public/?page=flaggedpost">
-                                                <input type="hidden" name="action" value="approve">
-                                                <input type="hidden" name="post_id" value="<?= (int) $post['post_id'] ?>">
-                                                <button type="submit" class="row-btn row-btn-approve">
-                                                    <i class="fa-solid fa-check"></i>
-                                                    Approve
-                                                </button>
-                                            </form>
-
-                                            <?php // remove asks first, so this is a link to the confirmation page ?>
-                                            <a href="/RWDD2507/public/?page=removepost&id=<?= (int) $post['post_id'] ?>"
-                                               class="row-btn row-btn-danger">
-                                                <i class="fa-solid fa-ban"></i>
-                                                Remove
-                                            </a>
-
-                                        </div>
-                                    </td>
-                                </tr>
-                            <?php endwhile; ?>
-
-                        <?php endif; ?>
-                    </tbody>
-                </table>
+                <?php endforeach; ?>
             </div>
+
+            <?php if (count($flaggedRows) > 0): ?>
+
+                <div class="review-layout">
+
+                    <!-- List on the left -->
+                    <div class="review-list">
+
+                        <?php foreach ($flaggedRows as $item): ?>
+
+                            <?php
+                            $isOpen = $selected !== null && $item['key'] === $selected['key'];
+                            $cardImage = '';
+                            $cardIcon = 'fa-regular fa-comment';
+
+                            if ($item['kind'] === 'post') {
+                                $cardIcon = 'fa-regular fa-image';
+
+                                if (trim($item['image_path']) !== '') {
+                                    $cardFile = __DIR__ . '/../../../public/uploads/posts/' . $item['image_path'];
+
+                                    if (file_exists($cardFile)) {
+                                        $cardImage = '/RWDD2507/public/uploads/posts/' . $item['image_path'];
+                                    }
+                                }
+                            }
+                            ?>
+
+                            <a href="/RWDD2507/public/?page=flaggedposts&amp;type=<?= $type ?>&amp;id=<?= $item['key'] ?>"
+                                class="review-item <?= $isOpen ? 'is-active' : '' ?>">
+
+                                <?php if ($cardImage !== ''): ?>
+                                    <img class="review-item-thumb" src="<?= htmlspecialchars($cardImage) ?>" alt="">
+                                <?php else: ?>
+                                    <span class="review-item-icon">
+                                        <i class="<?= $cardIcon ?>"></i>
+                                    </span>
+                                <?php endif; ?>
+
+                                <div class="review-item-body">
+                                    <h3><?= htmlspecialchars($item['full_name']) ?></h3>
+                                    <span class="review-item-organiser">
+                                        <?= $roleWords[$item['user_role']] ?? 'Member' ?> - <?= $item['kindWord'] ?>
+                                    </span>
+                                    <span class="review-item-caption">
+                                        <?= $item['kind'] === 'comment'
+                                            ? htmlspecialchars($item['content'])
+                                            : ($item['content'] !== '' ? htmlspecialchars($item['content']) : 'Post with no caption.') ?>
+                                    </span>
+                                </div>
+
+                                <span class="review-item-side">
+                                    <span class="review-item-date"><?= date('j M', strtotime($item['date_created'])) ?></span>
+                                </span>
+
+                            </a>
+
+                        <?php endforeach; ?>
+
+                    </div>
+
+                    <!-- Details on the right -->
+                    <section class="review-panel">
+
+                        <div class="review-panel-head">
+                            <span class="review-avatar review-avatar-lg">
+                                <?= htmlspecialchars(strtoupper(substr($selected['full_name'], 0, 1))) ?>
+                            </span>
+
+                            <div>
+                                <h3><?= htmlspecialchars($selected['full_name']) ?></h3>
+                                <p class="review-panel-organiser">
+                                    <?= $roleWords[$selected['user_role']] ?? 'Member' ?> - <?= $selected['kindWord'] ?>
+                                    &middot;
+                                    <?= htmlspecialchars($selectedDate) ?>
+                                </p>
+                            </div>
+
+                            <span class="state is-flagged">Flagged</span>
+                        </div>
+
+                        <?php if ($flaggedImage !== ''): ?>
+                            <div class="review-panel-media has-photo">
+                                <img src="<?= htmlspecialchars($flaggedImage) ?>"
+                                    alt="Photo shared by <?= htmlspecialchars($selected['full_name']) ?>">
+                            </div>
+                        <?php elseif ($selected['kind'] === 'comment'): ?>
+                            <div class="review-panel-media">
+                                <i class="fa-regular fa-comment"></i>
+                                <span>Comment on a community post</span>
+                            </div>
+                        <?php else: ?>
+                            <div class="review-panel-media">
+                                <i class="fa-regular fa-image"></i>
+                                <span>The photo file is missing</span>
+                            </div>
+                        <?php endif; ?>
+
+                        <p class="review-panel-text">
+                            <?php if ($selected['kind'] === 'comment'): ?>
+                                <?= htmlspecialchars($selected['content']) ?>
+                            <?php else: ?>
+                                <?= $selected['content'] !== '' ? htmlspecialchars($selected['content']) : 'This post has no caption, just the photo.' ?>
+                            <?php endif; ?>
+                        </p>
+
+                        <ul class="review-facts">
+                            <li><i class="fa-regular fa-calendar"></i><?= $selected['kindWord'] === 'Post' ? 'Posted' : 'Commented' ?> on <?= htmlspecialchars($selectedDate) ?></li>
+                            <li><i class="fa-regular fa-flag"></i>Status: Flagged</li>
+                        </ul>
+
+                        <div class="review-actions">
+
+                            <a class="btn btn-view" href="<?= htmlspecialchars($communityLink) ?>">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                View on Community
+                            </a>
+
+                            <form method="POST" action="/RWDD2507/public/?page=flaggedpost"
+                                onsubmit="return confirm('Remove this <?= $selected['kind'] ?>? It will be hidden from the Community page.');">
+                                <input type="hidden" name="task" value="remove">
+                                <input type="hidden" name="kind" value="<?= $selected['kind'] ?>">
+                                <input type="hidden" name="item_id" value="<?= (int) $selected['id'] ?>">
+                                <button type="submit" class="btn btn-reject">Remove</button>
+                            </form>
+
+                            <form method="POST" action="/RWDD2507/public/?page=flaggedpost">
+                                <input type="hidden" name="task" value="keep">
+                                <input type="hidden" name="kind" value="<?= $selected['kind'] ?>">
+                                <input type="hidden" name="item_id" value="<?= (int) $selected['id'] ?>">
+                                <button type="submit" class="btn btn-primary">Keep</button>
+                            </form>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+            <?php else: ?>
+
+                <p class="review-empty">
+                    <i class="fa-regular fa-circle-check"></i>
+                    <?= count($allItems) > 0
+                        ? 'Nothing flagged under this tab right now.'
+                        : 'Nothing is flagged right now. Reported posts and comments will show up here.' ?>
+                </p>
+
+            <?php endif; ?>
 
         </main>
 
     </div>
 
-
+    <!-- Footer -->
     <?php
     include __DIR__ . '/../../layouts/footer.php';
     ?>
@@ -247,8 +399,3 @@ $flaggedCount = mysqli_num_rows($posts);
 </body>
 
 </html>
-
-<?php
-// done with the rows, so free them
-mysqli_free_result($posts);
-?>

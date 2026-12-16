@@ -89,6 +89,38 @@ if (postMore) {
     });
 }
 
+// i add this part for when u are coming from the "0View on Community" link from Flagged Posts page.. so this part will show and highlight that post or comment in red.. can change colour later if we don want red
+function showLinkedItem() {
+    var old = document.querySelectorAll('.is-highlighted');
+
+    for (var i = 0; i < old.length; i++) {
+        old[i].classList.remove('is-highlighted');
+    }
+
+    var target = document.getElementById(location.hash.slice(1));
+
+    if (!target) {
+        return;
+    }
+
+    var card = target.closest ? target.closest('.post-card') : null;
+
+    if (card && card.className.indexOf('post-extra') !== -1) {
+        showAllPosts = true;
+        renderPosts();
+    }
+
+    if (target.className.indexOf('comment-extra') !== -1) {
+        target.hidden = false;
+    }
+
+    target.classList.add('is-highlighted');
+    target.scrollIntoView({ block: 'center' });
+}
+
+window.addEventListener('load', showLinkedItem);
+window.addEventListener('hashchange', showLinkedItem);
+
 // big photo popup
 var photoModal = document.getElementById('photoModal');
 

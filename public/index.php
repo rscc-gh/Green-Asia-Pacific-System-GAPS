@@ -58,6 +58,22 @@
         case 'pendingpost':
             require __DIR__ . '/../app/actions/pendingpost.php';
             break;
+
+        case 'pendingrewards':
+            require __DIR__ . '/../app/views/user/pendingrewards.php';
+            break;
+
+        case 'pendingreward':
+            require __DIR__ . '/../app/actions/pendingreward.php';
+            break;
+
+        case 'activitycompletion':
+            require __DIR__ . '/../app/views/user/activitycompletion.php';
+            break;
+
+        case 'activitycompletionaction':
+            require __DIR__ . '/../app/actions/activitycompletionaction.php';
+            break;
         
         case 'rewards':
             require __DIR__ . '/../app/views/user/rewards.php';
@@ -107,14 +123,8 @@
         case 'flaggedposts':
             require __DIR__ . '/../app/views/user/flaggedposts.php';
             break;
-
-        // Confirmation page opened by the Remove button on Flagged Posts.
-        case 'removepost':
-            require __DIR__ . '/../app/views/user/removepost.php';
-            break;
-
-        // Action route: receives the Approve / Remove forms from Flagged Posts.
-        case 'flaggedpost':
+        
+            case 'flaggedpost':
             require __DIR__ . '/../app/actions/flaggedpost.php';
             break;
 
