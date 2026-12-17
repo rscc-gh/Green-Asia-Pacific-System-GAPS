@@ -2,7 +2,7 @@
 /*completion forms, from the Approve and Reject buttons
 mods only can see and use this page
 approve means status goes Complete and the activity points go into points_ledger
-reject  means status goes Inactive, no points for that one
+reject  means status goes back to Joined, no points for that one
 */
 
 require_once __DIR__ . '/../config/conn.php';
@@ -39,9 +39,9 @@ if ($userId <= 0 || $activityId <= 0) {
 
 try {
     if ($task === 'reject') {
-        // doesnt delete it, the row stays in the table with Inactive on it
+        // doesnt delete it, the row stays in the table with Joined on it
         $stmt = mysqli_prepare($conn,
-            "UPDATE activity_completion SET status = 'Inactive'
+            "UPDATE activity_completion SET status = 'Joined'
              WHERE user_id = ? AND activity_id = ? AND status = 'Pending'");
         mysqli_stmt_bind_param($stmt, "ii", $userId, $activityId);
         mysqli_stmt_execute($stmt);
