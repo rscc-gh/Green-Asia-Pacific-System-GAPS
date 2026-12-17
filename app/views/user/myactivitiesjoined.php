@@ -63,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['task'] ?? '') === 'complet
 
                 if (move_uploaded_file($file['tmp_name'], $uploadDir . $fileName)) {
 
-                    $imagePath = 'uploads/activity_proofs/' . $fileName;
+                    $imagePath = 'uploads/activity_completions/' . $fileName;
                 } else {
 
                     $uploadError = true;
