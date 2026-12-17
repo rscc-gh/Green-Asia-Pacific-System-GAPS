@@ -69,6 +69,21 @@
     border-color: #fca5a5;
 }
 
+.btn-view {
+    color: #166a47;
+    background: #ffffff;
+    border-color: #bfe3d0;
+}
+
+.btn-view:hover {
+    background: #f4faf7;
+    border-color: #23845b;
+}
+
+.review-actions .btn-view {
+    margin-right: auto;
+}
+
 /* ---------- flash message ---------- */
 .review-flash {
     display: flex;
@@ -466,6 +481,61 @@
     margin: 0;
 }
 
+/* ---------- little number pill on the tabs ---------- */
+.review-tab-count {
+    display: inline-block;
+    min-width: 18px;
+    margin-left: 4px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #eef3f0;
+    color: #4b5563;
+    font-size: 11px;
+    text-align: center;
+}
+
+.review-tab.is-active .review-tab-count {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+
+/* ---------- small voucher pic on a list card ---------- */
+.review-item-thumb {
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    object-fit: cover;
+    background: #eef2f0;
+}
+
+/* ---------- box for reward terms or a member note ---------- */
+.review-terms {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border: 1px solid #e6ece8;
+    border-radius: 10px;
+    background: #f8faf9;
+}
+
+.review-terms-label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #23845b;
+}
+
+.review-terms p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #4b5563;
+    overflow-wrap: anywhere;
+}
+
 /* ---------- status pill ---------- */
 .state {
     padding: 3px 11px;
@@ -479,6 +549,16 @@
 .state.is-pending {
     color: #92400e;
     background: #fef3c7;
+}
+
+.state.is-verified {
+    color: #1d4ed8;
+    background: #dbeafe;
+}
+
+.state.is-flagged {
+    color: #b91c1c;
+    background: #fee2e2;
 }
 
 /* ---------- empty state ---------- */

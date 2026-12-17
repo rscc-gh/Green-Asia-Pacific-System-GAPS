@@ -140,19 +140,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 // approved posts, plus your own pending ones
 $feedQuery = "SELECT p.post_id, p.content, p.image_path, p.date_created, p.status,
         u.full_name, u.user_role,
-        (SELECT COUNT(*) FROM comments c WHERE c.post_id = p.post_id AND c.status = 'Active') AS comment_count
+        (SELECT COUNT(*) FROM comments c WHERE c.post_id = p.post_id AND c.status IN ('Active', 'Flagged')) AS comment_count
     FROM posts p
     JOIN users u ON p.user_id = u.user_id
-    WHERE p.status = 'Active' OR p.user_id = $userId
+    WHERE p.status IN ('Active', 'Flagged') OR p.user_id = $userId
     ORDER BY $orderBy";
 
 $feed = mysqli_query($conn, $feedQuery);
 
 // counts for the side column
 $totalPosts = countRows($conn, "SELECT COUNT(*) FROM posts WHERE status = 'Active'");
-$waitingPosts = countRows($conn, "SELECT COUNT(*) FROM posts WHERE status <> 'Active'");
+$waitingPosts = countRows($conn, "SELECT COUNT(*) FROM posts WHERE status = 'Pending'");
 $myPosts = countRows($conn, "SELECT COUNT(*) FROM posts WHERE user_id = $userId");
-$myComments = countRows($conn, "SELECT COUNT(*) FROM comments WHERE user_id = $userId AND status = 'Active'");
+$myComments = countRows($conn, "SELECT COUNT(*) FROM comments WHERE user_id = $userId AND status IN ('Active', 'Flagged')");
 
 // role names to show on the page
 $roleNames = [
@@ -179,9 +179,9 @@ $roleNames = [
 
     <script src="/RWDD2507/public/assets/js/sidebar.js" defer></script>
 
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/community.css">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/community.css?v=<?= filemtime(__DIR__ . '/../../../public/assets/css/community.css') ?>">
 
-    <script src="/RWDD2507/public/assets/js/community.js" defer></script>
+    <script src="/RWDD2507/public/assets/js/community.js?v=<?= filemtime(__DIR__ . '/../../../public/assets/js/community.js') ?>" defer></script>
 </head>
 
 <body>
@@ -288,7 +288,7 @@ $roleNames = [
                                 $imageFile = __DIR__ . '/../../../public/uploads/posts/' . $post['image_path'];
                                 ?>
 
-                                <div class="post-card<?= $isHiddenPost ? ' post-extra' : '' ?>"<?= $isHiddenPost ? ' hidden' : '' ?>>
+                                <div class="post-card<?= $isHiddenPost ? ' post-extra' : '' ?>" id="post-<?= $postId ?>"<?= $isHiddenPost ? ' hidden' : '' ?>>
 
                                     <div class="post-head">
 
@@ -305,7 +305,7 @@ $roleNames = [
                                             </p>
                                         </div>
 
-                                        <?php if ($post['status'] !== 'Active'): ?>
+                                        <?php if ($post['status'] === 'Pending'): ?>
                                             <span class="post-status">Waiting for approval</span>
                                         <?php endif; ?>
 
@@ -332,9 +332,9 @@ $roleNames = [
                                     <div class="post-comments">
 
                                         <?php
-                                        $commentQuery = "SELECT c.content, c.date_created, u.full_name
+                                                                                    $commentQuery = "SELECT c.comment_id, c.content, c.date_created, u.full_name
                                             FROM comments c JOIN users u ON c.user_id = u.user_id
-                                            WHERE c.post_id = $postId AND c.status = 'Active'
+                                            WHERE c.post_id = $postId AND c.status IN ('Active', 'Flagged')
                                             ORDER BY c.comment_id ASC";
                                         $commentResult = mysqli_query($conn, $commentQuery);
                                         ?>
@@ -353,7 +353,7 @@ $roleNames = [
                                                     $commentIndex = $commentIndex + 1;
                                                     $isExtra = $commentIndex > 5;
                                                     ?>
-                                                    <p class="comment<?= $isExtra ? ' comment-extra' : '' ?>"<?= $isExtra ? ' hidden' : '' ?>>
+                                                    <p class="comment<?= $isExtra ? ' comment-extra' : '' ?>" id="comment-<?= (int) $comment['comment_id'] ?>"<?= $isExtra ? ' hidden' : '' ?>>
                                                         <strong><?= htmlspecialchars($comment['full_name']) ?></strong>
                                                         <span class="comment-text"><?= htmlspecialchars($comment['content']) ?></span>
                                                         <span class="comment-date"><?= date('d M Y, H:i', strtotime($comment['date_created'])) ?></span>
@@ -372,7 +372,7 @@ $roleNames = [
 
                                         <?php endif; ?>
 
-                                        <?php if ($post['status'] === 'Active'): ?>
+                                        <?php if ($post['status'] === 'Active' || $post['status'] === 'Flagged'): ?>
                                         <form class="comment-form" method="POST"
                                             action="/RWDD2507/public/?page=community&amp;sort=<?= $sort ?>">
 

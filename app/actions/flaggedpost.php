@@ -1,81 +1,85 @@
 <?php
-// approve or remove one flagged post.
-//
-// the approve button in the table posts here, and so does the confirm button
-// on the remove post page.
-//
-// nothing is ever deleted. the same rule as accounts applies:
-//   Flagged -> Active    approve, the post shows again
-//   Flagged -> Removed   take down, the row stays in the database
-//
-// admins and moderators can both do this.
+/*removed tj code btw and add mine cuz dia punya wasnt working
+keep or remove one flagged post or comment
+admins and mods share this page so both can send the form
+keep bring it back to Active, so the post or comment shows on Community again
+remove makes it Inactive, the row stays in the db
+*/
 
 require_once __DIR__ . '/../config/conn.php';
 
-// only a real form post is allowed here, so a plain link does nothing
+// drops a message in the session then sends u back to the queue
+function backToFlaggedPosts($text, $kind = 'ok')
+{
+    $_SESSION['review_msg'] = $text;
+    $_SESSION['review_msg_kind'] = $kind;
+    header('Location: /RWDD2507/public/?page=flaggedposts');
+    exit;
+}
+
+// only works from the form, typing the url does nothing
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: /RWDD2507/public/?page=flaggedposts');
     exit;
 }
 
-// nobody is logged in, so send them to the login page
-if (empty($_SESSION['user_id'])) {
-    header('Location: /RWDD2507/public/?page=login');
-    exit;
-}
+$role = $_SESSION['user_role'] ?? '';
 
-// admins and moderators only. roles are saved in lowercase, so everyone else
-// goes back to their dashboard
-if (!in_array($_SESSION['user_role'] ?? '', ['admin', 'moderator'], true)) {
+if (!in_array($role, ['admin', 'moderator'], true)) {
     header('Location: /RWDD2507/public/?page=dashboard');
     exit;
 }
 
-// sends the browser back to the queue with a message, so a refresh never
-// repeats the change. the page reads that message and clears it
-function backToFlaggedPosts(string $msg): void
-{
-    $_SESSION['flagged_msg'] = $msg;
-    header('Location: /RWDD2507/public/?page=flaggedposts');
-    exit;
+$task = $_POST['task'] ?? '';
+$kind = $_POST['kind'] ?? '';
+$itemId = (int) ($_POST['item_id'] ?? 0);
+
+if ($itemId <= 0) {
+    backToFlaggedPosts('Pick a flagged post first.', 'bad');
 }
 
-$action = $_POST['action'] ?? '';
-$postId = (int) ($_POST['post_id'] ?? 0);
-
-// a post id is needed for both actions
-if ($postId <= 0) {
-    backToFlaggedPosts('That post was not found.');
+if ($kind !== 'post' && $kind !== 'comment') {
+    backToFlaggedPosts('That request was not valid.', 'bad');
 }
 
-// works out the new status from the action, and anything else is refused
+// works out the new status from which button was clicked, anything else gets refused
 $newStatus = [
-    'approve' => 'Active',
-    'remove'  => 'Removed',
-][$action] ?? null;
+    'keep' => 'Active',
+    'remove' => 'Inactive'
+][$task] ?? null;
 
 if ($newStatus === null) {
-    backToFlaggedPosts('That request was not valid.');
+    backToFlaggedPosts('That request was not valid.', 'bad');
 }
 
-// makes the change. the where clause also asks for 'Flagged', so a post that
-// someone else already handled is left alone, and affected_rows says whether
-// anything actually changed
+// only these 2 tables exist, the names are picked here and never come from the form
+if ($kind === 'post') {
+    $table = 'posts';
+    $idColumn = 'post_id';
+} else {
+    $table = 'comments';
+    $idColumn = 'comment_id';
+}
+
 try {
+    // also checks its still Flagged, so a row someone already handled is left alone
     $stmt = mysqli_prepare($conn,
-        "UPDATE posts SET status = ? WHERE post_id = ? AND status = 'Flagged'");
-    mysqli_stmt_bind_param($stmt, "si", $newStatus, $postId);
+        "UPDATE $table SET status = ? WHERE $idColumn = ? AND status = 'Flagged'");
+    mysqli_stmt_bind_param($stmt, "si", $newStatus, $itemId);
     mysqli_stmt_execute($stmt);
-    $changed = mysqli_stmt_affected_rows($stmt) > 0;
+    $changed = mysqli_stmt_affected_rows($stmt);
     mysqli_stmt_close($stmt);
 } catch (mysqli_sql_exception $e) {
-    backToFlaggedPosts('The post could not be updated. Please try again.');
+    error_log('Flagged post action failed: ' . $e->getMessage());
+    backToFlaggedPosts('Something went wrong, try again.', 'bad');
 }
 
-if (!$changed) {
-    backToFlaggedPosts('That post was already reviewed.');
+if ($changed < 1) {
+    backToFlaggedPosts('That one was already reviewed.', 'bad');
 }
 
-backToFlaggedPosts($action === 'approve'
-    ? 'Post #' . $postId . ' approved. It is visible again.'
-    : 'Post #' . $postId . ' removed. Its status is now Removed.');
+if ($task === 'keep') {
+    backToFlaggedPosts('Kept. The ' . $kind . ' is back on the Community page.');
+}
+
+backToFlaggedPosts('Removed. The ' . $kind . ' is hidden from the Community page now.');
