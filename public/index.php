@@ -141,10 +141,6 @@
             require __DIR__ . '/../app/views/user/profile.php';
             break;
 
-        case 'createpost':
-            require __DIR__ . '/../app/views/user/createpost.php';
-            break;
-
         case 'mystatistics':
             require __DIR__ . '/../app/views/user/mystatistics.php';
             break;

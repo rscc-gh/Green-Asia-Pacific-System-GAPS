@@ -127,7 +127,7 @@ if ($totalPosts > 0) {
 
     <script src="/RWDD2507/public/assets/js/sidebar.js" defer></script>
 
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/mystatistics.css">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/mystatistics.css?v=<?= filemtime(__DIR__ . '/../../../public/assets/css/mystatistics.css') ?>">
 </head>
 
 <body>
