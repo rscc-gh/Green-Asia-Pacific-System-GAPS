@@ -121,6 +121,13 @@
     color: #23845b;
 }
 
+/* finished activity, proof already sent */
+.btn.is-done.is-complete {
+    color: #166a47;
+    background: #e8f8ef;
+    border: 1px solid #a7e3c5;
+}
+
 /* ---------- flash message ---------- */
 .activity-flash {
     display: flex;
@@ -545,6 +552,96 @@
     margin-right: 7px;
     font-size: 11px;
     color: #23845b;
+}
+
+/* ---------- joined number on a card, click it to see the list ---------- */
+.joined-open {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: #166a47;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.joined-open:hover {
+    color: #23845b;
+    text-decoration: underline;
+}
+
+.joined-open i {
+    margin-right: 7px;
+    font-size: 11px;
+    color: #23845b;
+}
+
+/* ---------- joined members popup ---------- */
+.joined-count {
+    margin: 0 0 14px;
+    font-size: 12.5px;
+    color: #6b7280;
+}
+
+.joined-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.joined-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background: #f4faf7;
+    border: 1px solid #e2ebe6;
+    border-radius: 12px;
+}
+
+.joined-avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #e8f8ef;
+    color: #166a47;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.joined-body strong {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #0e3b25;
+    overflow-wrap: anywhere;
+}
+
+.joined-body span {
+    display: block;
+    margin-top: 2px;
+    font-size: 11.5px;
+    color: #6b7280;
+}
+
+.joined-empty {
+    padding: 18px 12px;
+    background: #f8faf9;
+    border: 1px dashed #d1d5db;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 12.5px;
+    color: #9ca3af;
 }
 
 /* ---------- create popup ---------- */

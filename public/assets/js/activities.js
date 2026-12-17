@@ -92,6 +92,68 @@ if (detailsModal) {
     });
 }
 
+// joined members popup, the joined button carries the names as json so nothing is fetched
+const joinedModal = document.getElementById("joinedModal");
+const joinedList = document.getElementById("joinedList");
+
+document.querySelectorAll(".js-joined").forEach(function (button) {
+    button.addEventListener("click", function () {
+        const members = JSON.parse(button.dataset.members || "[]");
+
+        document.getElementById("joinedTitle").textContent = button.dataset.title;
+        document.getElementById("joinedCount").textContent = members.length === 1
+            ? "1 member joined this activity"
+            : members.length + " members joined this activity";
+
+        joinedList.innerHTML = "";
+
+        if (members.length === 0) {
+            const empty = document.createElement("li");
+            empty.className = "joined-empty";
+            empty.textContent = "No one joined this activity yet.";
+            joinedList.appendChild(empty);
+        }
+
+        members.forEach(function (member) {
+            const item = document.createElement("li");
+            item.className = "joined-item";
+
+            const avatar = document.createElement("span");
+            avatar.className = "joined-avatar";
+            avatar.textContent = member.name.charAt(0).toUpperCase();
+
+            const body = document.createElement("div");
+            body.className = "joined-body";
+
+            const name = document.createElement("strong");
+            name.textContent = member.name;
+
+            const role = document.createElement("span");
+            role.textContent = member.role;
+
+            body.appendChild(name);
+            body.appendChild(role);
+            item.appendChild(avatar);
+            item.appendChild(body);
+            joinedList.appendChild(item);
+        });
+
+        joinedModal.classList.add("open");
+    });
+});
+
+if (joinedModal) {
+    document.getElementById("closeJoined").addEventListener("click", function () {
+        closeModal(joinedModal);
+    });
+
+    joinedModal.addEventListener("click", function (event) {
+        if (event.target === joinedModal) {
+            closeModal(joinedModal);
+        }
+    });
+}
+
 // create popup, only on the screen for admin and business so the button might not exist
 const createModal = document.getElementById("createModal");
 const openCreate = document.getElementById("openCreate");
@@ -117,6 +179,7 @@ if (createModal && openCreate) {
 document.addEventListener("keydown", function (event) {
     if (event.key === "Escape") {
         closeModal(detailsModal);
+        closeModal(joinedModal);
         closeModal(createModal);
     }
 });
