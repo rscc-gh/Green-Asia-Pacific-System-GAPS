@@ -1,0 +1,130 @@
+/* ==========================================
+   MY ACTIVITIES PAGE
+========================================== */
+
+/* ---------- Status labels ---------- */
+
+.state.is-completed {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.state.is-pending {
+    color: #92400e;
+    background: #fef3c7;
+}
+
+.state.is-joined {
+    color: #1d4ed8;
+    background: #dbeafe;
+}
+
+.state.is-missed {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+
+/* ---------- Search and filters ---------- */
+
+#activityStatus {
+    min-width: 145px;
+}
+
+
+/* ---------- Activity action buttons ---------- */
+
+.activity-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-shrink: 0;
+    width: auto;
+}
+
+.activity-actions .btn {
+    flex-shrink: 0;
+}
+
+
+/* ---------- Completion popup ---------- */
+
+#completeActivityTitle {
+    background: #f3f4f6;
+    color: #4b5563;
+    cursor: default;
+}
+
+#proofImage {
+    padding: 10px;
+    font-size: 12.5px;
+    background: #f4faf7;
+    border: 1px dashed #bfe3d0;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#proofImage::file-selector-button {
+    margin-right: 10px;
+    padding: 7px 12px;
+    border: none;
+    border-radius: 6px;
+    background: #e8f8ef;
+    color: #166a47;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#proofImage::file-selector-button:hover {
+    background: #d1fae5;
+}
+
+
+/* ---------- Flash message ---------- */
+
+.activity-flash {
+    margin-bottom: 18px;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 860px) {
+
+    .activity-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    .activity-actions .btn {
+        width: auto;
+    }
+
+}
+
+
+@media (max-width: 640px) {
+
+    #activityStatus,
+    #activitySort {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+
+    .activity-actions {
+        gap: 8px;
+    }
+
+    .activity-actions .btn {
+        flex: 1;
+    }
+
+}
