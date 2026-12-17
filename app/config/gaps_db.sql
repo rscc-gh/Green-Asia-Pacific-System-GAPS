@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 03, 2026 at 09:40 AM
+-- Generation Time: Dec 17, 2026 at 08:44 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -81,6 +81,8 @@ INSERT INTO `activity_completion` (`user_id`, `activity_id`, `content`, `image_p
 (4, 2, '', 'h', '2007-01-01 00:00:00', '2007-01-01 00:00:00', 'Complete'),
 (4, 3, '', 'b', '2020-03-01 00:00:00', '2020-03-01 00:00:00', 'Complete'),
 (4, 4, '', 'c', '1984-12-25 00:00:00', '1984-12-25 00:00:00', 'Complete'),
+(4, 5, 'abcdefg', 'uploads/activity_proofs/12a4558fe9e8cd192e46ed241f8fd59e.png', '2026-12-17 15:43:38', '2026-12-17 15:44:12', 'Pending'),
+(4, 7, '', 'join-4-7', '2026-12-17 15:43:44', NULL, 'Joined'),
 (8, 1, '', 'f', '2001-09-11 00:00:00', '2001-09-11 00:00:00', 'Complete'),
 (8, 2, '', 'd', '2007-01-01 00:00:00', '2007-01-01 00:00:00', 'Complete'),
 (8, 3, '', 'e', '2020-03-01 00:00:00', '2020-03-01 00:00:00', 'Complete'),
@@ -132,6 +134,14 @@ CREATE TABLE `claimed_rewards` (
   `used_date` date DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `claimed_rewards`
+--
+
+INSERT INTO `claimed_rewards` (`ledger_id`, `redeem_code`, `status`, `used_date`) VALUES
+(9, 'YGJTJZS8', 'Used', '2026-12-17'),
+(10, 'ZVKXS09F', 'Active', NULL);
+
 -- --------------------------------------------------------
 
 --
@@ -177,6 +187,13 @@ CREATE TABLE `login_streak` (
   `longest_streak` int(11) NOT NULL,
   `last_login` date DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `login_streak`
+--
+
+INSERT INTO `login_streak` (`user_id`, `current_streak`, `longest_streak`, `last_login`) VALUES
+(3, 1, 1, '2026-12-17');
 
 -- --------------------------------------------------------
 
@@ -262,7 +279,9 @@ INSERT INTO `points_ledger` (`ledger_id`, `user_id`, `activity_id`, `reward_id`,
 (5, 8, 1, NULL, 50, '2001-09-11 00:00:00'),
 (6, 8, 2, NULL, 100, '2007-01-01 00:00:00'),
 (7, 8, 3, NULL, 200, '2020-03-01 00:00:00'),
-(8, 12, 3, NULL, 200, '2020-03-01 00:00:00');
+(8, 12, 3, NULL, 200, '2020-03-01 00:00:00'),
+(9, 4, NULL, 1, -100, '2026-12-17 15:42:18'),
+(10, 4, NULL, 8, -500, '2026-12-17 15:42:23');
 
 -- --------------------------------------------------------
 
@@ -319,14 +338,14 @@ CREATE TABLE `rewards` (
 --
 
 INSERT INTO `rewards` (`reward_id`, `user_id`, `title`, `discount`, `rebate`, `terms`, `expiry_date`, `image_path`, `point_cost`, `quantity`, `status`) VALUES
-(1, 3, 'Free Coffee', 0, 0, NULL, NULL, 'uploads/vouchers/free_coffee.png', 100, 5, 'Active'),
+(1, 3, 'Free Coffee', 0, 0, NULL, NULL, 'uploads/vouchers/free_coffee.png', 100, 4, 'Active'),
 (2, 3, '10% Discount', 10, 0, 'Minimum purchase of RM50', NULL, 'uploads/vouchers/discount_10off.png', 200, 3, 'Active'),
 (3, 7, 'RM50 Rebate on Travel', 0, 50, NULL, '2026-12-30', 'uploads/vouchers/travel_rm50off.png', 350, 1, 'Active'),
 (4, 11, 'RM10 Off', 0, 10, 'Minimum purchase of RM35', '2027-01-25', 'uploads/vouchers/shopping_rm10off.png', 100, 8, 'Active'),
 (5, 11, 'Free Gift', 0, 0, 'Minimum purchase of RM100', NULL, 'uploads/vouchers/free_gift.png', 200, 3, 'Active'),
 (6, 3, 'Free Drink', 0, 0, 'Must purchase Set A or Set B', '2027-01-01', 'uploads/vouchers/free_drink.png', 150, 4, 'Active'),
 (7, 3, 'Free Dessert', 0, 0, NULL, NULL, 'uploads/vouchers/free_dessert.png', 350, 10, 'Active'),
-(8, 7, 'Food 20% Off', 20, 0, 'Available at any XYZ Airport restuarant. Must be flying first class', '2026-12-19', 'uploads/vouchers/food_20off.png', 500, 3, 'Active');
+(8, 7, 'Food 20% Off', 20, 0, 'Available at any XYZ Airport restuarant. Must be flying first class', '2026-12-19', 'uploads/vouchers/food_20off.png', 500, 2, 'Active');
 
 -- --------------------------------------------------------
 
@@ -359,7 +378,7 @@ INSERT INTO `users` (`user_id`, `username`, `password`, `full_name`, `email`, `m
 (7, 'business2', 'business2', 'XYZ Travels', 'xyztravels@hmail.com', NULL, 'business', 'Active'),
 (8, 'member2', 'member2', 'Bichael Muble', 'bichaelmuble@hmail.com', '888888888888', 'member', 'Active'),
 (9, 'admin3', 'admin3', 'Hensen Juang', 'hensenjuang@hmail.com', '999999999999', 'admin', 'Active'),
-(10, 'moderator3', 'moderator3', 'Chonny Rieng', 'chonnyrieng@hmail.com', '101010101010', 'moderator', 'Active'),
+(10, 'mod3', 'mod3', 'Chonny Rieng', 'chonnyrieng@hmail.com', '101010101010', 'moderator', 'Active'),
 (11, 'business3', 'business3', 'DEF Retail', 'defretail@hmail.com', '110110110110', 'business', 'Active'),
 (12, 'member3', 'member3', 'Elbert Ainstein', 'elbertainstein@hmail.com', '120120120120', 'member', 'Active');
 
@@ -496,7 +515,7 @@ ALTER TABLE `notifications`
 -- AUTO_INCREMENT for table `points_ledger`
 --
 ALTER TABLE `points_ledger`
-  MODIFY `ledger_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `ledger_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `posts`
@@ -515,82 +534,6 @@ ALTER TABLE `rewards`
 --
 ALTER TABLE `users`
   MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
-
---
--- Constraints for dumped tables
---
-
---
--- Constraints for table `activities`
---
-ALTER TABLE `activities`
-  ADD CONSTRAINT `activities_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`);
-
---
--- Constraints for table `activity_completion`
---
-ALTER TABLE `activity_completion`
-  ADD CONSTRAINT `activity_completion_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`),
-  ADD CONSTRAINT `activity_completion_ibfk_2` FOREIGN KEY (`activity_id`) REFERENCES `activities` (`activity_id`);
-
---
--- Constraints for table `claimed_rewards`
---
-ALTER TABLE `claimed_rewards`
-  ADD CONSTRAINT `claimed_rewards_ibfk_1` FOREIGN KEY (`ledger_id`) REFERENCES `points_ledger` (`ledger_id`);
-
---
--- Constraints for table `comments`
---
-ALTER TABLE `comments`
-  ADD CONSTRAINT `comments_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`),
-  ADD CONSTRAINT `comments_ibfk_2` FOREIGN KEY (`post_id`) REFERENCES `posts` (`post_id`);
-
---
--- Constraints for table `login_streak`
---
-ALTER TABLE `login_streak`
-  ADD CONSTRAINT `login_streak_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`);
-
---
--- Constraints for table `member_badges`
---
-ALTER TABLE `member_badges`
-  ADD CONSTRAINT `member_badges_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`),
-  ADD CONSTRAINT `member_badges_ibfk_2` FOREIGN KEY (`badge_id`) REFERENCES `badges` (`badge_id`);
-
---
--- Constraints for table `notifications`
---
-ALTER TABLE `notifications`
-  ADD CONSTRAINT `notifications_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`);
-
---
--- Constraints for table `notification_reads`
---
-ALTER TABLE `notification_reads`
-  ADD CONSTRAINT `notification_reads_ibfk_1` FOREIGN KEY (`notification_id`) REFERENCES `notifications` (`notification_id`),
-  ADD CONSTRAINT `notification_reads_ibfk_2` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`);
-
---
--- Constraints for table `points_ledger`
---
-ALTER TABLE `points_ledger`
-  ADD CONSTRAINT `points_ledger_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`),
-  ADD CONSTRAINT `points_ledger_ibfk_2` FOREIGN KEY (`activity_id`) REFERENCES `activities` (`activity_id`),
-  ADD CONSTRAINT `points_ledger_ibfk_3` FOREIGN KEY (`reward_id`) REFERENCES `rewards` (`reward_id`);
-
---
--- Constraints for table `posts`
---
-ALTER TABLE `posts`
-  ADD CONSTRAINT `posts_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`);
-
---
--- Constraints for table `rewards`
---
-ALTER TABLE `rewards`
-  ADD CONSTRAINT `rewards_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
