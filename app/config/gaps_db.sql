@@ -81,7 +81,7 @@ INSERT INTO `activity_completion` (`user_id`, `activity_id`, `content`, `image_p
 (4, 2, '', 'h', '2007-01-01 00:00:00', '2007-01-01 00:00:00', 'Complete'),
 (4, 3, '', 'b', '2020-03-01 00:00:00', '2020-03-01 00:00:00', 'Complete'),
 (4, 4, '', 'c', '1984-12-25 00:00:00', '1984-12-25 00:00:00', 'Complete'),
-(4, 5, 'abcdefg', 'uploads/activity_proofs/12a4558fe9e8cd192e46ed241f8fd59e.png', '2026-12-17 15:43:38', '2026-12-17 15:44:12', 'Pending'),
+(4, 5, 'abcdefg', 'uploads/activity_completions/12a4558fe9e8cd192e46ed241f8fd59e.png', '2026-12-17 15:43:38', '2026-12-17 15:44:12', 'Pending'),
 (4, 7, '', 'join-4-7', '2026-12-17 15:43:44', NULL, 'Joined'),
 (8, 1, '', 'f', '2001-09-11 00:00:00', '2001-09-11 00:00:00', 'Complete'),
 (8, 2, '', 'd', '2007-01-01 00:00:00', '2007-01-01 00:00:00', 'Complete'),
