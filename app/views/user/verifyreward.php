@@ -150,7 +150,7 @@ foreach ($claims as $claim) {
 
     <script src="/RWDD2507/public/assets/js/sidebar.js" defer></script>
 
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/verifyreward.css">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/verifyreward.css?v=<?= filemtime(__DIR__ . '/../../../public/assets/css/verifyreward.css') ?>">
 </head>
 
 <body>

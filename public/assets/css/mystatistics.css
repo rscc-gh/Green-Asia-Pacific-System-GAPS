@@ -1,7 +1,9 @@
 /* Engagement Stats */
 .stats-page {
-    padding: 30px;
-    background-color: #f5f6f8;
+    padding: 34px 30px;
+    background-color: #f1f5f2;
+    background-image: linear-gradient(180deg, #dcece3 0%, #f1f5f2 340px);
+    background-repeat: no-repeat;
 }
 
 /* Page head */
@@ -10,28 +12,28 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 18px;
+    margin-bottom: 22px;
 }
 
 .stats-head h1 {
     margin: 0 0 6px;
-    font-size: 24px;
+    font-size: 28px;
     color: #0e3b25;
 }
 
 .stats-sub {
     margin: 0;
-    color: #6b7280;
+    color: #64746c;
 }
 
 .stats-back {
     display: inline-block;
-    padding: 9px 18px;
+    padding: 10px 20px;
 
     background-color: #ffffff;
     color: #23845b;
-    border: 1px solid #23845b;
-    border-radius: 6px;
+    border: 1px solid #cfe0d6;
+    border-radius: 999px;
     text-decoration: none;
 }
 
@@ -48,13 +50,14 @@
 
 .stat-widget {
     width: 31%;
-    margin: 0 1% 16px;
-    padding: 18px 20px;
+    margin: 0 1% 18px;
+    padding: 22px;
     box-sizing: border-box;
 
     background-color: #ffffff;
-    border: 1px solid #e6ece8;
-    border-radius: 10px;
+    border-top: 5px solid #23845b;
+    border-radius: 20px;
+    box-shadow: 0 8px 22px rgba(14, 59, 37, 0.06);
 }
 
 .stat-widget-head {
@@ -62,27 +65,31 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 14px;
-    padding-bottom: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
 
-    border-bottom: 1px solid #e8f8ef;
+    border-bottom: 1px solid #edf2ef;
 }
 
 .stat-widget-title {
     margin: 0;
-    font-size: 16px;
+    font-size: 18px;
     color: #0e3b25;
 }
 
 .stat-widget-link {
-    color: #23845b;
-    font-size: 14px;
+    padding: 5px 14px;
+
+    background-color: #e8f8ef;
+    color: #196b48;
+    border-radius: 999px;
+    font-size: 13px;
     text-decoration: none;
 }
 
 .stat-widget-link:hover {
-    color: #196b48;
-    text-decoration: underline;
+    background-color: #23845b;
+    color: #ffffff;
 }
 
 /* Donut */
@@ -90,7 +97,11 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    margin-bottom: 12px;
+    padding: 12px;
+    margin-bottom: 14px;
+
+    background-color: #f5f9f7;
+    border-radius: 16px;
 }
 
 .stat-donut {
@@ -127,13 +138,13 @@
 }
 
 .stat-dot.is-waiting {
-    background-color: #e6ece8;
+    background-color: #d7e3dc;
 }
 
 /* Big number */
 .stat-big {
-    margin: 0 0 12px;
-    font-size: 26px;
+    margin: 0 0 14px;
+    font-size: 30px;
     font-weight: 700;
     color: #0e3b25;
 }
@@ -146,18 +157,18 @@
 
 /* Bars */
 .stats-chart {
-    margin: 0 0 12px;
-    padding: 12px 14px;
+    margin: 0 0 14px;
+    padding: 14px 16px;
 
-    background-color: #f5f6f8;
-    border-radius: 10px;
+    background-color: #f5f9f7;
+    border-radius: 16px;
 }
 
 .stats-bar-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
 }
 
 .stats-bar-row:last-child {
@@ -173,18 +184,19 @@
 .stats-bar-track {
     flex: 1;
     min-width: 70px;
-    height: 10px;
+    height: 12px;
     margin-right: 10px;
 
-    background-color: #e6ece8;
-    border-radius: 6px;
+    background-color: #dfeae4;
+    border-radius: 999px;
 }
 
 .stats-bar-fill {
-    height: 10px;
+    height: 12px;
 
     background-color: #23845b;
-    border-radius: 6px;
+    background-image: linear-gradient(90deg, #23845b 0%, #4cbb8b 100%);
+    border-radius: 999px;
 }
 
 .stats-bar-value {
@@ -209,23 +221,27 @@
 }
 
 .stat-widget-foot + .stat-widget-foot {
-    margin-top: 6px;
+    margin-top: 8px;
 }
 
 .stats-note {
-    margin: 6px 0 0;
+    margin: 8px 0 0;
+    padding: 14px 18px;
+
+    background-color: #ffffff;
+    border-radius: 14px;
     font-size: 14px;
-    color: #6b7280;
+    color: #4b5563;
 }
 
 /* Phones */
 @media screen and (max-width: 768px) {
     .stats-page {
-        padding: 15px;
+        padding: 16px 14px;
     }
 
     .stats-head h1 {
-        font-size: 21px;
+        font-size: 24px;
     }
 
     .stats-back {
@@ -234,8 +250,9 @@
 
     .stat-widget {
         width: 100%;
-        margin: 0 0 14px;
-        padding: 16px;
+        margin: 0 0 16px;
+        padding: 18px;
+        border-radius: 16px;
     }
 
     .stats-bar-label {

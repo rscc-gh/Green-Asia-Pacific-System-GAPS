@@ -92,13 +92,13 @@
     margin: 0;
 }
 
-.profile-link {
+.profile-card .profile-link {
     font-size: 13px;
     color: #23845b;
     text-decoration: none;
 }
 
-.profile-link:hover {
+.profile-card .profile-link:hover {
     text-decoration: underline;
 }
 

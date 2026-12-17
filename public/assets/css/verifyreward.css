@@ -1,7 +1,9 @@
 /* Verify Reward */
 .verify-page {
-    padding: 30px;
-    background-color: #f5f6f8;
+    padding: 34px 30px;
+    background-color: #f1f5f2;
+    background-image: linear-gradient(180deg, #dcece3 0%, #f1f5f2 340px);
+    background-repeat: no-repeat;
 }
 
 /* Page head */
@@ -10,28 +12,28 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 18px;
+    margin-bottom: 22px;
 }
 
 .verify-head h1 {
     margin: 0 0 6px;
-    font-size: 24px;
+    font-size: 28px;
     color: #0e3b25;
 }
 
 .verify-sub {
     margin: 0;
-    color: #6b7280;
+    color: #64746c;
 }
 
 .verify-back {
     display: inline-block;
-    padding: 9px 18px;
+    padding: 10px 20px;
 
     background-color: #ffffff;
     color: #23845b;
-    border: 1px solid #23845b;
-    border-radius: 6px;
+    border: 1px solid #cfe0d6;
+    border-radius: 999px;
     text-decoration: none;
 }
 
@@ -43,18 +45,18 @@
 .verify-tabs {
     display: flex;
     flex-wrap: wrap;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
 }
 
 .verify-tab {
     display: inline-block;
-    padding: 8px 18px;
+    padding: 9px 20px;
     margin-right: 8px;
 
     background-color: #ffffff;
     color: #4b5563;
-    border: 1px solid #e6ece8;
-    border-radius: 6px;
+    border: 1px solid #dbe6df;
+    border-radius: 999px;
     text-decoration: none;
 }
 
@@ -73,21 +75,27 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    margin-bottom: 16px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 8px 22px rgba(14, 59, 37, 0.06);
 }
 
 .verify-search label {
-    margin-right: 8px;
-    color: #4b5563;
+    margin-right: 10px;
+    font-weight: 700;
+    color: #374151;
 }
 
 .verify-search input {
-    width: 220px;
-    padding: 9px 12px;
-    margin-right: 8px;
+    width: 240px;
+    padding: 10px 16px;
+    margin-right: 10px;
 
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
+    border: 1px solid #dbe6df;
+    border-radius: 999px;
     color: #0e3b25;
 }
 
@@ -96,12 +104,13 @@
 }
 
 .verify-search button {
-    padding: 9px 18px;
+    padding: 10px 22px;
 
     background-color: #23845b;
     color: #ffffff;
     border: none;
-    border-radius: 6px;
+    border-radius: 999px;
+    font-weight: 700;
     cursor: pointer;
 }
 
@@ -110,31 +119,31 @@
 }
 
 .verify-ok {
-    margin: 0 0 16px;
-    padding: 12px 16px;
+    margin: 0 0 18px;
+    padding: 12px 18px;
 
     background-color: #e8f8ef;
-    border: 1px solid #d1fae5;
-    border-radius: 8px;
+    border: 1px solid #b9e2cc;
+    border-radius: 14px;
     color: #0e3b25;
 }
 
 .verify-error {
-    margin: 0 0 16px;
-    padding: 12px 16px;
+    margin: 0 0 18px;
+    padding: 12px 18px;
 
     background-color: #fef2f2;
     border: 1px solid #fecaca;
-    border-radius: 8px;
+    border-radius: 14px;
     color: #b91c1c;
 }
 
 .verify-empty {
-    padding: 40px;
+    padding: 46px 30px;
 
-    background-color: #ffffff;
-    border: 1px solid #e6ece8;
-    border-radius: 10px;
+    background-color: #fbfdfc;
+    border: 1px dashed #c9dcd1;
+    border-radius: 20px;
     text-align: center;
     color: #6b7280;
 }
@@ -154,14 +163,15 @@
 
 .claim-card {
     display: block;
-    padding: 14px 16px;
-    margin-bottom: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
     box-sizing: border-box;
 
     background-color: #ffffff;
     border: 1px solid #e6ece8;
-    border-radius: 10px;
+    border-radius: 18px;
     text-decoration: none;
+    box-shadow: 0 6px 16px rgba(14, 59, 37, 0.05);
 }
 
 .claim-card:hover {
@@ -170,7 +180,7 @@
 
 .claim-card.is-shown {
     border-color: #23845b;
-    border-left: 4px solid #23845b;
+    border-left: 5px solid #23845b;
 }
 
 .claim-title {
@@ -194,10 +204,10 @@
 
 .claim-tag {
     display: inline-block;
-    padding: 3px 10px;
+    padding: 4px 12px;
     margin-top: 8px;
 
-    border-radius: 12px;
+    border-radius: 999px;
     font-size: 12px;
 }
 
@@ -215,12 +225,12 @@
 .claim-detail {
     width: 60%;
     margin: 0 1%;
-    padding: 20px;
+    padding: 24px;
     box-sizing: border-box;
 
     background-color: #ffffff;
-    border: 1px solid #e6ece8;
-    border-radius: 10px;
+    border-radius: 20px;
+    box-shadow: 0 8px 22px rgba(14, 59, 37, 0.06);
 }
 
 .claim-detail-head {
@@ -233,7 +243,7 @@
 
 .claim-detail-head h2 {
     margin: 0;
-    font-size: 19px;
+    font-size: 21px;
     color: #0e3b25;
 }
 
@@ -242,31 +252,32 @@
 }
 
 .claim-detail-member {
-    margin: 0 0 16px;
+    margin: 0 0 18px;
     color: #4b5563;
 }
 
 .claim-code-box {
-    padding: 16px;
-    margin-bottom: 16px;
+    padding: 20px 16px;
+    margin-bottom: 18px;
 
-    background-color: #e8f8ef;
-    border-radius: 10px;
+    background-color: #0e3b25;
+    background-image: linear-gradient(135deg, #0e3b25 0%, #196b48 100%);
+    border-radius: 16px;
     text-align: center;
 }
 
 .claim-code-label {
-    margin: 0 0 4px;
+    margin: 0 0 6px;
     font-size: 12px;
-    color: #4b5563;
+    color: #b9d9c8;
 }
 
 .claim-code {
     margin: 0;
-    font-size: 24px;
+    font-size: 26px;
     font-weight: 700;
-    letter-spacing: 2px;
-    color: #0e3b25;
+    letter-spacing: 3px;
+    color: #ffffff;
 }
 
 .claim-detail-row {
@@ -274,7 +285,9 @@
     flex-wrap: wrap;
     justify-content: space-between;
     margin: 0 0 10px;
+    padding-bottom: 10px;
 
+    border-bottom: 1px solid #edf2ef;
     font-size: 14px;
     color: #4b5563;
 }
@@ -290,17 +303,17 @@
     margin-top: 18px;
     padding-top: 14px;
 
-    border-top: 1px solid #e8f8ef;
+    border-top: 1px solid #edf2ef;
 }
 
 .claim-close {
-    padding: 10px 20px;
+    padding: 11px 22px;
     margin-right: 10px;
 
     background-color: #ffffff;
     color: #4b5563;
     border: 1px solid #d1d5db;
-    border-radius: 6px;
+    border-radius: 999px;
     cursor: pointer;
 }
 
@@ -309,12 +322,12 @@
 }
 
 .claim-verify {
-    padding: 10px 24px;
+    padding: 11px 26px;
 
     background-color: #23845b;
     color: #ffffff;
     border: none;
-    border-radius: 6px;
+    border-radius: 999px;
     font-weight: 700;
     cursor: pointer;
 }
@@ -332,11 +345,11 @@
 /* Phones */
 @media screen and (max-width: 768px) {
     .verify-page {
-        padding: 15px;
+        padding: 16px 14px;
     }
 
     .verify-head h1 {
-        font-size: 21px;
+        font-size: 24px;
     }
 
     .verify-back {
@@ -348,8 +361,18 @@
         width: 98%;
     }
 
+    .claim-card {
+        border-radius: 16px;
+    }
+
     .claim-detail {
         margin-top: 4px;
+        padding: 18px;
+        border-radius: 16px;
+    }
+
+    .verify-search {
+        padding: 12px;
     }
 
     .verify-search input {

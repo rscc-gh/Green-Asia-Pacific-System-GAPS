@@ -115,15 +115,9 @@ $waitingPosts = $totalPosts - $livePosts;
 
                     </form>
 
-                    <a href="/RWDD2507/public/?page=createpost" class="myposts-create">Create new post</a>
-
                 </div>
 
             </div>
-
-            <?php if (($_GET['created'] ?? '') === '1'): ?>
-                <p class="myposts-ok">Your post was sent to a moderator for approval.</p>
-            <?php endif; ?>
 
             <!-- Numbers -->
             <section class="myposts-counts">
