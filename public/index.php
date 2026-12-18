@@ -193,6 +193,10 @@
             require __DIR__ . '/../app/views/user/myactivitiesjoined.php';
             break;
 
+        case 'leaderboard':
+            require __DIR__ . '/../app/views/user/leaderboard.php';
+            break;
+
         case 'logout':
             require __DIR__ . '/../app/actions/logout.php';
             break;

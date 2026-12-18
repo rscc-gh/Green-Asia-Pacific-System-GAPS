@@ -94,6 +94,7 @@ $myStreak = countRows($conn, "SELECT COALESCE(MAX(current_streak), 0) FROM login
 $boardQuery = "SELECT u.full_name, COALESCE(SUM(l.points), 0) AS total
     FROM users u
     LEFT JOIN points_ledger l ON u.user_id = l.user_id
+    WHERE l.points > 0
     GROUP BY u.user_id, u.full_name
     ORDER BY total DESC LIMIT 5";
 
