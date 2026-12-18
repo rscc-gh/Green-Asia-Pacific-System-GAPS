@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 17, 2026 at 08:44 AM
+-- Generation Time: Dec 18, 2026 at 07:50 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -66,7 +66,7 @@ CREATE TABLE `activity_completion` (
   `user_id` int(11) NOT NULL,
   `activity_id` int(11) NOT NULL,
   `content` varchar(32) DEFAULT NULL,
-  `image_path` varchar(128) NOT NULL,
+  `image_path` varchar(128) DEFAULT NULL,
   `date_joined` datetime NOT NULL,
   `date_completed` datetime DEFAULT NULL,
   `status` varchar(8) NOT NULL
@@ -81,7 +81,7 @@ INSERT INTO `activity_completion` (`user_id`, `activity_id`, `content`, `image_p
 (4, 2, '', 'h', '2007-01-01 00:00:00', '2007-01-01 00:00:00', 'Complete'),
 (4, 3, '', 'b', '2020-03-01 00:00:00', '2020-03-01 00:00:00', 'Complete'),
 (4, 4, '', 'c', '1984-12-25 00:00:00', '1984-12-25 00:00:00', 'Complete'),
-(4, 5, 'abcdefg', 'uploads/activity_completions/12a4558fe9e8cd192e46ed241f8fd59e.png', '2026-12-17 15:43:38', '2026-12-17 15:44:12', 'Pending'),
+(4, 5, 'abcdefg', 'assets/uploads/activity_proofs/12a4558fe9e8cd192e46ed241f8fd59e.png', '2026-12-17 15:43:38', '2026-12-17 15:44:12', 'Pending'),
 (4, 7, '', 'join-4-7', '2026-12-17 15:43:44', NULL, 'Joined'),
 (8, 1, '', 'f', '2001-09-11 00:00:00', '2001-09-11 00:00:00', 'Complete'),
 (8, 2, '', 'd', '2007-01-01 00:00:00', '2007-01-01 00:00:00', 'Complete'),
