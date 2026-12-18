@@ -117,7 +117,8 @@ if ($selected !== null) {
 
     <script src="/RWDD2507/public/assets/js/sidebar.js" defer></script>
 
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/pendingreview.css">
+    <!-- ?v=filemtime adds the file's last changed time to the link, so the browser loads the new css after a change and doesnt keep the old saved copy -->
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/pendingreview.css?v=<?= filemtime(__DIR__ . '/../../../public/assets/css/pendingreview.css') ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
@@ -243,8 +244,15 @@ if ($selected !== null) {
 
                         <?php if ($proofImage !== ''): ?>
                             <div class="review-panel-media has-photo">
-                                <img src="<?= htmlspecialchars($proofImage) ?>"
-                                    alt="Proof sent by <?= htmlspecialchars($selected['full_name']) ?>">
+                                <!-- click the pic to open it full size -->
+                                <button type="button" class="proof-open" id="proofOpen" title="Click to see the full pic">
+                                    <img src="<?= htmlspecialchars($proofImage) ?>"
+                                        alt="Proof sent by <?= htmlspecialchars($selected['full_name']) ?>">
+                                    <span class="proof-open-tag">
+                                        <i class="fa-solid fa-expand"></i>
+                                        Click to enlarge
+                                    </span>
+                                </button>
                             </div>
                         <?php else: ?>
                             <div class="review-panel-media">
@@ -309,6 +317,54 @@ if ($selected !== null) {
     <?php
     include __DIR__ . '/../../layouts/footer.php';
     ?>
+
+    <?php if ($proofImage !== ''): ?>
+        <!-- Full pic popup -->
+        <div class="proof-lightbox" id="proofLightbox" hidden>
+            <button type="button" class="proof-lightbox-close" id="proofClose" aria-label="Close">&times;</button>
+            <img src="<?= htmlspecialchars($proofImage) ?>"
+                alt="Proof sent by <?= htmlspecialchars($selected['full_name']) ?>">
+        </div>
+
+        <script>
+            (function () {
+                var openBtn = document.getElementById('proofOpen');
+                var box = document.getElementById('proofLightbox');
+                var closeBtn = document.getElementById('proofClose');
+
+                if (!openBtn || !box) {
+                    return;
+                }
+
+                // click the pic, popup opens with the full pic
+                openBtn.addEventListener('click', function () {
+                    box.hidden = false;
+                    document.body.classList.add('is-proof-open');
+                });
+
+                function closeBox() {
+                    box.hidden = true;
+                    document.body.classList.remove('is-proof-open');
+                }
+
+                closeBtn.addEventListener('click', closeBox);
+
+                // clicking the dark area around the pic also closes it
+                box.addEventListener('click', function (e) {
+                    if (e.target === box) {
+                        closeBox();
+                    }
+                });
+
+                // esc key closes it too
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape') {
+                        closeBox();
+                    }
+                });
+            })();
+        </script>
+    <?php endif; ?>
 
 </body>
 
