@@ -70,12 +70,26 @@ mysqli_stmt_close($stmt);
 
             <div class="my-badges-page">
 
-                <h1>My Badges</h1>
+                <!-- Banner -->
+                <div class="page-banner">
+
+                    <div>
+                        <span class="page-tag">MY BADGES</span>
+                        <h1>My Badges</h1>
+                        <p>Every badge you've earned so far.</p>
+                    </div>
+
+                    <div class="banner-stat">
+                        <span>BADGES EARNED</span>
+                        <strong><?php echo empty($badges) ? 0 : count($badges); ?></strong>
+                    </div>
+
+                </div>
 
                 <!-- Filter -->
                 <div class="badge-filter">
 
-                    <label for="categoryFilter">Filter:</label>
+                    <label for="categoryFilter">Filter by category</label>
 
                     <select id="categoryFilter">
                         <option value="All">All</option>
