@@ -68,7 +68,12 @@ if ($result) {
 
             <div class="badges-page">
 
-                <h1>All Badges</h1>
+                <!-- Banner -->
+                <div class="page-banner">
+                    <span class="page-tag">BADGES</span>
+                    <h1>All Badges</h1>
+                    <p>Complete events, goals and streaks to unlock every badge.</p>
+                </div>
 
                 <?php foreach ($badges as $category => $categoryBadges): ?>
 
@@ -100,6 +105,10 @@ if ($result) {
                                 </div>
 
                             </div>
+
+                            <span class="badge-count">
+                                <?php echo count($categoryBadges); ?> badges
+                            </span>
 
                         </div>
 
