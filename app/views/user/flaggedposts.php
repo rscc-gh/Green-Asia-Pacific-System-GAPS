@@ -1,7 +1,12 @@
 <?php
+// this page is the review queue for flagged posts and flagged comments.
+// admins and moderators can both open it. keep clears the flag, and remove
+// hides the item from Community without deleting the row.
+
+// connects to the database and sets its timezone
 include __DIR__ . '/../../config/conn.php';
 
-// admins and mods only can use this page, everyone else gets sent back
+// admins and moderators only. everyone else goes back to their dashboard
 if (!isset($_SESSION['user_id'])) {
     header('Location: /RWDD2507/public/?page=login');
     exit;
@@ -14,7 +19,7 @@ if ($role !== 'admin' && $role !== 'moderator') {
     exit;
 }
 
-// flagged posts and flagged comments both wait in this queue
+// flagged posts that are waiting for review
 $postQuery = "SELECT p.post_id, p.content, p.image_path, p.date_created,
         u.full_name, u.user_role
     FROM posts p
@@ -23,7 +28,8 @@ $postQuery = "SELECT p.post_id, p.content, p.image_path, p.date_created,
 
 $postResult = mysqli_query($conn, $postQuery);
 
-// grabs the post id too so a comment can link back to its post on Community
+// flagged comments waiting for review. also read the post id, so a
+// comment can link back to its post on Community
 $commentQuery = "SELECT c.comment_id, c.post_id, c.content, c.date_created,
         u.full_name, u.user_role
     FROM comments c
@@ -64,12 +70,12 @@ while ($commentRow = mysqli_fetch_assoc($commentResult)) {
     ];
 }
 
-// newest report first
+// newest flagged item first
 usort($allItems, function ($a, $b) {
     return strtotime($b['date_created']) <=> strtotime($a['date_created']);
 });
 
-// the 3 tabs on top, anything else just goes back to All
+// the three tabs at the top. any other value falls back to All
 $type = $_GET['type'] ?? 'all';
 
 if (!in_array($type, ['all', 'post', 'comment'], true)) {
@@ -96,13 +102,13 @@ foreach ($allItems as $item) {
         $commentCount++;
     }
 
-    // keep only the ones for the tab they clicked
+    // keep only the items that belong to the chosen tab
     if ($type === 'all' || $item['kind'] === $type) {
         $flaggedRows[] = $item;
     }
 }
 
-// clicking a card adds its key to the url, like post-5 or comment-3
+// a clicked card puts its key in the url, like post-5 or comment-3
 $selectedKey = trim((string) ($_GET['id'] ?? ''));
 $selected = null;
 
@@ -112,7 +118,7 @@ foreach ($flaggedRows as $rowCheck) {
     }
 }
 
-// nothing picked yet so just open the first one for them
+// nothing picked yet, so open the first item in the list
 if ($selected === null && count($flaggedRows) > 0) {
     $selected = $flaggedRows[0];
 }
@@ -130,7 +136,7 @@ $tabLinks = [
     'comment' => ['label' => 'Comments', 'count' => $commentCount]
 ];
 
-// only show the pic if the file is actually there
+// only show the photo when the file exists on disk
 $flaggedImage = '';
 $selectedDate = '';
 $communityLink = '';
@@ -194,7 +200,7 @@ if ($selected !== null) {
                 </div>
             </div>
 
-            <!-- Message after keep or remove -->
+            <!-- message from the last keep or remove -->
             <?php if (isset($_SESSION['review_msg'])): ?>
                 <div class="review-flash <?= ($_SESSION['review_msg_kind'] ?? 'ok') === 'bad' ? 'is-bad' : 'is-ok' ?>">
                     <i class="fa-solid <?= ($_SESSION['review_msg_kind'] ?? 'ok') === 'bad' ? 'fa-circle-exclamation' : 'fa-circle-check' ?>"></i>
@@ -203,7 +209,7 @@ if ($selected !== null) {
                 <?php unset($_SESSION['review_msg'], $_SESSION['review_msg_kind']); ?>
             <?php endif; ?>
 
-            <!-- Green intro strip -->
+            <!-- intro strip with the counts -->
             <section class="review-strip">
                 <div class="strip-text">
                     <span class="strip-tag">Admin &amp; moderator queue</span>
@@ -227,7 +233,7 @@ if ($selected !== null) {
                 </div>
             </section>
 
-            <!-- All / Posts / Comments -->
+            <!-- tabs: All, Posts, Comments -->
             <div class="review-tabs">
                 <?php foreach ($tabLinks as $tabKey => $tabInfo): ?>
                     <a href="/RWDD2507/public/?page=flaggedposts&amp;type=<?= $tabKey ?>"
@@ -242,7 +248,7 @@ if ($selected !== null) {
 
                 <div class="review-layout">
 
-                    <!-- List on the left -->
+                    <!-- list of flagged items on the left -->
                     <div class="review-list">
 
                         <?php foreach ($flaggedRows as $item): ?>
@@ -298,7 +304,7 @@ if ($selected !== null) {
 
                     </div>
 
-                    <!-- Details on the right -->
+                    <!-- details of the selected item on the right -->
                     <section class="review-panel">
 
                         <div class="review-panel-head">

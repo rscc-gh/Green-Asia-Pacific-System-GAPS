@@ -266,6 +266,13 @@
     color: #6b7280;
 }
 
+/* shown when the search box or the status dropdown hides every row. */
+.no-results td {
+    padding: 28px 16px;
+    text-align: center;
+    color: #6b7280;
+}
+
 
 /* the page number buttons under the table. */
 .pager {

@@ -1,5 +1,45 @@
 <?php
+// this page lists the activities the logged in user has created.
+// the rows come from the database. the search box and the status dropdown
+// filter them in the browser, in public/assets/js/myactivitiescreated.js.
+
+// connects to the database and sets its timezone
 include __DIR__ . '/../../config/conn.php';
+
+// nobody is logged in, so send them to the login page
+if (empty($_SESSION['user_id'])) {
+    header('Location: /RWDD2507/public/?page=login');
+    exit;
+}
+
+// only admins and business partners can create activities, so everyone else
+// goes back to their dashboard
+$role = $_SESSION['user_role'] ?? '';
+
+if ($role !== 'admin' && $role !== 'business') {
+    header('Location: /RWDD2507/public/?page=dashboard');
+    exit;
+}
+
+$userId = (int) $_SESSION['user_id'];
+
+// my own activities, newest first.
+// participants counts the people with any row in activity_completion.
+// completions counts only the rows marked 'Complete'.
+$stmt = mysqli_prepare($conn,
+    "SELECT a.activity_id, a.title, a.points, a.start_date, a.end_date, a.status,
+            (SELECT COUNT(DISTINCT ac.user_id)
+             FROM activity_completion ac
+             WHERE ac.activity_id = a.activity_id) AS participants,
+            (SELECT COUNT(*)
+             FROM activity_completion ac
+             WHERE ac.activity_id = a.activity_id AND ac.status = 'Complete') AS completions
+     FROM activities a
+     WHERE a.user_id = ?
+     ORDER BY a.activity_id DESC");
+mysqli_stmt_bind_param($stmt, "i", $userId);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
 ?>
 
 <!DOCTYPE html>
@@ -61,11 +101,11 @@ include __DIR__ . '/../../config/conn.php';
                     <input type="search" id="createdSearch" placeholder="Search activity title">
                 </div>
 
+                <?php // the values match the activity statuses saved in the database ?>
                 <select id="createdStatus" aria-label="Filter by status">
                     <option value="">All statuses</option>
-                    <option value="Open">Open</option>
-                    <option value="Closed">Closed</option>
-                    <option value="Draft">Draft</option>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
                 </select>
 
                 <button type="button" class="btn btn-ghost" id="createdReset">
@@ -93,9 +133,44 @@ include __DIR__ . '/../../config/conn.php';
                     </thead>
 
                     <tbody id="createdBody">
-                        <tr class="table-placeholder">
-                            <td colspan="9">Activities you create will show up here.</td>
-                        </tr>
+                        <?php if (mysqli_num_rows($result) === 0): ?>
+
+                            <?php // nothing created yet, so the table says so ?>
+                            <tr class="table-placeholder">
+                                <td colspan="9">Activities you create will show up here.</td>
+                            </tr>
+
+                        <?php else: ?>
+
+                            <?php // one row per activity. data-status is what the script filters on ?>
+                            <?php while ($row = mysqli_fetch_assoc($result)): ?>
+                                <tr class="data-row" data-status="<?= htmlspecialchars($row['status']) ?>">
+                                    <td><?= (int) $row['activity_id'] ?></td>
+                                    <td><?= htmlspecialchars($row['title']) ?></td>
+                                    <td><?= (int) $row['points'] ?></td>
+                                    <td><?= date('d M Y', strtotime($row['start_date'])) ?></td>
+                                    <td><?= date('d M Y', strtotime($row['end_date'])) ?></td>
+                                    <td><?= (int) $row['participants'] ?></td>
+                                    <td><?= (int) $row['completions'] ?></td>
+                                    <td><?= htmlspecialchars($row['status']) ?></td>
+                                    <td>
+                                        <div class="row-actions">
+                                            <a class="row-btn" href="/RWDD2507/public/?page=activities">View</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <?php endwhile; ?>
+
+                            <?php // the script unhides this line when the filters hide every row ?>
+                            <tr class="no-results" hidden>
+                                <td colspan="9">No activities match your search.</td>
+                            </tr>
+
+                        <?php endif; ?>
+
+                        <?php // done with the rows and the query, so free them ?>
+                        <?php mysqli_free_result($result); ?>
+                        <?php mysqli_stmt_close($stmt); ?>
                     </tbody>
                 </table>
             </div>
