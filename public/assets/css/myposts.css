@@ -30,26 +30,10 @@
     align-items: center;
 }
 
-.myposts-create {
-    display: inline-block;
-    padding: 9px 18px;
-    margin-right: 8px;
-
-    background-color: #23845b;
-    color: #ffffff;
-    border-radius: 6px;
-    text-decoration: none;
-}
-
-.myposts-create:hover {
-    background-color: #1b6b49;
-}
-
 .myposts-sort {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    margin-right: 12px;
 }
 
 .myposts-sort label {
@@ -79,16 +63,6 @@
 
 .myposts-sort button:hover {
     background-color: #d1fae5;
-}
-
-.myposts-ok {
-    margin: 0 0 18px;
-    padding: 12px 16px;
-
-    background-color: #e8f8ef;
-    border: 1px solid #d1fae5;
-    border-radius: 8px;
-    color: #0e3b25;
 }
 
 /* Numbers */
@@ -236,10 +210,6 @@
     .myposts-sort {
         width: 100%;
         margin: 0 0 10px;
-    }
-
-    .myposts-create {
-        margin: 0;
     }
 
     .myposts-counts {

@@ -89,7 +89,7 @@ $initial = $person ? strtoupper(substr($person['full_name'], 0, 1)) : '?';
 
     <script src="/RWDD2507/public/assets/js/sidebar.js" defer></script>
 
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/profile.css">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/profile.css?v=<?= filemtime(__DIR__ . '/../../../public/assets/css/profile.css') ?>">
 </head>
 
 <body>

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 17, 2026 at 08:44 AM
+-- Generation Time: Dec 18, 2026 at 08:10 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -66,7 +66,7 @@ CREATE TABLE `activity_completion` (
   `user_id` int(11) NOT NULL,
   `activity_id` int(11) NOT NULL,
   `content` varchar(32) DEFAULT NULL,
-  `image_path` varchar(128) NOT NULL,
+  `image_path` varchar(128) DEFAULT NULL,
   `date_joined` datetime NOT NULL,
   `date_completed` datetime DEFAULT NULL,
   `status` varchar(8) NOT NULL
@@ -81,7 +81,7 @@ INSERT INTO `activity_completion` (`user_id`, `activity_id`, `content`, `image_p
 (4, 2, '', 'h', '2007-01-01 00:00:00', '2007-01-01 00:00:00', 'Complete'),
 (4, 3, '', 'b', '2020-03-01 00:00:00', '2020-03-01 00:00:00', 'Complete'),
 (4, 4, '', 'c', '1984-12-25 00:00:00', '1984-12-25 00:00:00', 'Complete'),
-(4, 5, 'abcdefg', 'uploads/activity_completions/12a4558fe9e8cd192e46ed241f8fd59e.png', '2026-12-17 15:43:38', '2026-12-17 15:44:12', 'Pending'),
+(4, 5, 'abcdefg', 'assets/uploads/activity_proofs/12a4558fe9e8cd192e46ed241f8fd59e.png', '2026-12-17 15:43:38', '2026-12-17 15:44:12', 'Pending'),
 (4, 7, '', 'join-4-7', '2026-12-17 15:43:44', NULL, 'Joined'),
 (8, 1, '', 'f', '2001-09-11 00:00:00', '2001-09-11 00:00:00', 'Complete'),
 (8, 2, '', 'd', '2007-01-01 00:00:00', '2007-01-01 00:00:00', 'Complete'),
@@ -140,7 +140,10 @@ CREATE TABLE `claimed_rewards` (
 
 INSERT INTO `claimed_rewards` (`ledger_id`, `redeem_code`, `status`, `used_date`) VALUES
 (9, 'YGJTJZS8', 'Used', '2026-12-17'),
-(10, 'ZVKXS09F', 'Active', NULL);
+(10, 'ZVKXS09F', 'Active', NULL),
+(11, '78VFHUYM', 'Active', NULL),
+(12, 'ZJG905ZT', 'Used', '2026-12-18'),
+(13, 'KRBGCHZ9', 'Active', NULL);
 
 -- --------------------------------------------------------
 
@@ -193,7 +196,8 @@ CREATE TABLE `login_streak` (
 --
 
 INSERT INTO `login_streak` (`user_id`, `current_streak`, `longest_streak`, `last_login`) VALUES
-(3, 1, 1, '2026-12-17');
+(3, 2, 2, '2026-12-18'),
+(8, 1, 1, '2026-12-18');
 
 -- --------------------------------------------------------
 
@@ -281,7 +285,10 @@ INSERT INTO `points_ledger` (`ledger_id`, `user_id`, `activity_id`, `reward_id`,
 (7, 8, 3, NULL, 200, '2020-03-01 00:00:00'),
 (8, 12, 3, NULL, 200, '2020-03-01 00:00:00'),
 (9, 4, NULL, 1, -100, '2026-12-17 15:42:18'),
-(10, 4, NULL, 8, -500, '2026-12-17 15:42:23');
+(10, 4, NULL, 8, -500, '2026-12-17 15:42:23'),
+(11, 8, NULL, 6, -150, '2026-12-18 15:05:21'),
+(12, 8, NULL, 1, -100, '2026-12-18 15:08:37'),
+(13, 8, NULL, 1, -100, '2026-12-18 15:08:40');
 
 -- --------------------------------------------------------
 
@@ -338,12 +345,12 @@ CREATE TABLE `rewards` (
 --
 
 INSERT INTO `rewards` (`reward_id`, `user_id`, `title`, `discount`, `rebate`, `terms`, `expiry_date`, `image_path`, `point_cost`, `quantity`, `status`) VALUES
-(1, 3, 'Free Coffee', 0, 0, NULL, NULL, 'uploads/vouchers/free_coffee.png', 100, 4, 'Active'),
+(1, 3, 'Free Coffee', 0, 0, NULL, NULL, 'uploads/vouchers/free_coffee.png', 100, 2, 'Active'),
 (2, 3, '10% Discount', 10, 0, 'Minimum purchase of RM50', NULL, 'uploads/vouchers/discount_10off.png', 200, 3, 'Active'),
 (3, 7, 'RM50 Rebate on Travel', 0, 50, NULL, '2026-12-30', 'uploads/vouchers/travel_rm50off.png', 350, 1, 'Active'),
 (4, 11, 'RM10 Off', 0, 10, 'Minimum purchase of RM35', '2027-01-25', 'uploads/vouchers/shopping_rm10off.png', 100, 8, 'Active'),
 (5, 11, 'Free Gift', 0, 0, 'Minimum purchase of RM100', NULL, 'uploads/vouchers/free_gift.png', 200, 3, 'Active'),
-(6, 3, 'Free Drink', 0, 0, 'Must purchase Set A or Set B', '2027-01-01', 'uploads/vouchers/free_drink.png', 150, 4, 'Active'),
+(6, 3, 'Free Drink', 0, 0, 'Must purchase Set A or Set B', '2027-01-01', 'uploads/vouchers/free_drink.png', 150, 3, 'Active'),
 (7, 3, 'Free Dessert', 0, 0, NULL, NULL, 'uploads/vouchers/free_dessert.png', 350, 10, 'Active'),
 (8, 7, 'Food 20% Off', 20, 0, 'Available at any XYZ Airport restuarant. Must be flying first class', '2026-12-19', 'uploads/vouchers/food_20off.png', 500, 2, 'Active');
 
@@ -515,7 +522,7 @@ ALTER TABLE `notifications`
 -- AUTO_INCREMENT for table `points_ledger`
 --
 ALTER TABLE `points_ledger`
-  MODIFY `ledger_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `ledger_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT for table `posts`

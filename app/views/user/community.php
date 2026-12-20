@@ -11,8 +11,8 @@ $userId = (int) $_SESSION['user_id'];
 $userRole = $_SESSION['user_role'];
 $fullName = $_SESSION['full_name'];
 
-// moderators check the posts, they do not create them
-$canPost = ($userRole !== 'moderator') || ($userRole !== 'admin');
+// only members and business partners share posts
+$canPost = $userRole === 'member' || $userRole === 'business';
 
 $error = '';
 
@@ -101,6 +101,54 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
+    if ($action === 'flag') {
+
+        $postId = (int) ($_POST['post_id'] ?? 0);
+
+        if (!$canPost) {
+            $error = 'Only members and business partners can flag posts.';
+        } else {
+            $flag = mysqli_prepare($conn,
+                "UPDATE posts SET status = 'Flagged'
+                 WHERE post_id = ? AND status = 'Active' AND user_id <> ?");
+            mysqli_stmt_bind_param($flag, "ii", $postId, $userId);
+            mysqli_stmt_execute($flag);
+            $changed = mysqli_stmt_affected_rows($flag);
+            mysqli_stmt_close($flag);
+
+            if ($changed < 1) {
+                $error = 'That post cannot be flagged.';
+            } else {
+                header('Location: /RWDD2507/public/?page=community&sort=' . $sort . '&msg=flagged');
+                exit;
+            }
+        }
+    }
+
+    if ($action === 'remove') {
+
+        $postId = (int) ($_POST['post_id'] ?? 0);
+
+        if ($userRole !== 'admin' && $userRole !== 'moderator') {
+            $error = 'Only admins and moderators can remove posts.';
+        } else {
+            $remove = mysqli_prepare($conn,
+                "UPDATE posts SET status = 'Inactive'
+                 WHERE post_id = ? AND status IN ('Active', 'Flagged')");
+            mysqli_stmt_bind_param($remove, "i", $postId);
+            mysqli_stmt_execute($remove);
+            $changed = mysqli_stmt_affected_rows($remove);
+            mysqli_stmt_close($remove);
+
+            if ($changed < 1) {
+                $error = 'That post is already removed.';
+            } else {
+                header('Location: /RWDD2507/public/?page=community&sort=' . $sort . '&msg=removed');
+                exit;
+            }
+        }
+    }
+
     if ($action === 'comment') {
 
         $postId = (int) ($_POST['post_id'] ?? 0);
@@ -138,12 +186,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // approved posts, plus your own pending ones
-$feedQuery = "SELECT p.post_id, p.content, p.image_path, p.date_created, p.status,
+$feedQuery = "SELECT p.post_id, p.user_id, p.content, p.image_path, p.date_created, p.status,
         u.full_name, u.user_role,
         (SELECT COUNT(*) FROM comments c WHERE c.post_id = p.post_id AND c.status IN ('Active', 'Flagged')) AS comment_count
     FROM posts p
     JOIN users u ON p.user_id = u.user_id
-    WHERE p.status IN ('Active', 'Flagged') OR p.user_id = $userId
+    WHERE p.status IN ('Active', 'Flagged') OR (p.user_id = $userId AND p.status = 'Pending')
     ORDER BY $orderBy";
 
 $feed = mysqli_query($conn, $feedQuery);
@@ -210,29 +258,18 @@ $roleNames = [
                     <p class="community-sub">Photos and updates shared by members and business partners.</p>
                 </div>
 
-                <form method="GET" action="/RWDD2507/public/" class="community-sort">
-
-                    <input type="hidden" name="page" value="community">
-
-                    <label for="sort">Sort by</label>
-
-                    <select name="sort" id="sort">
-                        <option value="newest" <?= $sort === 'newest' ? 'selected' : '' ?>>Newest first</option>
-                        <option value="oldest" <?= $sort === 'oldest' ? 'selected' : '' ?>>Oldest first</option>
-                        <option value="comments" <?= $sort === 'comments' ? 'selected' : '' ?>>Most comments</option>
-                    </select>
-
-                    <button type="submit">Apply</button>
-
-                </form>
-
-                <input type="text" id="postSearch" class="post-search"
-                    placeholder="Search posts by name or words">
-
             </div>
 
             <?php if ($error !== ''): ?>
                 <p class="community-error"><?= htmlspecialchars($error) ?></p>
+            <?php endif; ?>
+
+            <?php if (($_GET['msg'] ?? '') === 'flagged'): ?>
+                <p class="community-ok">Your report was sent to a moderator.</p>
+            <?php endif; ?>
+
+            <?php if (($_GET['msg'] ?? '') === 'removed'): ?>
+                <p class="community-ok">The post was removed from the community.</p>
             <?php endif; ?>
 
             <div class="community-layout">
@@ -267,9 +304,36 @@ $roleNames = [
                     </form>
                     <?php else: ?>
                     <p class="post-form-hint">
-                        Moderators check the community posts. Only members and business partners can post.
+                        Only members and business partners can post.
                     </p>
                     <?php endif; ?>
+
+                    <!-- Sort and Search -->
+                    <div class="feed-tools">
+
+                        <form method="GET" action="/RWDD2507/public/" class="community-sort">
+
+                            <input type="hidden" name="page" value="community">
+
+                            <label for="sort">Sort by</label>
+
+                            <select name="sort" id="sort">
+                                <option value="newest" <?= $sort === 'newest' ? 'selected' : '' ?>>Newest first</option>
+                                <option value="oldest" <?= $sort === 'oldest' ? 'selected' : '' ?>>Oldest first</option>
+                                <option value="comments" <?= $sort === 'comments' ? 'selected' : '' ?>>Most comments</option>
+                            </select>
+
+                            <button type="submit">Apply</button>
+
+                        </form>
+
+                        <div class="post-search-wrap">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="postSearch" class="post-search"
+                                placeholder="Search posts by name or words">
+                        </div>
+
+                    </div>
 
                     <!-- Posts -->
                     <?php if ($feed && mysqli_num_rows($feed) > 0): ?>
@@ -305,9 +369,40 @@ $roleNames = [
                                             </p>
                                         </div>
 
-                                        <?php if ($post['status'] === 'Pending'): ?>
-                                            <span class="post-status">Waiting for approval</span>
-                                        <?php endif; ?>
+                                        <div class="post-head-side">
+
+                                            <?php if ($post['status'] === 'Pending'): ?>
+                                                <span class="post-status">Waiting for approval</span>
+                                            <?php endif; ?>
+
+                                            <?php if ($post['status'] === 'Flagged'): ?>
+                                                <span class="post-status post-status-flag">Flagged</span>
+                                            <?php endif; ?>
+
+                                            <?php if ($canPost && $post['status'] === 'Active' && (int) $post['user_id'] !== $userId): ?>
+                                                <div class="post-menu">
+                                                    <button type="button" class="post-menu-toggle" aria-label="More options" aria-expanded="false">
+                                                        <i class="fa-solid fa-ellipsis-vertical"></i>
+                                                    </button>
+                                                    <div class="post-menu-list">
+                                                        <button type="button" class="post-menu-item post-btn-flag"
+                                                            data-action="flag" data-post="<?= $postId ?>"
+                                                            data-title="Flag this post?"
+                                                            data-text="A moderator will check this post. It stays visible on Community until then."
+                                                            data-submit="Flag post">Flag post</button>
+                                                    </div>
+                                                </div>
+                                            <?php endif; ?>
+
+                                            <?php if (($userRole === 'admin' || $userRole === 'moderator') && $post['status'] !== 'Pending'): ?>
+                                                <button type="button" class="post-btn post-btn-remove"
+                                                    data-action="remove" data-post="<?= $postId ?>"
+                                                    data-title="Remove this post?"
+                                                    data-text="It will be hidden from the Community page for everyone."
+                                                    data-submit="Remove post">Remove</button>
+                                            <?php endif; ?>
+
+                                        </div>
 
                                     </div>
 
@@ -332,7 +427,7 @@ $roleNames = [
                                     <div class="post-comments">
 
                                         <?php
-                                                                                    $commentQuery = "SELECT c.comment_id, c.content, c.date_created, u.full_name
+                                        $commentQuery = "SELECT c.comment_id, c.content, c.date_created, u.full_name
                                             FROM comments c JOIN users u ON c.user_id = u.user_id
                                             WHERE c.post_id = $postId AND c.status IN ('Active', 'Flagged')
                                             ORDER BY c.comment_id ASC";
@@ -469,6 +564,30 @@ $roleNames = [
             </div>
 
         </main>
+
+        <!-- Confirm Popup -->
+        <div class="confirm-modal" id="confirmModal">
+            <div class="confirm-box">
+
+                <div class="confirm-head">
+                    <h3 id="confirmTitle">Flag this post?</h3>
+                    <p class="confirm-text" id="confirmText"></p>
+                </div>
+
+                <form method="POST" action="/RWDD2507/public/?page=community&amp;sort=<?= $sort ?>">
+
+                    <input type="hidden" name="action" id="confirmAction" value="">
+                    <input type="hidden" name="post_id" id="confirmPostId" value="">
+
+                    <div class="confirm-buttons">
+                        <button type="button" class="confirm-cancel" id="confirmCancel">Cancel</button>
+                        <button type="submit" class="confirm-submit" id="confirmSubmit">Flag post</button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
 
         <!-- Photo Popup -->
         <div class="photo-modal" id="photoModal">
