@@ -49,6 +49,30 @@ if ($startDate && $endDate && $startDate <= $endDate) {
 $postCond    = '';
 $commentCond = '';
 
+// the same date filter again for activities, activity completions and reward
+// claims. rewards have no created date column, so reward totals are all time
+$activityCond   = '';
+$completionCond = '';
+$claimCond      = '';
+
+if ($start !== '') {
+    $activityCond   .= " AND a.start_date BETWEEN '{$start} 00:00:00' AND '{$end} 23:59:59'";
+    $completionCond .= " AND ac.date_joined BETWEEN '{$start} 00:00:00' AND '{$end} 23:59:59'";
+    $claimCond      .= " AND l.date_created BETWEEN '{$start} 00:00:00' AND '{$end} 23:59:59'";
+} elseif ($range === 'week') {
+    $activityCond   .= " AND a.start_date >= NOW() - INTERVAL 7 DAY";
+    $completionCond .= " AND ac.date_joined >= NOW() - INTERVAL 7 DAY";
+    $claimCond      .= " AND l.date_created >= NOW() - INTERVAL 7 DAY";
+} elseif ($range === 'month') {
+    $activityCond   .= " AND a.start_date >= NOW() - INTERVAL 30 DAY";
+    $completionCond .= " AND ac.date_joined >= NOW() - INTERVAL 30 DAY";
+    $claimCond      .= " AND l.date_created >= NOW() - INTERVAL 30 DAY";
+} elseif ($range === 'year') {
+    $activityCond   .= " AND a.start_date >= DATE_FORMAT(NOW(), '%Y-01-01')";
+    $completionCond .= " AND ac.date_joined >= DATE_FORMAT(NOW(), '%Y-01-01')";
+    $claimCond      .= " AND l.date_created >= DATE_FORMAT(NOW(), '%Y-01-01')";
+}
+
 if ($start !== '') {
     // checked dates, so this becomes 2026-01-01 00:00:00 to 2026-12-31 23:59:59
     $postCond    .= " AND p.date_created BETWEEN '{$start} 00:00:00' AND '{$end} 23:59:59'";
@@ -88,6 +112,38 @@ $userComments = (int) mysqli_fetch_row(mysqli_query($conn,
      JOIN users u ON u.user_id = c.user_id
      WHERE u.user_role = 'member' {$commentCond}"))[0];
 
+// activity numbers: every activity in the chosen period, then the two statuses
+$totalActivities = (int) mysqli_fetch_row(mysqli_query($conn,
+    "SELECT COUNT(*) FROM activities a WHERE 1=1 {$activityCond}"))[0];
+
+$activeActivities = (int) mysqli_fetch_row(mysqli_query($conn,
+    "SELECT COUNT(*) FROM activities a WHERE a.status = 'Active' {$activityCond}"))[0];
+
+$pendingActivities = (int) mysqli_fetch_row(mysqli_query($conn,
+    "SELECT COUNT(*) FROM activities a WHERE a.status = 'Pending' {$activityCond}"))[0];
+
+// joins sent in by members, the same rows the activity completion page shows
+$totalCompletions = (int) mysqli_fetch_row(mysqli_query($conn,
+    "SELECT COUNT(*) FROM activity_completion ac WHERE 1=1 {$completionCond}"))[0];
+
+// reward numbers. rewards have no created date, so these count every reward
+$totalRewards = (int) mysqli_fetch_row(mysqli_query($conn,
+    "SELECT COUNT(*) FROM rewards"))[0];
+
+$activeRewards = (int) mysqli_fetch_row(mysqli_query($conn,
+    "SELECT COUNT(*) FROM rewards WHERE status = 'Active'"))[0];
+
+// reward claims are written when a member redeems a reward
+$totalClaims = (int) mysqli_fetch_row(mysqli_query($conn,
+    "SELECT COUNT(*)
+     FROM claimed_rewards cr
+     JOIN points_ledger l ON l.ledger_id = cr.ledger_id
+     WHERE 1=1 {$claimCond}"))[0];
+
+// stock still left in the active rewards
+$totalStock = (int) mysqli_fetch_row(mysqli_query($conn,
+    "SELECT COALESCE(SUM(quantity), 0) FROM rewards WHERE status = 'Active'"))[0];
+
 // the chart always shows the last six months instead of following the
 // filter, because "last 7 days" would usually draw a single bar
 $monthRows = mysqli_query($conn,
@@ -123,6 +179,23 @@ $posts = mysqli_query($conn,
      JOIN users u ON u.user_id = p.user_id
      WHERE 1=1 {$postCond}
      ORDER BY p.date_created DESC
+     LIMIT 25");
+
+// the activity rows, newest start date first
+$activities = mysqli_query($conn,
+    "SELECT a.activity_id, a.title, a.points, a.start_date, a.status, u.username
+     FROM activities a
+     JOIN users u ON u.user_id = a.user_id
+     WHERE 1=1 {$activityCond}
+     ORDER BY a.start_date DESC, a.activity_id DESC
+     LIMIT 25");
+
+// the reward rows, newest id first
+$rewards = mysqli_query($conn,
+    "SELECT r.reward_id, r.title, r.point_cost, r.quantity, r.status, u.username
+     FROM rewards r
+     JOIN users u ON u.user_id = r.user_id
+     ORDER BY r.reward_id DESC
      LIMIT 25");
 
 // the numbers the script prints into the cards
@@ -175,8 +248,8 @@ $statCards = [
 
             <div class="page-head">
                 <div>
-                    <h2>All Post Statistics</h2>
-                    <p class="page-sub">Admin &rsaquo; Flagged Post Statistics &rsaquo; All Post Statistics</p>
+                    <h2>All Statistics</h2>
+                    <p class="page-sub">Admin &rsaquo; All Statistics</p>
                 </div>
 
                 <a href="/RWDD2507/public/?page=manageaccounts" class="btn btn-ghost">
@@ -218,6 +291,8 @@ $statCards = [
 
             </form>
 
+
+            <h3 class="section-title">Post Statistics</h3>
 
             <section class="stat-cards">
 
@@ -297,6 +372,143 @@ $statCards = [
                         <?php endif; ?>
 
                         <?php mysqli_free_result($posts); ?>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="section-title">Activity Statistics</h3>
+
+            <section class="stat-cards">
+
+                <article class="stat-card">
+                    <p class="stat-label">Total Activities</p>
+                    <p class="stat-value"><?= $totalActivities ?></p>
+                </article>
+
+                <article class="stat-card">
+                    <p class="stat-label">Active Activities</p>
+                    <p class="stat-value"><?= $activeActivities ?></p>
+                </article>
+
+                <article class="stat-card">
+                    <p class="stat-label">Pending Activities</p>
+                    <p class="stat-value"><?= $pendingActivities ?></p>
+                </article>
+
+                <article class="stat-card">
+                    <p class="stat-label">Activity Completions</p>
+                    <p class="stat-value"><?= $totalCompletions ?></p>
+                </article>
+
+            </section>
+
+
+            <div class="table-card table-gap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Business</th>
+                            <th>Title</th>
+                            <th>Points</th>
+                            <th>Start Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="activityRows">
+                        <?php if (mysqli_num_rows($activities) === 0): ?>
+
+                            <?php // nothing matched the filters, so say that instead of loading ?>
+                            <tr class="table-placeholder">
+                                <td colspan="6">No activities found for this filter.</td>
+                            </tr>
+
+                        <?php else: ?>
+
+                            <?php while ($activity = mysqli_fetch_assoc($activities)): ?>
+                                <tr class="data-row" data-status="<?= htmlspecialchars($activity['status']) ?>">
+                                    <td><?= (int) $activity['activity_id'] ?></td>
+                                    <td><?= htmlspecialchars($activity['username']) ?></td>
+                                    <td><?= htmlspecialchars($activity['title']) ?></td>
+                                    <td><?= (int) $activity['points'] ?></td>
+                                    <td><?= date('d M Y', strtotime($activity['start_date'])) ?></td>
+                                    <td><?= htmlspecialchars($activity['status']) ?></td>
+                                </tr>
+                            <?php endwhile; ?>
+
+                        <?php endif; ?>
+
+                        <?php mysqli_free_result($activities); ?>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <h3 class="section-title">Reward Statistics</h3>
+
+            <section class="stat-cards">
+
+                <article class="stat-card">
+                    <p class="stat-label">Total Rewards</p>
+                    <p class="stat-value"><?= $totalRewards ?></p>
+                </article>
+
+                <article class="stat-card">
+                    <p class="stat-label">Active Rewards</p>
+                    <p class="stat-value"><?= $activeRewards ?></p>
+                </article>
+
+                <article class="stat-card">
+                    <p class="stat-label">Rewards Claimed</p>
+                    <p class="stat-value"><?= $totalClaims ?></p>
+                </article>
+
+                <article class="stat-card">
+                    <p class="stat-label">Reward Stock Left</p>
+                    <p class="stat-value"><?= $totalStock ?></p>
+                </article>
+
+            </section>
+
+
+            <div class="table-card">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Business</th>
+                            <th>Title</th>
+                            <th>Points Cost</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="rewardRows">
+                        <?php if (mysqli_num_rows($rewards) === 0): ?>
+
+                            <?php // nothing matched the filters, so say that instead of loading ?>
+                            <tr class="table-placeholder">
+                                <td colspan="6">No rewards found.</td>
+                            </tr>
+
+                        <?php else: ?>
+
+                            <?php while ($reward = mysqli_fetch_assoc($rewards)): ?>
+                                <tr class="data-row" data-status="<?= htmlspecialchars($reward['status']) ?>">
+                                    <td><?= (int) $reward['reward_id'] ?></td>
+                                    <td><?= htmlspecialchars($reward['username']) ?></td>
+                                    <td><?= htmlspecialchars($reward['title']) ?></td>
+                                    <td><?= (int) $reward['point_cost'] ?></td>
+                                    <td><?= (int) $reward['quantity'] ?></td>
+                                    <td><?= htmlspecialchars($reward['status']) ?></td>
+                                </tr>
+                            <?php endwhile; ?>
+
+                        <?php endif; ?>
+
+                        <?php mysqli_free_result($rewards); ?>
                     </tbody>
                 </table>
             </div>

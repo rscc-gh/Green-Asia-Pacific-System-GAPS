@@ -34,7 +34,7 @@ if (($_SESSION['user_role'] ?? '') !== 'admin') {
 
 // the only roles and statuses the users table accepts, anything else is refused
 $roles    = ['admin', 'moderator', 'business', 'member'];
-$statuses = ['Active', 'Inactive', 'Banned'];
+$statuses = ['Active', 'Inactive'];
 
 // these two send the browser back to the list page, so a refresh never sends
 // the same form twice
