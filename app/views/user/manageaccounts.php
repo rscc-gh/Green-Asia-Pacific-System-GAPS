@@ -43,7 +43,7 @@ $formOld    = $form['old'] ?? [];
 
 // the only roles and statuses the users table accepts, used to fill the dropdowns
 $roles    = ['admin', 'moderator', 'business', 'member'];
-$statuses = ['Active', 'Inactive', 'Banned'];
+$statuses = ['Active', 'Inactive'];
 
 // the edit popup opens with these values when it has to show an error again
 $editOld = $formMode === 'update' ? $formOld : [];
@@ -127,7 +127,7 @@ $editOld = $formMode === 'update' ? $formOld : [];
                     <option value="">All statuses</option>
                     <option value="Active">Active</option>
                     <option value="Inactive">Inactive</option>
-                    <option value="Banned">Banned</option>
+
                 </select>
 
             </div>
@@ -190,8 +190,11 @@ $editOld = $formMode === 'update' ? $formOld : [];
                                                 data-role="<?= htmlspecialchars($row['user_role']) ?>"
                                                 data-status="<?= htmlspecialchars($status) ?>">Edit</button>
 
+                                            <?php // the logged in admin cannot delete their own account, so that row has no Delete button ?>
+                                            <?php if ((int) $row['user_id'] !== (int) $_SESSION['user_id']): ?>
                                             <a class="row-btn row-btn-danger"
                                                 href="/RWDD2507/public/?page=deleteaccount&amp;id=<?= (int) $row['user_id'] ?>">Delete</a>
+                                            <?php endif; ?>
                                         </div>
                                     </td>
                                 </tr>

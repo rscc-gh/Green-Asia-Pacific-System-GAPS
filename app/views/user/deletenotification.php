@@ -2,9 +2,8 @@
 // the confirmation page for deleting an announcement, opened from create
 // announcements.
 //
-// unlike an account, an announcement really is deleted, but it was copied to
-// every recipient, so this page shows what is about to go and how many copies
-// it has before deleting them all.
+// unlike an account, an announcement really is deleted, so this page shows
+// what is about to go, and how many active accounts can see it, before deleting it.
 
 // connects to the database and sets its timezone
 include __DIR__ . '/../../config/conn.php';
@@ -39,11 +38,9 @@ if (!$announcement) {
     exit;
 }
 
-// counts the copies of this announcement. the copies share the same text and
-// send time, which is how the list groups them
+// counts the accounts that can see this announcement: every active one
 $countStmt = mysqli_prepare($conn,
-    "SELECT COUNT(*) FROM notifications WHERE content = ? AND date_sent = ?");
-mysqli_stmt_bind_param($countStmt, "ss", $announcement['content'], $announcement['date_sent']);
+    "SELECT COUNT(*) FROM users WHERE status = 'Active'");
 mysqli_stmt_execute($countStmt);
 $recipients = (int) mysqli_fetch_row(mysqli_stmt_get_result($countStmt))[0];
 mysqli_stmt_close($countStmt);
@@ -120,7 +117,7 @@ $sentOn = date('d M Y, g:i A', strtotime($announcement['date_sent']));
 
                 <?php
                 // this posts to the announcements action file, and action=delete
-                // removes every copy of the announcement plus its read rows
+                // removes the announcement plus its read rows
                 ?>
                 <div class="delete-actions">
                     <form method="post" action="/RWDD2507/public/?page=createnotification">

@@ -3,10 +3,10 @@
 //   action=create -> the send announcement button on the main page
 //   action=delete -> the confirm form on the delete announcement page
 //
-// how an announcement is stored: the notifications table keeps one row per
-// user, so an announcement is copied to every active account, and each copy
-// gets a notification_reads row marked unread. the header badge counts those
-// unread rows, which is why the bell lights up straight after sending.
+// how an announcement is stored: the notifications table keeps one row for
+// the whole announcement. every active account can see it, and it stays
+// unread for a user until that user opens it (a notification_reads row is
+// added then). the header bell shows a dot while the user has unread rows.
 //
 // only an admin may run this, and only through a real form post.
 
@@ -46,7 +46,7 @@ function backToNotifications(string $msg = '', string $error = '', string $old =
 
 $action = $_POST['action'] ?? '';
 
-// create: copies the announcement to every active account
+// create: saves one announcement that every active account can see
 if ($action === 'create') {
 
     // keeps the typed text so a validation error does not erase it
@@ -63,79 +63,46 @@ if ($action === 'create') {
     }
 
     // who gets it: every account that can still log in, so inactive and
-    // banned ones are skipped
-    $usersStmt = mysqli_prepare($conn, "SELECT user_id FROM users WHERE status = 'Active'");
+    // banned ones are skipped. this is only counted for the message below
+    $usersStmt = mysqli_prepare($conn, "SELECT COUNT(*) FROM users WHERE status = 'Active'");
     mysqli_stmt_execute($usersStmt);
-    $usersResult = mysqli_stmt_get_result($usersStmt);
-
-    $recipients = [];
-    while ($row = mysqli_fetch_assoc($usersResult)) {
-        $recipients[] = (int) $row['user_id'];
-    }
+    $count = (int) mysqli_fetch_row(mysqli_stmt_get_result($usersStmt))[0];
     mysqli_stmt_close($usersStmt);
 
-    // nobody to send to, so say so instead of saving hidden rows
-    if (!$recipients) {
+    // nobody to send to, so do not save an announcement nobody sees
+    if ($count === 0) {
         backToNotifications('', 'There are no active accounts to send this to.', $content);
     }
 
-    // one timestamp for the whole batch, so the copies can be grouped later
+    // the title column is required, and admin announcements have no title box
+    $title = 'Announcement';
+    $senderId = (int) $_SESSION['user_id'];
     $sentAt = date('Y-m-d H:i:s');
 
-    // prepared once and run once per user
-    $insertNotification = mysqli_prepare($conn,
-        "INSERT INTO notifications (user_id, content, date_sent) VALUES (?, ?, ?)");
-    $insertRead = mysqli_prepare($conn,
-        "INSERT INTO notification_reads (notification_id, user_id, status) VALUES (?, ?, 'Unread')");
-
-    // a transaction means a half sent announcement is rolled back, not stored
-    mysqli_begin_transaction($conn);
-    $saved = true;
-
-    foreach ($recipients as $userId) {
-
-        // the announcement itself for this user
-        mysqli_stmt_bind_param($insertNotification, "iss", $userId, $content, $sentAt);
-        if (!mysqli_stmt_execute($insertNotification)) {
-            $saved = false;
-            break;
-        }
-
-        // the id just created, used by the matching read row
-        $notificationId = (int) mysqli_insert_id($conn);
-
-        // unread is what makes the bell badge show up for that user
-        mysqli_stmt_bind_param($insertRead, "ii", $notificationId, $userId);
-        if (!mysqli_stmt_execute($insertRead)) {
-            $saved = false;
-            break;
-        }
-    }
-
-    mysqli_stmt_close($insertNotification);
-    mysqli_stmt_close($insertRead);
+    // user_id is the admin who sent it. no read rows are added, so the
+    // announcement starts as unread for every account
+    $insert = mysqli_prepare($conn,
+        "INSERT INTO notifications (user_id, title, content, date_sent) VALUES (?, ?, ?, ?)");
+    mysqli_stmt_bind_param($insert, "isss", $senderId, $title, $content, $sentAt);
+    $saved = mysqli_stmt_execute($insert);
+    mysqli_stmt_close($insert);
 
     if (!$saved) {
-        mysqli_rollback($conn);
         backToNotifications('', 'The announcement could not be saved. Please try again.', $content);
     }
 
-    mysqli_commit($conn);
-
-    $count = count($recipients);
     backToNotifications('Announcement sent to ' . $count . ' active account' . ($count === 1 ? '' : 's') . '.');
 }
 
-// delete: removes every copy of one announcement. this is what the confirm
-// form on the delete page sends. all the copies share the same text and send
-// time, so those two values identify the announcement
+// delete: removes one announcement and its read rows. this is what the
+// confirm form on the delete page sends
 if ($action === 'delete') {
 
     $notificationId = (int) ($_POST['notification_id'] ?? 0);
 
     // finds the announcement behind that id
     $findStmt = mysqli_prepare($conn,
-        "SELECT content, date_sent FROM notifications WHERE notification_id = ? LIMIT 1");
+        "SELECT notification_id FROM notifications WHERE notification_id = ? LIMIT 1");
     mysqli_stmt_bind_param($findStmt, "i", $notificationId);
     mysqli_stmt_execute($findStmt);
     $announcement = mysqli_fetch_assoc(mysqli_stmt_get_result($findStmt));
@@ -146,29 +113,24 @@ if ($action === 'delete') {
         backToNotifications('That announcement no longer exists.');
     }
 
-    $content = $announcement['content'];
-    $sentAt  = $announcement['date_sent'];
-
     mysqli_begin_transaction($conn);
 
     // the read rows go first: notification_reads points at notifications with
-    // a foreign key, so a parent row cannot go while a child still points at it
+    // a foreign key, so the announcement cannot go while a child still points at it
     $deleteReads = mysqli_prepare($conn,
-        "DELETE nr FROM notification_reads nr
-         JOIN notifications n ON n.notification_id = nr.notification_id
-         WHERE n.content = ? AND n.date_sent = ?");
-    mysqli_stmt_bind_param($deleteReads, "ss", $content, $sentAt);
+        "DELETE FROM notification_reads WHERE notification_id = ?");
+    mysqli_stmt_bind_param($deleteReads, "i", $notificationId);
     $readsOk = mysqli_stmt_execute($deleteReads);
     mysqli_stmt_close($deleteReads);
 
-    // then the announcement copies themselves, one per recipient
-    $deleteCopies = mysqli_prepare($conn,
-        "DELETE FROM notifications WHERE content = ? AND date_sent = ?");
-    mysqli_stmt_bind_param($deleteCopies, "ss", $content, $sentAt);
-    $copiesOk = mysqli_stmt_execute($deleteCopies);
-    mysqli_stmt_close($deleteCopies);
+    // then the announcement itself
+    $deleteOne = mysqli_prepare($conn,
+        "DELETE FROM notifications WHERE notification_id = ?");
+    mysqli_stmt_bind_param($deleteOne, "i", $notificationId);
+    $oneOk = mysqli_stmt_execute($deleteOne);
+    mysqli_stmt_close($deleteOne);
 
-    if (!$readsOk || !$copiesOk) {
+    if (!$readsOk || !$oneOk) {
         mysqli_rollback($conn);
         backToNotifications('', 'The announcement could not be deleted. Please try again.');
     }
