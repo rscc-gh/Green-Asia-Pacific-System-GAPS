@@ -68,6 +68,82 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
+    // ---- the create reward popup ----
+
+    const createModal = document.getElementById("createRewardModal");
+    const openCreate = document.getElementById("openCreateReward");
+
+    if (createModal && openCreate) {
+        // the Create Reward button in the page header opens the popup.
+        openCreate.addEventListener("click", function () {
+            createModal.classList.add("open");
+        });
+
+        // the x button and the cancel button close it.
+        createModal.querySelectorAll("[data-reward-close]").forEach(function (button) {
+            button.addEventListener("click", function () {
+                createModal.classList.remove("open");
+            });
+        });
+
+        // a click on the dark sheet outside the card closes it too.
+        createModal.addEventListener("click", function (event) {
+            if (event.target === createModal) {
+                createModal.classList.remove("open");
+            }
+        });
+
+        // escape closes it as well.
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                createModal.classList.remove("open");
+            }
+        });
+    }
+
+    // ---- the picture box in the create reward popup ----
+
+    const imageInput = document.getElementById("rewardImage");
+    const fileName = document.getElementById("rewardFileName");
+    const preview = document.getElementById("rewardPreview");
+    const uploadBox = imageInput ? imageInput.closest(".reward-upload") : null;
+
+    // holds the last preview link so it can be freed when a new file is picked.
+    let previewUrl = "";
+
+    if (imageInput && fileName && uploadBox) {
+        imageInput.addEventListener("change", function () {
+            const file = imageInput.files && imageInput.files[0];
+
+            // the box is empty again, so put the default text back.
+            if (!file) {
+                fileName.textContent = "No picture chosen. PNG, JPEG or WebP, 2MB max.";
+                uploadBox.classList.remove("has-file");
+
+                if (preview) {
+                    preview.hidden = true;
+                    preview.removeAttribute("src");
+                }
+                return;
+            }
+
+            // show the picked file name in the box.
+            fileName.textContent = file.name;
+            uploadBox.classList.add("has-file");
+
+            // show a small preview of the picture when the browser can draw it.
+            if (preview) {
+                if (previewUrl) {
+                    URL.revokeObjectURL(previewUrl);
+                }
+
+                previewUrl = URL.createObjectURL(file);
+                preview.src = previewUrl;
+                preview.hidden = false;
+            }
+        });
+    }
+
     // run the filter once on load, so the table starts in the right state.
     applyFilters();
 });

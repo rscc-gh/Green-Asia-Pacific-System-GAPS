@@ -57,10 +57,17 @@ $result = mysqli_stmt_get_result($stmt);
 
     <script src="/RWDD2507/public/assets/js/sidebar.js" defer></script>
 
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/myactivitiescreated.css">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/myactivitiescreated.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/myactivitiescreated.css') ?>">
+
+    <?php // the shared admin polish, loaded for admins only so business pages stay the same ?>
+    <?php if (($_SESSION['user_role'] ?? '') === 'admin'): ?>
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/admin-polish.css">
+    <script src="/RWDD2507/public/assets/js/admin-polish.js" defer></script>
+    <?php endif; ?>
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-    <script src="/RWDD2507/public/assets/js/myactivitiescreated.js" defer></script>
+    <script src="/RWDD2507/public/assets/js/myactivitiescreated.js?v=<?= @filemtime(__DIR__ . '/../../../public/assets/js/myactivitiescreated.js') ?>" defer></script>
 </head>
 
 <body>
@@ -87,11 +94,19 @@ $result = mysqli_stmt_get_result($stmt);
                     <p class="page-sub">Dashboard &rsaquo; My Activities Created</p>
                 </div>
 
-                <a href="#" class="btn btn-primary">
+                <button type="button" class="btn btn-primary" id="openCreateActivity">
                     <i class="fa-solid fa-plus"></i>
                     Create Activity
-                </a>
+                </button>
             </div>
+
+            <?php // message from the last create activity form ?>
+            <?php if (isset($_SESSION['activity_msg'])): ?>
+                <p class="notice <?= ($_SESSION['activity_msg_kind'] ?? 'ok') === 'bad' ? 'notice-error' : 'notice-ok' ?>">
+                    <?= htmlspecialchars($_SESSION['activity_msg']) ?>
+                </p>
+                <?php unset($_SESSION['activity_msg'], $_SESSION['activity_msg_kind']); ?>
+            <?php endif; ?>
 
 
             <div class="filter-row">
@@ -106,6 +121,7 @@ $result = mysqli_stmt_get_result($stmt);
                     <option value="">All statuses</option>
                     <option value="Active">Active</option>
                     <option value="Inactive">Inactive</option>
+                    <option value="Pending">Pending</option>
                 </select>
 
                 <button type="button" class="btn btn-ghost" id="createdReset">
@@ -185,6 +201,73 @@ $result = mysqli_stmt_get_result($stmt);
 
         </main>
 
+    </div>
+
+
+    <?php
+    // popup used by the Create Activity button. it posts to the same activity
+    // action the Activities page uses, with task=create and return_to so the
+    // message comes back to this page
+    ?>
+    <div class="activity-modal-overlay" id="createActivityModal">
+        <div class="activity-modal" role="dialog" aria-modal="true" aria-labelledby="createActivityTitle">
+
+            <div class="activity-modal-head">
+                <h3 id="createActivityTitle">Create activity</h3>
+                <button type="button" class="activity-modal-close" data-activity-close aria-label="Close">&times;</button>
+            </div>
+
+            <p class="activity-hint">
+                <?= $role === 'business'
+                    ? 'Your activity is sent to a moderator first and shows on the Activities page after it gets approved.'
+                    : 'Your activity goes live on the Activities page right away.' ?>
+            </p>
+
+            <form method="post" action="/RWDD2507/public/?page=activity" class="activity-form">
+                <input type="hidden" name="task" value="create">
+                <input type="hidden" name="return_to" value="myactivitiescreated">
+
+                <div class="activity-grid">
+
+                    <div class="activity-field full">
+                        <label for="newTitle">Title</label>
+                        <input type="text" id="newTitle" name="title" maxlength="32" required
+                            placeholder="Beach cleanup">
+                    </div>
+
+                    <div class="activity-field full">
+                        <label for="newContent">What will people do</label>
+                        <textarea id="newContent" name="content" maxlength="255" rows="3" required
+                            placeholder="Pick up litter along the shore from 9am to 12pm"></textarea>
+                    </div>
+
+                    <div class="activity-field full">
+                        <label for="newPoints">Points</label>
+                        <input type="number" id="newPoints" name="points" min="0" max="9999" value="10" required>
+                    </div>
+
+                    <div class="activity-field">
+                        <label for="newStart">Start date</label>
+                        <input type="date" id="newStart" name="start_date" required>
+                    </div>
+
+                    <div class="activity-field">
+                        <label for="newEnd">End date</label>
+                        <input type="date" id="newEnd" name="end_date" required>
+                    </div>
+
+                </div>
+
+                <div class="activity-actions">
+                    <button type="button" class="btn btn-ghost" data-activity-close>Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <?= $role === 'business' ? 'Send for approval' : 'Create activity' ?>
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
     </div>
 
 
