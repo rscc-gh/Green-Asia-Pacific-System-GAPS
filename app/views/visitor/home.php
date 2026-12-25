@@ -86,8 +86,8 @@ $rewards = mysqli_query(
     <title>GAPS - Green Asia Pacific System</title>
 
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/global.css">
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/visitor-header.css">
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/footer.css">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/visitor-header.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/visitor-header.css') ?>">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/footer.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/footer.css') ?>">
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/home.css">
 
     <?php // Icon set, same Font Awesome version the logged-in pages use. 

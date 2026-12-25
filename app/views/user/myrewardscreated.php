@@ -36,11 +36,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['reward_id'])) {
         $_SESSION['reward_msg_kind'] = 'bad';
     } else {
         try {
-            // only my own Active reward can be deleted, so a double click wont do anything the 2nd time
-            $deleteStmt = mysqli_prepare($conn,
-                "UPDATE rewards SET status = 'Inactive'
-                 WHERE reward_id = ? AND user_id = ? AND status = 'Active'");
-            mysqli_stmt_bind_param($deleteStmt, "ii", $deleteId, $userId);
+            // only an Active reward can be deleted, so a double click wont do anything the 2nd time.
+            // an admin can delete any reward, a business partner only their own
+            if ($role === 'admin') {
+                $deleteStmt = mysqli_prepare($conn,
+                    "UPDATE rewards SET status = 'Inactive'
+                     WHERE reward_id = ? AND status = 'Active'");
+                mysqli_stmt_bind_param($deleteStmt, "i", $deleteId);
+            } else {
+                $deleteStmt = mysqli_prepare($conn,
+                    "UPDATE rewards SET status = 'Inactive'
+                     WHERE reward_id = ? AND user_id = ? AND status = 'Active'");
+                mysqli_stmt_bind_param($deleteStmt, "ii", $deleteId, $userId);
+            }
             mysqli_stmt_execute($deleteStmt);
             $changed = mysqli_stmt_affected_rows($deleteStmt);
             mysqli_stmt_close($deleteStmt);
@@ -63,18 +71,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['reward_id'])) {
     exit;
 }
 
-// my own rewards, newest first.
+// admin sees every reward, business partners see only their own, newest first.
 // claimed counts the redeemed copies of each reward in the ledger.
-$stmt = mysqli_prepare($conn,
-    "SELECT r.reward_id, r.title, r.point_cost, r.quantity, r.expiry_date, r.status,
+$rewardSql = "SELECT r.reward_id, r.title, r.point_cost, r.quantity, r.expiry_date, r.status,
             (SELECT COUNT(*)
              FROM points_ledger pl
              JOIN claimed_rewards cr ON cr.ledger_id = pl.ledger_id
              WHERE pl.reward_id = r.reward_id) AS claimed
-     FROM rewards r
-     WHERE r.user_id = ?
-     ORDER BY r.reward_id DESC");
-mysqli_stmt_bind_param($stmt, "i", $userId);
+     FROM rewards r";
+
+if ($role === 'admin') {
+    $stmt = mysqli_prepare($conn, $rewardSql . " ORDER BY r.reward_id DESC");
+} else {
+    $stmt = mysqli_prepare($conn, $rewardSql . " WHERE r.user_id = ? ORDER BY r.reward_id DESC");
+    mysqli_stmt_bind_param($stmt, "i", $userId);
+}
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
 ?>
@@ -88,8 +99,8 @@ $result = mysqli_stmt_get_result($stmt);
     <title>My Rewards Created</title>
 
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/global.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/global.css') ?>">
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/user-header.css">
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/footer.css">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/user-header.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/user-header.css') ?>">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/footer.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/footer.css') ?>">
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/sidebar.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/sidebar.css') ?>">
 
     <script src="/RWDD2507/public/assets/js/sidebar.js" defer></script>

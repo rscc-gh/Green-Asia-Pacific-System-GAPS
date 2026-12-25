@@ -41,7 +41,9 @@
                 <!-- Sidebar Toggle -->
                 <button type="button" class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
 
-                <a href="/RWDD2507/public/?page=dashboard" class="main-logo">Logo</a>
+                <a href="/RWDD2507/public/?page=dashboard" class="main-logo">
+                    <img src="/RWDD2507/public/assets/images/GAPS_Logo.svg" alt="GAPS - Green Asia Pacific System">
+                </a>
 
                 <nav class="main-nav" id="mainNav">
                     <a href="/RWDD2507/public/?page=dashboard" class="main-nav-link <?= $currentPage == 'dashboard' ? 'active' : '' ?>">Home</a>
