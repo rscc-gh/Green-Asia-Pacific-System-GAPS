@@ -6,6 +6,8 @@
 // connects to the database and sets its timezone
 include __DIR__ . '/../../config/conn.php';
 
+include __DIR__ . '/../../actions/expiry.php';
+
 // admins only, and login is checked before the role. roles are saved in
 // lowercase, so this compares against 'admin'
 if (empty($_SESSION['user_id'])) {

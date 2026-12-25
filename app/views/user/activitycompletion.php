@@ -1,5 +1,6 @@
 <?php
 include __DIR__ . '/../../config/conn.php';
+include __DIR__ . '/../../actions/expiry.php';
 
 // mod only page, everyone else gets sent back
 if (!isset($_SESSION['user_id'])) {

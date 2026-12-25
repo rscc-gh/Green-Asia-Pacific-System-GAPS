@@ -387,11 +387,20 @@
     text-align: left;
     font-size: 13px;
     font-weight: 700;
+    white-space: nowrap;
     cursor: pointer;
 }
 
 .post-menu-item:hover {
     background-color: #fef3c7;
+}
+
+.post-menu-item-remove {
+    color: #b91c1c;
+}
+
+.post-menu-item-remove:hover {
+    background-color: #fee2e2;
 }
 
 /* Comments */
@@ -408,6 +417,47 @@
     font-size: 14px;
     color: #374151;
     line-height: 1.5;
+}
+
+.comment-menu {
+    display: inline-block;
+    margin-left: 4px;
+    vertical-align: middle;
+}
+
+.comment-menu .post-menu-toggle {
+    width: 22px;
+    height: 22px;
+
+    background-color: transparent;
+    color: #4b5563;
+    border: none;
+    border-radius: 50%;
+    font-size: 12px;
+}
+
+.comment-menu .post-menu-toggle:hover {
+    background-color: #e6efea;
+    color: #111827;
+}
+
+.comment-menu .post-menu-list {
+    top: 26px;
+    left: 0;
+    right: auto;
+}
+
+/* the dots show on hover on bigger screens, always on phones */
+@media screen and (min-width: 769px) {
+    .comment-menu {
+        visibility: hidden;
+    }
+
+    .comment:hover .comment-menu,
+    .comment:focus-within .comment-menu,
+    .comment-menu.open {
+        visibility: visible;
+    }
 }
 
 .comment.is-highlighted,

@@ -6,6 +6,8 @@
 // connects to the database and sets its timezone
 include __DIR__ . '/../../config/conn.php';
 
+include __DIR__ . '/../../actions/expiry.php';
+
 // nobody is logged in, so send them to the login page
 if (empty($_SESSION['user_id'])) {
     header('Location: /RWDD2507/public/?page=login');

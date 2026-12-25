@@ -1,5 +1,6 @@
 <?php
 include __DIR__ . '/../../config/conn.php';
+include __DIR__ . '/../../actions/expiry.php';
 
 $userId = $_SESSION['user_id'];
 

@@ -1,5 +1,6 @@
 <?php
 include __DIR__ . '/../../config/conn.php';
+include __DIR__ . '/../../actions/expiry.php';
 
 $query = "SELECT * FROM rewards WHERE status = 'Active' AND quantity > 0 AND (expiry_date >= CURDATE() OR expiry_date IS NULL)";
 

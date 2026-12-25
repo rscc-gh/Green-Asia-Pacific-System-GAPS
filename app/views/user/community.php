@@ -104,9 +104,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($action === 'flag') {
 
         $postId = (int) ($_POST['post_id'] ?? 0);
+        $commentId = (int) ($_POST['comment_id'] ?? 0);
 
         if (!$canPost) {
-            $error = 'Only members and business partners can flag posts.';
+            $error = 'Only members and business partners can flag posts and comments.';
+        } elseif ($commentId > 0) {
+            $flag = mysqli_prepare($conn,
+                "UPDATE comments SET status = 'Flagged'
+                 WHERE comment_id = ? AND status = 'Active' AND user_id <> ?");
+            mysqli_stmt_bind_param($flag, "ii", $commentId, $userId);
+            mysqli_stmt_execute($flag);
+            $changed = mysqli_stmt_affected_rows($flag);
+            mysqli_stmt_close($flag);
+
+            if ($changed < 1) {
+                $error = 'That comment cannot be flagged.';
+            } else {
+                header('Location: /RWDD2507/public/?page=community&sort=' . $sort . '&msg=flagged');
+                exit;
+            }
         } else {
             $flag = mysqli_prepare($conn,
                 "UPDATE posts SET status = 'Flagged'
@@ -128,9 +144,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($action === 'remove') {
 
         $postId = (int) ($_POST['post_id'] ?? 0);
+        $commentId = (int) ($_POST['comment_id'] ?? 0);
 
         if ($userRole !== 'admin' && $userRole !== 'moderator') {
-            $error = 'Only admins and moderators can remove posts.';
+            $error = 'Only admins and moderators can remove posts and comments.';
+        } elseif ($commentId > 0) {
+            $remove = mysqli_prepare($conn,
+                "UPDATE comments SET status = 'Inactive'
+                 WHERE comment_id = ? AND status IN ('Active', 'Flagged')");
+            mysqli_stmt_bind_param($remove, "i", $commentId);
+            mysqli_stmt_execute($remove);
+            $changed = mysqli_stmt_affected_rows($remove);
+            mysqli_stmt_close($remove);
+
+            if ($changed < 1) {
+                $error = 'That comment is already removed.';
+            } else {
+                header('Location: /RWDD2507/public/?page=community&sort=' . $sort . '&msg=removed');
+                exit;
+            }
         } else {
             $remove = mysqli_prepare($conn,
                 "UPDATE posts SET status = 'Inactive'
@@ -427,7 +459,7 @@ $roleNames = [
                                     <div class="post-comments">
 
                                         <?php
-                                        $commentQuery = "SELECT c.comment_id, c.content, c.date_created, u.full_name
+                                        $commentQuery = "SELECT c.comment_id, c.user_id, c.content, c.date_created, c.status, u.full_name
                                             FROM comments c JOIN users u ON c.user_id = u.user_id
                                             WHERE c.post_id = $postId AND c.status IN ('Active', 'Flagged')
                                             ORDER BY c.comment_id ASC";
@@ -448,11 +480,43 @@ $roleNames = [
                                                     $commentIndex = $commentIndex + 1;
                                                     $isExtra = $commentIndex > 5;
                                                     ?>
-                                                    <p class="comment<?= $isExtra ? ' comment-extra' : '' ?>" id="comment-<?= (int) $comment['comment_id'] ?>"<?= $isExtra ? ' hidden' : '' ?>>
+                                                    <div class="comment<?= $isExtra ? ' comment-extra' : '' ?>" id="comment-<?= (int) $comment['comment_id'] ?>"<?= $isExtra ? ' hidden' : '' ?>>
                                                         <strong><?= htmlspecialchars($comment['full_name']) ?></strong>
                                                         <span class="comment-text"><?= htmlspecialchars($comment['content']) ?></span>
                                                         <span class="comment-date"><?= date('d M Y, H:i', strtotime($comment['date_created'])) ?></span>
-                                                    </p>
+
+                                                        <?php if ($userRole === 'admin' || $userRole === 'moderator'): ?>
+
+                                                            <div class="post-menu comment-menu">
+                                                                <button type="button" class="post-menu-toggle" aria-label="Comment options" aria-expanded="false">
+                                                                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                                                                </button>
+                                                                <div class="post-menu-list">
+                                                                    <button type="button" class="post-menu-item post-menu-item-remove"
+                                                                        data-action="remove" data-comment="<?= (int) $comment['comment_id'] ?>"
+                                                                        data-title="Remove this comment?"
+                                                                        data-text="The comment will be hidden on Community for everyone."
+                                                                        data-submit="Remove comment">Remove comment</button>
+                                                                </div>
+                                                            </div>
+
+                                                        <?php elseif ($canPost && $comment['status'] === 'Active' && (int) $comment['user_id'] !== $userId): ?>
+
+                                                            <div class="post-menu comment-menu">
+                                                                <button type="button" class="post-menu-toggle" aria-label="Comment options" aria-expanded="false">
+                                                                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                                                                </button>
+                                                                <div class="post-menu-list">
+                                                                    <button type="button" class="post-menu-item post-btn-flag"
+                                                                        data-action="flag" data-comment="<?= (int) $comment['comment_id'] ?>"
+                                                                        data-title="Flag this comment?"
+                                                                        data-text="A moderator will check this comment. It stays visible on Community until then."
+                                                                        data-submit="Flag comment">Flag comment</button>
+                                                                </div>
+                                                            </div>
+
+                                                        <?php endif; ?>
+                                                    </div>
                                                 <?php endwhile; ?>
 
                                             </div>
@@ -578,6 +642,7 @@ $roleNames = [
 
                     <input type="hidden" name="action" id="confirmAction" value="">
                     <input type="hidden" name="post_id" id="confirmPostId" value="">
+                    <input type="hidden" name="comment_id" id="confirmCommentId" value="0">
 
                     <div class="confirm-buttons">
                         <button type="button" class="confirm-cancel" id="confirmCancel">Cancel</button>
