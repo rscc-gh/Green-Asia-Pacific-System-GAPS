@@ -480,6 +480,7 @@ ALTER TABLE `posts`
 --
 ALTER TABLE `rewards`
   ADD PRIMARY KEY (`reward_id`),
+  ADD UNIQUE KEY `image_path` (`image_path`),
   ADD KEY `user_id` (`user_id`);
 
 --
