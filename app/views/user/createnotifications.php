@@ -1,8 +1,8 @@
 <?php
 // this page has the compose box and the list of announcements already sent.
 // sending is done by app/actions/createnotification.php, which saves one
-// notifications row per active user plus an unread notification_reads row,
-// and that unread row is what the bell in the header counts.
+// notifications row. everyone can see it, and it stays unread for a user
+// until that user opens it (a notification_reads row is added then).
 
 // connects to the database and sets its timezone
 include __DIR__ . '/../../config/conn.php';
@@ -28,16 +28,10 @@ $oldText  = $_SESSION['notify_old'] ?? '';
 
 unset($_SESSION['notify_msg'], $_SESSION['notify_error'], $_SESSION['notify_old']);
 
-// every announcement ever sent. one announcement is saved as one row per
-// recipient, so the copies are grouped back by their text and send time,
-// and min(notification_id) gives the group an id the delete link can use
+// every announcement ever sent, newest first
 $announcements = mysqli_query($conn,
-    "SELECT MIN(notification_id) AS notification_id,
-            content,
-            date_sent,
-            COUNT(*) AS recipients
+    "SELECT notification_id, content, date_sent
      FROM notifications
-     GROUP BY content, date_sent
      ORDER BY date_sent DESC, notification_id DESC");
 ?>
 
@@ -52,15 +46,17 @@ $announcements = mysqli_query($conn,
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/global.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/global.css') ?>">
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/user-header.css">
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/footer.css">
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/sidebar.css">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/sidebar.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/sidebar.css') ?>">
 
     <script src="/RWDD2507/public/assets/js/sidebar.js" defer></script>
 
     <?php // this page's own stylesheet and script, plus the icon font ?>
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/createnotifications.css">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/admin-polish.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/admin-polish.css') ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <script src="/RWDD2507/public/assets/js/createnotifications.js?v=<?= @filemtime(__DIR__ . '/../../../public/assets/js/createnotifications.js') ?>" defer></script>
+    <script src="/RWDD2507/public/assets/js/admin-polish.js?v=<?= @filemtime(__DIR__ . '/../../../public/assets/js/admin-polish.js') ?>" defer></script>
 </head>
 
 <body>
@@ -99,9 +95,9 @@ $announcements = mysqli_query($conn,
 
 
             <?php
-            // this form posts to the action file, which copies the text to every
-            // active account. $oldText puts the admin's words back if the server
-            // rejected them
+            // this form posts to the action file, which saves the text as one
+            // announcement for every active account. $oldText puts the admin's
+            // words back if the server rejected them
             ?>
             <form class="compose-card" id="notifyForm" method="post"
                 action="/RWDD2507/public/?page=createnotification">
@@ -167,10 +163,6 @@ $announcements = mysqli_query($conn,
 
                                     <td>
                                         <?= nl2br(htmlspecialchars($row['content'])) ?>
-                                        <?php // how many accounts got this copy ?>
-                                        <span class="muted-note">
-                                            <?= (int) $row['recipients'] ?> recipient<?= (int) $row['recipients'] === 1 ? '' : 's' ?>
-                                        </span>
                                     </td>
 
                                     <td><?= htmlspecialchars($sentOn) ?></td>

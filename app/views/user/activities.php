@@ -20,12 +20,19 @@ $listQuery = "SELECT a.*, u.full_name, u.user_role,
 $listResult = mysqli_query($conn, $listQuery);
 $activityRows = mysqli_fetch_all($listResult, MYSQLI_ASSOC);
 
-// small set of ids this member already joined so the card can say so
-$joinedIds = [];
+// closed activities are hidden from this page, they stay in the db so nothing is deleted
+$nowStamp = date('Y-m-d H:i:s');
+$activityRows = array_values(array_filter($activityRows, function ($row) use ($nowStamp) {
+    return $row['end_date'] >= $nowStamp;
+}));
+
+// this member's row on each activity, keyed by activity id, so the card knows what to show
+// Joined -> Joined + Leave, proof sent (Pending) or approved (Complete) -> just a Completed label
+$myStatus = [];
 if ($canJoin) {
-    $joinResult = mysqli_query($conn, "SELECT activity_id FROM activity_completion WHERE user_id = $myId");
+    $joinResult = mysqli_query($conn, "SELECT activity_id, status FROM activity_completion WHERE user_id = $myId");
     while ($joinRow = mysqli_fetch_assoc($joinResult)) {
-        $joinedIds[] = (int) $joinRow['activity_id'];
+        $myStatus[(int) $joinRow['activity_id']] = $joinRow['status'];
     }
 }
 
@@ -46,10 +53,23 @@ $roleWords = [
     'member' => 'Member'
 ];
 
+// who is on each activity, so the joined number can open a list of names
+$joinedByActivity = [];
+$joinedQuery = "SELECT c.activity_id, u.full_name, u.user_role
+    FROM activity_completion c
+    JOIN users u ON u.user_id = c.user_id
+    ORDER BY u.full_name ASC";
+$joinedResult = mysqli_query($conn, $joinedQuery);
+
+while ($joinedRow = mysqli_fetch_assoc($joinedResult)) {
+    $joinedByActivity[(int) $joinedRow['activity_id']][] = [
+        'name' => $joinedRow['full_name'],
+        'role' => $roleWords[$joinedRow['user_role']] ?? 'Member'
+    ];
+}
+
 // the small tile icon on each card pic there, 2.6 cycle through 4 green ones so the list isnt all the same
 $iconList = ['fa-seedling', 'fa-leaf', 'fa-recycle', 'fa-bicycle'];
-
-$nowStamp = date('Y-m-d H:i:s');
 ?>
 
 <!DOCTYPE html>
@@ -63,14 +83,16 @@ $nowStamp = date('Y-m-d H:i:s');
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/global.css">
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/user-header.css">
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/footer.css">
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/sidebar.css">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/sidebar.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/sidebar.css') ?>">
 
     <script src="/RWDD2507/public/assets/js/sidebar.js" defer></script>
 
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/activities.css">
+    <!-- ?v=filemtime puts the file's last changed time on the link, so the browser loads the new css after a change and doesnt keep the old saved copy -->
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/activities.css?v=<?= filemtime(__DIR__ . '/../../../public/assets/css/activities.css') ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-    <script src="/RWDD2507/public/assets/js/activities.js" defer></script>
+    <!-- same trick for the js file, change activities.js and the new one loads without a hard refresh -->
+    <script src="/RWDD2507/public/assets/js/activities.js?v=<?= filemtime(__DIR__ . '/../../../public/assets/js/activities.js') ?>" defer></script>
 </head>
 
 <body>
@@ -182,7 +204,10 @@ $nowStamp = date('Y-m-d H:i:s');
 
                         $organiser = $row['full_name'];
                         $organiserRole = $roleWords[$row['user_role']] ?? 'Member';
-                        $hasJoined = in_array((int) $row['activity_id'], $joinedIds, true);
+                        $myActivityStatus = $myStatus[(int) $row['activity_id']] ?? '';
+                        $hasJoined = ($myActivityStatus === 'Joined');
+                        // proof sent or approved means they are done, no Leave button for them
+                        $hasCompleted = in_array($myActivityStatus, ['Pending', 'Complete', 'Completed'], true);
                         ?>
 
                         <article class="activity-card"
@@ -212,7 +237,14 @@ $nowStamp = date('Y-m-d H:i:s');
                                 <ul class="activity-meta">
                                     <li><i class="fa-regular fa-calendar"></i><?= $when ?></li>
                                     <li><i class="fa-solid fa-star"></i><?= (int) $row['points'] ?> points</li>
-                                    <li><i class="fa-solid fa-user-group"></i><?= (int) $row['joined'] ?> joined</li>
+                                    <li>
+                                        <!-- click the joined number to see who is in -->
+                                        <button type="button" class="joined-open js-joined"
+                                            data-title="<?= htmlspecialchars($row['title'], ENT_QUOTES) ?>"
+                                            data-members="<?= htmlspecialchars(json_encode($joinedByActivity[(int) $row['activity_id']] ?? []), ENT_QUOTES) ?>">
+                                            <i class="fa-solid fa-user-group"></i><?= (int) $row['joined'] ?> joined
+                                        </button>
+                                    </li>
                                 </ul>
                             </div>
 
@@ -229,7 +261,13 @@ $nowStamp = date('Y-m-d H:i:s');
                                     Details
                                 </button>
 
-                                <?php if ($canJoin && $hasJoined): ?>
+                                <?php if ($canJoin && $hasCompleted): ?>
+                                    <button type="button" class="btn btn-sm is-done is-complete" disabled>
+                                        <i class="fa-solid fa-check"></i>
+                                        Completed
+                                    </button>
+
+                                <?php elseif ($canJoin && $hasJoined): ?>
                                     <button type="button" class="btn btn-sm is-done" disabled>
                                         <i class="fa-solid fa-check"></i>
                                         Joined
@@ -300,6 +338,18 @@ $nowStamp = date('Y-m-d H:i:s');
                 <li><i class="fa-solid fa-star"></i><span id="detailPoints"></span> points</li>
                 <li><i class="fa-solid fa-user-group"></i><span id="detailJoined"></span> joined</li>
             </ul>
+        </div>
+    </div>
+
+    <!-- Joined Members Popup -->
+    <div class="modal-overlay" id="joinedModal">
+        <div class="modal activity-joined">
+            <button type="button" class="modal-close" id="closeJoined">&times;</button>
+
+            <span class="detail-tag">Who joined</span>
+            <h3 id="joinedTitle"></h3>
+            <p class="joined-count" id="joinedCount"></p>
+            <ul class="joined-list" id="joinedList"></ul>
         </div>
     </div>
 

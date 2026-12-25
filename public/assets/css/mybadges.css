@@ -1,33 +1,92 @@
 /* Main page */
 
 .my-badges-page {
-    padding: 10px 30px;
+    padding: 20px;
     width: 100%;
     box-sizing: border-box;
 }
 
-.my-badges-page h1 {
-    font-size: 26px;
+
+/* Banner */
+
+.page-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: linear-gradient(135deg, #1f7a4d, #0f3d2a);
+    color: white;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 20px;
+}
+
+.page-tag {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 11px;
     font-weight: 500;
-    margin-bottom: 40px;
+    letter-spacing: 1px;
+}
+
+.page-banner h1 {
+    color: white;
+    font-size: 28px;
+    margin: 12px 0 6px;
+}
+
+.page-banner p {
+    margin: 0;
+    font-size: 14px;
+    color: #d6efe0;
+}
+
+.banner-stat {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    padding: 16px 24px;
+    min-width: 140px;
+}
+
+.banner-stat span {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #d6efe0;
+}
+
+.banner-stat strong {
+    display: block;
+    font-size: 32px;
+    margin-top: 4px;
 }
 
 
-/* Filter */
+/* Filter (white bar) */
 
 .badge-filter {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin: 0 0 45px 5px;
-    font-size: 15px;
+    gap: 12px;
+    background: white;
+    border: 1px solid #e3e8e5;
+    border-radius: 12px;
+    padding: 14px 20px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #0f3d2a;
 }
 
 .badge-filter select {
-    padding: 4px 8px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+    padding: 6px 14px;
+    border: 1px solid #1f7a4d;
+    border-radius: 999px;
     background: white;
+    color: #0f3d2a;
     font-size: 14px;
     cursor: pointer;
 }
@@ -38,13 +97,11 @@
 .my-badge-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    column-gap: 30px;
-    row-gap: 45px;
-    padding: 0 20px;
+    gap: 20px;
 }
 
 
-/* Individual badge */
+/* Individual badge (white card) */
 
 .my-badge-card {
     display: flex;
@@ -52,12 +109,18 @@
     align-items: center;
     text-align: center;
     min-width: 0;
+    background: white;
+    border: 1px solid #e3e8e5;
+    border-radius: 12px;
+    padding: 20px 10px;
+    box-sizing: border-box;
 }
 
 .my-badge-image-wrapper {
     width: 120px;
     height: 120px;
-    background-color: #ddd;
+    background-color: #e3f1e8;
+    border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -76,10 +139,10 @@
 /* Badge name */
 
 .my-badge-name {
-    margin: 7px 0 2px;
+    margin: 12px 0 4px;
     font-size: 16px;
     font-weight: 500;
-    color: #222;
+    color: #0f3d2a;
 }
 
 
@@ -87,13 +150,13 @@
 
 .my-badge-details {
     font-size: 13px;
-    color: #333;
+    color: #1f7a4d;
     text-decoration: underline;
     cursor: pointer;
 }
 
 .my-badge-details:hover {
-    color: #16834a;
+    color: #0f3d2a;
 }
 
 
@@ -102,7 +165,7 @@
 .empty-badges {
     text-align: center;
     margin-top: 60px;
-    color: #777;
+    color: #6b7770;
 }
 
 
@@ -113,7 +176,7 @@
     position: fixed;
     z-index: 1000;
     inset: 0;
-    background-color: rgba(0, 0, 0, 0.6);
+    background-color: rgba(15, 61, 42, 0.6);
     justify-content: center;
     align-items: center;
 }
@@ -122,7 +185,7 @@
     position: relative;
     background: white;
     padding: 30px;
-    border-radius: 10px;
+    border-radius: 12px;
     width: 350px;
     max-width: 85%;
     text-align: center;
@@ -130,12 +193,14 @@
 
 .earned-badge-modal-content h2 {
     font-size: 22px;
+    color: #0f3d2a;
     margin-bottom: 15px;
 }
 
 .earned-badge-modal-content p {
     font-size: 14px;
     line-height: 1.6;
+    color: #444;
 }
 
 
@@ -147,6 +212,7 @@
     right: 12px;
     border: none;
     background: none;
+    color: #0f3d2a;
     font-size: 26px;
     cursor: pointer;
 }
@@ -163,8 +229,12 @@
 @media (max-width: 650px) {
     .my-badge-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 35px 15px;
-        padding: 0;
+        gap: 15px;
+    }
+
+    .page-banner {
+        flex-direction: column;
+        align-items: flex-start;
     }
 }
 

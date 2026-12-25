@@ -1,4 +1,4 @@
-/* pending activities and pending posts, the moderator queue pages */
+/* shared styles for the review pages: pending activities, pending posts and flagged posts */
 
 .page-main {
     padding: 26px 28px 54px;
@@ -429,6 +429,82 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+/* ---------- proof pic, click it to see the whole thing ---------- */
+.proof-open {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+}
+
+.proof-open-tag {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(14, 59, 37, 0.78);
+    color: #ffffff;
+    font-size: 11px;
+    pointer-events: none;
+}
+
+/* dark overlay with the full pic inside */
+.proof-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(9, 24, 16, 0.86);
+}
+
+.proof-lightbox[hidden] {
+    display: none;
+}
+
+.proof-lightbox img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100vh - 48px);
+    border-radius: 12px;
+    object-fit: contain;
+    box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+}
+
+.proof-lightbox-close {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.proof-lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+body.is-proof-open {
+    overflow: hidden;
 }
 
 .review-panel-organiser {

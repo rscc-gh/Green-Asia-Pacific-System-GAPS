@@ -1,4 +1,3 @@
-<!-- Reroute -->
 <?php
 
     require_once __DIR__ . '/../app/config/session.php';
@@ -119,6 +118,11 @@
             require __DIR__ . '/../app/views/user/myrewardscreated.php';
             break;
 
+        // Action route: receives the create form from My Rewards Created.
+        case 'createreward':
+            require __DIR__ . '/../app/actions/createreward.php';
+            break;
+
         // Moderation queue: posts with status = 'Flagged'.
         case 'flaggedposts':
             require __DIR__ . '/../app/views/user/flaggedposts.php';
@@ -191,6 +195,10 @@
 
         case 'myactivitiesjoined':
             require __DIR__ . '/../app/views/user/myactivitiesjoined.php';
+            break;
+
+        case 'leaderboard':
+            require __DIR__ . '/../app/views/user/leaderboard.php';
             break;
 
         case 'logout':

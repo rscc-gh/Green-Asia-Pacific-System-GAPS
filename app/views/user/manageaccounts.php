@@ -43,7 +43,7 @@ $formOld    = $form['old'] ?? [];
 
 // the only roles and statuses the users table accepts, used to fill the dropdowns
 $roles    = ['admin', 'moderator', 'business', 'member'];
-$statuses = ['Active', 'Inactive', 'Banned'];
+$statuses = ['Active', 'Inactive'];
 
 // the edit popup opens with these values when it has to show an error again
 $editOld = $formMode === 'update' ? $formOld : [];
@@ -60,15 +60,17 @@ $editOld = $formMode === 'update' ? $formOld : [];
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/global.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/global.css') ?>">
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/user-header.css">
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/footer.css">
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/sidebar.css">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/sidebar.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/sidebar.css') ?>">
 
     <script src="/RWDD2507/public/assets/js/sidebar.js" defer></script>
 
     <?php // this page's own stylesheet and script, plus the icon font ?>
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/manageaccounts.css">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/admin-polish.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/admin-polish.css') ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <script src="/RWDD2507/public/assets/js/manageaccounts.js?v=<?= @filemtime(__DIR__ . '/../../../public/assets/js/manageaccounts.js') ?>" defer></script>
+    <script src="/RWDD2507/public/assets/js/admin-polish.js?v=<?= @filemtime(__DIR__ . '/../../../public/assets/js/admin-polish.js') ?>" defer></script>
 </head>
 
 <body>
@@ -127,7 +129,7 @@ $editOld = $formMode === 'update' ? $formOld : [];
                     <option value="">All statuses</option>
                     <option value="Active">Active</option>
                     <option value="Inactive">Inactive</option>
-                    <option value="Banned">Banned</option>
+
                 </select>
 
             </div>
@@ -190,8 +192,11 @@ $editOld = $formMode === 'update' ? $formOld : [];
                                                 data-role="<?= htmlspecialchars($row['user_role']) ?>"
                                                 data-status="<?= htmlspecialchars($status) ?>">Edit</button>
 
+                                            <?php // the logged in admin cannot delete their own account, so that row has no Delete button ?>
+                                            <?php if ((int) $row['user_id'] !== (int) $_SESSION['user_id']): ?>
                                             <a class="row-btn row-btn-danger"
                                                 href="/RWDD2507/public/?page=deleteaccount&amp;id=<?= (int) $row['user_id'] ?>">Delete</a>
+                                            <?php endif; ?>
                                         </div>
                                     </td>
                                 </tr>

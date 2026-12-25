@@ -84,11 +84,14 @@ mysqli_stmt_close($stmt);
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/global.css">
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/user-header.css">
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/footer.css">
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/sidebar.css">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/sidebar.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/sidebar.css') ?>">
 
     <script src="/RWDD2507/public/assets/js/sidebar.js" defer></script>
 
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/myrewardsredeemed.css">
+
+    <!-- Added: Font Awesome for the copy icon (remove if your header already loads it) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <script src="/RWDD2507/public/assets/js/myrewardsredeemed.js" defer></script>
 </head>
@@ -112,9 +115,21 @@ mysqli_stmt_close($stmt);
 
         <main>
 
-            <!-- Page Heading -->
+            <!-- Page Heading (green banner) -->
             <div class="my-rewards-header">
-                <h2>My Rewards</h2>
+
+                <div>
+                    <h2>My Rewards</h2>
+                    <p>Show your code at checkout to use a reward.</p>
+                </div>
+
+                <!-- Count box, shows how many rewards are ready to use -->
+                <div class="header-count">
+                    <span>Ready to use</span>
+                    <strong><?= count($availableRewards) ?></strong>
+                    <small><?= count($usedRewards) ?> already used</small>
+                </div>
+
             </div>
 
             <!-- Tabs -->
@@ -124,12 +139,14 @@ mysqli_stmt_close($stmt);
                     class="tab-btn active"
                     data-tab="available">
                     Available
+                    <span class="tab-count"><?= count($availableRewards) ?></span>
                 </button>
 
                 <button type="button"
                     class="tab-btn"
                     data-tab="used">
                     Used
+                    <span class="tab-count"><?= count($usedRewards) ?></span>
                 </button>
 
             </div>
@@ -144,32 +161,51 @@ mysqli_stmt_close($stmt);
 
                         <?php foreach ($availableRewards as $reward): ?>
 
+                            <?php
+                            // Show the expiry date in a friendly format
+                            $expiry = $reward['expiry_date']
+                                ? date('d M Y', strtotime($reward['expiry_date']))
+                                : 'No expiry';
+                            ?>
+
                             <div class="my-reward-card">
 
-                                <img
-                                    src="<?= htmlspecialchars($reward['image_path']) ?>"
-                                    alt="<?= htmlspecialchars($reward['title']) ?>">
+                                <!-- Image + points pill -->
+                                <div class="reward-thumb">
+                                    <img
+                                        src="<?= htmlspecialchars($reward['image_path']) ?>"
+                                        alt="<?= htmlspecialchars($reward['title']) ?>">
+                                    <span class="pts-pill"><?= (int)$reward['point_cost'] ?> pts</span>
+                                </div>
 
-                                <h3>
-                                    <?= htmlspecialchars($reward['title']) ?>
-                                </h3>
+                                <div class="reward-body">
 
-                                <a href="#"
-                                    class="my-reward-details"
+                                    <h3>
+                                        <?= htmlspecialchars($reward['title']) ?>
+                                    </h3>
 
-                                    data-title="<?= htmlspecialchars($reward['title'], ENT_QUOTES) ?>"
-                                    data-discount="<?= (int)$reward['discount'] ?>"
-                                    data-rebate="<?= htmlspecialchars($reward['rebate'], ENT_QUOTES) ?>"
-                                    data-points="<?= (int)$reward['point_cost'] ?>"
-                                    data-expiry="<?= htmlspecialchars($reward['expiry_date'] ?? 'None', ENT_QUOTES) ?>"
-                                    data-terms="<?= htmlspecialchars($reward['terms'] ?? '', ENT_QUOTES) ?>"
-                                    data-image="<?= htmlspecialchars($reward['image_path'], ENT_QUOTES) ?>"
-                                    data-code="<?= htmlspecialchars($reward['redeem_code'], ENT_QUOTES) ?>"
-                                    data-status="Available">
+                                    <span class="status-chip">Available</span>
 
-                                    Click to see details
+                                    <p class="reward-expiry">Expires: <?= $expiry ?></p>
 
-                                </a>
+                                    <a href="#"
+                                        class="my-reward-details"
+
+                                        data-title="<?= htmlspecialchars($reward['title'], ENT_QUOTES) ?>"
+                                        data-discount="<?= (int)$reward['discount'] ?>"
+                                        data-rebate="<?= htmlspecialchars($reward['rebate'], ENT_QUOTES) ?>"
+                                        data-points="<?= (int)$reward['point_cost'] ?>"
+                                        data-expiry="<?= $expiry ?>"
+                                        data-terms="<?= htmlspecialchars($reward['terms'] ?? '', ENT_QUOTES) ?>"
+                                        data-image="<?= htmlspecialchars($reward['image_path'], ENT_QUOTES) ?>"
+                                        data-code="<?= htmlspecialchars($reward['redeem_code'], ENT_QUOTES) ?>"
+                                        data-status="Available">
+
+                                        View details
+
+                                    </a>
+
+                                </div>
 
                             </div>
 
@@ -197,32 +233,51 @@ mysqli_stmt_close($stmt);
 
                         <?php foreach ($usedRewards as $reward): ?>
 
+                            <?php
+                            // Show the expiry date in a friendly format
+                            $expiry = $reward['expiry_date']
+                                ? date('d M Y', strtotime($reward['expiry_date']))
+                                : 'No expiry';
+                            ?>
+
                             <div class="my-reward-card used-card">
 
-                                <img
-                                    src="<?= htmlspecialchars($reward['image_path']) ?>"
-                                    alt="<?= htmlspecialchars($reward['title']) ?>">
+                                <!-- Image + points pill -->
+                                <div class="reward-thumb">
+                                    <img
+                                        src="<?= htmlspecialchars($reward['image_path']) ?>"
+                                        alt="<?= htmlspecialchars($reward['title']) ?>">
+                                    <span class="pts-pill"><?= (int)$reward['point_cost'] ?> pts</span>
+                                </div>
 
-                                <h3>
-                                    <?= htmlspecialchars($reward['title']) ?>
-                                </h3>
+                                <div class="reward-body">
 
-                                <a href="#"
-                                    class="my-reward-details"
+                                    <h3>
+                                        <?= htmlspecialchars($reward['title']) ?>
+                                    </h3>
 
-                                    data-title="<?= htmlspecialchars($reward['title'], ENT_QUOTES) ?>"
-                                    data-discount="<?= (int)$reward['discount'] ?>"
-                                    data-rebate="<?= htmlspecialchars($reward['rebate'], ENT_QUOTES) ?>"
-                                    data-points="<?= (int)$reward['point_cost'] ?>"
-                                    data-expiry="<?= htmlspecialchars($reward['expiry_date'] ?? 'None', ENT_QUOTES) ?>"
-                                    data-terms="<?= htmlspecialchars($reward['terms'] ?? '', ENT_QUOTES) ?>"
-                                    data-image="<?= htmlspecialchars($reward['image_path'], ENT_QUOTES) ?>"
-                                    data-code=""
-                                    data-status="Used">
+                                    <span class="status-chip">Used</span>
 
-                                    Click to see details
+                                    <p class="reward-expiry">Expires: <?= $expiry ?></p>
 
-                                </a>
+                                    <a href="#"
+                                        class="my-reward-details"
+
+                                        data-title="<?= htmlspecialchars($reward['title'], ENT_QUOTES) ?>"
+                                        data-discount="<?= (int)$reward['discount'] ?>"
+                                        data-rebate="<?= htmlspecialchars($reward['rebate'], ENT_QUOTES) ?>"
+                                        data-points="<?= (int)$reward['point_cost'] ?>"
+                                        data-expiry="<?= $expiry ?>"
+                                        data-terms="<?= htmlspecialchars($reward['terms'] ?? '', ENT_QUOTES) ?>"
+                                        data-image="<?= htmlspecialchars($reward['image_path'], ENT_QUOTES) ?>"
+                                        data-code=""
+                                        data-status="Used">
+
+                                        View details
+
+                                    </a>
+
+                                </div>
 
                             </div>
 
@@ -251,7 +306,7 @@ mysqli_stmt_close($stmt);
     ?>
 
 
-    <!-- My Reward Details Popup -->
+    <!-- My Reward Details Popup (same as before) -->
     <div class="modal-overlay" id="myRewardModal">
 
         <div class="modal">

@@ -68,6 +68,39 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
+    // ---- the create activity popup ----
+
+    const createModal = document.getElementById("createActivityModal");
+    const openCreate = document.getElementById("openCreateActivity");
+
+    if (createModal && openCreate) {
+        // the Create Activity button in the page header opens the popup.
+        openCreate.addEventListener("click", function () {
+            createModal.classList.add("open");
+        });
+
+        // the x button and the cancel button close it.
+        createModal.querySelectorAll("[data-activity-close]").forEach(function (button) {
+            button.addEventListener("click", function () {
+                createModal.classList.remove("open");
+            });
+        });
+
+        // a click on the dark sheet outside the card closes it too.
+        createModal.addEventListener("click", function (event) {
+            if (event.target === createModal) {
+                createModal.classList.remove("open");
+            }
+        });
+
+        // escape closes it as well.
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                createModal.classList.remove("open");
+            }
+        });
+    }
+
     // run the filter once on load, so the table starts in the right state.
     applyFilters();
 });
