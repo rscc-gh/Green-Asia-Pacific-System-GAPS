@@ -23,6 +23,44 @@ if ($role !== 'admin' && $role !== 'business') {
 
 $userId = (int) $_SESSION['user_id'];
 
+// delete reward, sent by the Delete button in the popup on this page.
+// the row is not removed, only the status becomes Inactive, so the reward
+// leaves the Rewards page but stays in this table for the record.
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['reward_id'])) {
+    $deleteId = (int) $_POST['reward_id'];
+
+    if ($deleteId <= 0) {
+        $_SESSION['reward_msg'] = 'Pick a reward first.';
+        $_SESSION['reward_msg_kind'] = 'bad';
+    } else {
+        try {
+            // only my own Active reward can be deleted, so a double click wont do anything the 2nd time
+            $deleteStmt = mysqli_prepare($conn,
+                "UPDATE rewards SET status = 'Inactive'
+                 WHERE reward_id = ? AND user_id = ? AND status = 'Active'");
+            mysqli_stmt_bind_param($deleteStmt, "ii", $deleteId, $userId);
+            mysqli_stmt_execute($deleteStmt);
+            $changed = mysqli_stmt_affected_rows($deleteStmt);
+            mysqli_stmt_close($deleteStmt);
+
+            if ($changed < 1) {
+                $_SESSION['reward_msg'] = 'That reward cannot be deleted.';
+                $_SESSION['reward_msg_kind'] = 'bad';
+            } else {
+                $_SESSION['reward_msg'] = 'Reward deleted. It is hidden from the Rewards page now.';
+                $_SESSION['reward_msg_kind'] = 'ok';
+            }
+        } catch (mysqli_sql_exception $e) {
+            error_log('Delete reward failed: ' . $e->getMessage());
+            $_SESSION['reward_msg'] = 'Something went wrong, try again.';
+            $_SESSION['reward_msg_kind'] = 'bad';
+        }
+    }
+
+    header('Location: /RWDD2507/public/?page=myrewardscreated');
+    exit;
+}
+
 // my own rewards, newest first.
 // claimed counts the redeemed copies of each reward in the ledger.
 $stmt = mysqli_prepare($conn,
@@ -50,7 +88,7 @@ $result = mysqli_stmt_get_result($stmt);
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/global.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/global.css') ?>">
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/user-header.css">
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/footer.css">
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/sidebar.css">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/sidebar.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/sidebar.css') ?>">
 
     <script src="/RWDD2507/public/assets/js/sidebar.js" defer></script>
 
@@ -180,6 +218,14 @@ $result = mysqli_stmt_get_result($stmt);
                                     <td>
                                         <div class="row-actions">
                                             <a class="row-btn" href="/RWDD2507/public/?page=rewards">View</a>
+
+                                            <?php // delete only sets the reward Inactive, so it leaves the Rewards page.
+                                                  // the button opens the delete popup on this page ?>
+                                            <?php if ($statusWord === 'Active'): ?>
+                                            <button type="button" class="row-btn row-btn-danger js-delete-reward"
+                                                data-id="<?= (int) $row['reward_id'] ?>"
+                                                data-title="<?= htmlspecialchars($row['title'], ENT_QUOTES) ?>">Delete</button>
+                                            <?php endif; ?>
                                         </div>
                                     </td>
                                 </tr>
@@ -301,6 +347,38 @@ $result = mysqli_stmt_get_result($stmt);
                     </button>
                 </div>
 
+            </form>
+
+        </div>
+    </div>
+
+
+    <?php
+    // popup used by the Delete button in the table. it posts back to this same
+    // page, which sets the reward to Inactive and shows the message
+    ?>
+    <div class="reward-modal-overlay" id="deleteRewardModal">
+        <div class="reward-modal delete-modal" role="dialog" aria-modal="true" aria-labelledby="deleteRewardTitle">
+
+            <div class="reward-modal-head">
+                <h3 id="deleteRewardTitle">Delete reward</h3>
+                <button type="button" class="reward-modal-close" data-delete-close aria-label="Close">&times;</button>
+            </div>
+
+            <p class="delete-text">
+                Delete <strong id="deleteRewardName"></strong>?
+            </p>
+            <p class="delete-hint">
+                The reward is set to Inactive. It stays in this list, but it will not show on the Rewards page any more.
+            </p>
+
+            <form method="post" action="/RWDD2507/public/?page=myrewardscreated" class="reward-form">
+                <input type="hidden" name="reward_id" id="deleteRewardId" value="">
+
+                <div class="reward-actions">
+                    <button type="button" class="btn btn-ghost" data-delete-close>Cancel</button>
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </div>
             </form>
 
         </div>

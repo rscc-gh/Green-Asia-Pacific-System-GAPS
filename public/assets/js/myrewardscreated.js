@@ -144,6 +144,44 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+    // ---- the delete reward popup ----
+
+    const deleteModal = document.getElementById("deleteRewardModal");
+    const deleteId = document.getElementById("deleteRewardId");
+    const deleteName = document.getElementById("deleteRewardName");
+
+    if (deleteModal && deleteId && deleteName) {
+        // each Delete button in the table sends its own reward id and title
+        document.querySelectorAll(".js-delete-reward").forEach(function (button) {
+            button.addEventListener("click", function () {
+                deleteId.value = button.dataset.id;
+                deleteName.textContent = button.dataset.title;
+                deleteModal.classList.add("open");
+            });
+        });
+
+        // the x button and the cancel button close it.
+        deleteModal.querySelectorAll("[data-delete-close]").forEach(function (button) {
+            button.addEventListener("click", function () {
+                deleteModal.classList.remove("open");
+            });
+        });
+
+        // a click on the dark sheet outside the card closes it too.
+        deleteModal.addEventListener("click", function (event) {
+            if (event.target === deleteModal) {
+                deleteModal.classList.remove("open");
+            }
+        });
+
+        // escape closes it as well.
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                deleteModal.classList.remove("open");
+            }
+        });
+    }
+
     // run the filter once on load, so the table starts in the right state.
     applyFilters();
 });
