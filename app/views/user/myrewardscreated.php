@@ -54,10 +54,17 @@ $result = mysqli_stmt_get_result($stmt);
 
     <script src="/RWDD2507/public/assets/js/sidebar.js" defer></script>
 
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/myrewardscreated.css">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/myrewardscreated.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/myrewardscreated.css') ?>">
+
+    <?php // the shared admin polish, loaded for admins only so business pages stay the same ?>
+    <?php if (($_SESSION['user_role'] ?? '') === 'admin'): ?>
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/admin-polish.css">
+    <script src="/RWDD2507/public/assets/js/admin-polish.js" defer></script>
+    <?php endif; ?>
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-    <script src="/RWDD2507/public/assets/js/myrewardscreated.js" defer></script>
+    <script src="/RWDD2507/public/assets/js/myrewardscreated.js?v=<?= @filemtime(__DIR__ . '/../../../public/assets/js/myrewardscreated.js') ?>" defer></script>
 </head>
 
 <body>
@@ -84,11 +91,19 @@ $result = mysqli_stmt_get_result($stmt);
                     <p class="page-sub">Dashboard &rsaquo; My Rewards Created</p>
                 </div>
 
-                <a href="#" class="btn btn-primary">
+                <button type="button" class="btn btn-primary" id="openCreateReward">
                     <i class="fa-solid fa-plus"></i>
                     Create Reward
-                </a>
+                </button>
             </div>
+
+            <?php // message from the last create reward form ?>
+            <?php if (isset($_SESSION['reward_msg'])): ?>
+                <p class="notice <?= ($_SESSION['reward_msg_kind'] ?? 'ok') === 'bad' ? 'notice-error' : 'notice-ok' ?>">
+                    <?= htmlspecialchars($_SESSION['reward_msg']) ?>
+                </p>
+                <?php unset($_SESSION['reward_msg'], $_SESSION['reward_msg_kind']); ?>
+            <?php endif; ?>
 
 
             <div class="filter-row">
@@ -103,6 +118,7 @@ $result = mysqli_stmt_get_result($stmt);
                     <option value="Active">Active</option>
                     <option value="Inactive">Inactive</option>
                     <option value="Expired">Expired</option>
+                    <option value="Pending">Pending</option>
                 </select>
 
                 <button type="button" class="btn btn-ghost" id="rewardReset">
@@ -195,6 +211,100 @@ $result = mysqli_stmt_get_result($stmt);
 
         </main>
 
+    </div>
+
+
+    <?php
+    // popup used by the Create Reward button. it posts to the createreward
+    // action with the picture included, so the form is multipart
+    ?>
+    <div class="reward-modal-overlay" id="createRewardModal">
+        <div class="reward-modal" role="dialog" aria-modal="true" aria-labelledby="createRewardTitle">
+
+            <div class="reward-modal-head">
+                <h3 id="createRewardTitle">Create reward</h3>
+                <button type="button" class="reward-modal-close" data-reward-close aria-label="Close">&times;</button>
+            </div>
+
+            <p class="reward-hint">
+                <?= $role === 'business'
+                    ? 'Your reward is sent to a moderator first and shows on the Rewards page after it gets approved.'
+                    : 'Your reward goes live on the Rewards page right away.' ?>
+            </p>
+
+            <form method="post" action="/RWDD2507/public/?page=createreward"
+                enctype="multipart/form-data" class="reward-form">
+
+                <div class="reward-grid">
+
+                    <div class="reward-field full">
+                        <label for="rewardTitleInput">Title</label>
+                        <input type="text" id="rewardTitleInput" name="title" maxlength="32" required
+                            placeholder="Free Coffee">
+                    </div>
+
+                    <div class="reward-field">
+                        <label for="rewardDiscount">Discount (%)</label>
+                        <input type="number" id="rewardDiscount" name="discount" min="0" max="100" value="0" required>
+                    </div>
+
+                    <div class="reward-field">
+                        <label for="rewardRebate">Rebate (RM)</label>
+                        <input type="number" id="rewardRebate" name="rebate" min="0" max="9999" value="0" required>
+                    </div>
+
+                    <div class="reward-field">
+                        <label for="rewardPoints">Points cost</label>
+                        <input type="number" id="rewardPoints" name="point_cost" min="1" max="99999" value="100" required>
+                    </div>
+
+                    <div class="reward-field">
+                        <label for="rewardQuantity">Quantity</label>
+                        <input type="number" id="rewardQuantity" name="quantity" min="1" max="9999" value="1" required>
+                    </div>
+
+                    <div class="reward-field">
+                        <label for="rewardExpiry">Expiry date</label>
+                        <input type="date" id="rewardExpiry" name="expiry_date">
+                    </div>
+
+                    <div class="reward-field full">
+                        <label for="rewardImage">Picture (optional)</label>
+
+                        <?php // the real file input is hidden inside this box, so the
+                        // whole box works as the browse button ?>
+                        <label class="reward-upload" for="rewardImage">
+                            <span class="reward-upload-icon"><i class="fa-regular fa-image"></i></span>
+                            <span class="reward-upload-text">
+                                <span class="reward-upload-title">Choose a picture</span>
+                                <span class="reward-upload-name" id="rewardFileName">No picture chosen. PNG, JPEG or WebP, 2MB max.</span>
+                            </span>
+                            <img class="reward-upload-preview" id="rewardPreview" alt="" hidden>
+                            <input type="file" id="rewardImage" name="image" class="reward-upload-input"
+                                accept="image/png,image/jpeg,image/webp">
+                        </label>
+                    </div>
+
+                    <div class="reward-field full">
+                        <label for="rewardTerms">Terms</label>
+                        <textarea id="rewardTerms" name="terms" maxlength="255" rows="2"
+                            placeholder="Minimum purchase of RM50"></textarea>
+                    </div>
+
+                </div>
+
+                <p class="form-hint">The picture, expiry and terms are optional. Leave the expiry empty for no expiry.</p>
+
+                <div class="reward-actions">
+                    <button type="button" class="btn btn-ghost" data-reward-close>Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <?= $role === 'business' ? 'Send for approval' : 'Create reward' ?>
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
     </div>
 
 

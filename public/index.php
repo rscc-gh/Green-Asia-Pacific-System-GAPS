@@ -118,6 +118,11 @@
             require __DIR__ . '/../app/views/user/myrewardscreated.php';
             break;
 
+        // Action route: receives the create form from My Rewards Created.
+        case 'createreward':
+            require __DIR__ . '/../app/actions/createreward.php';
+            break;
+
         // Moderation queue: posts with status = 'Flagged'.
         case 'flaggedposts':
             require __DIR__ . '/../app/views/user/flaggedposts.php';

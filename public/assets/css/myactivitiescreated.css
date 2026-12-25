@@ -307,6 +307,211 @@
 }
 
 
+/* the line that says an activity was created or sent in. */
+.notice {
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    font-size: 13px;
+    border: 1px solid;
+    border-radius: 8px;
+}
+
+/* green version for when it worked. */
+.notice-ok {
+    color: #196b48;
+    background: #f0fdf5;
+    border-color: #c5f9d7;
+}
+
+/* red version for when something went wrong. */
+.notice-error {
+    color: #b91c1c;
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+
+
+/* ---------------- create activity popup ---------------- */
+
+/* the dark sheet that covers the page while the popup is open. */
+.activity-modal-overlay {
+    position: fixed;
+    inset: 0;
+    /* above the sticky header and footer, so they dim too. */
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 96px 20px 24px;
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(2px);
+}
+
+/* "open" is added by the js when the Create Activity button is clicked. */
+.activity-modal-overlay.open {
+    display: flex;
+    animation: activityFade 0.2s ease-out;
+}
+
+@keyframes activityFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* the white card with the form, it scrolls inside itself on a short screen. */
+.activity-modal {
+    width: 100%;
+    max-width: 520px;
+    max-height: 100%;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #e9eaee;
+    border-radius: 16px;
+    box-shadow: 0 30px 60px -20px rgba(15, 23, 42, 0.45);
+    animation: activityIn 0.18s ease-out;
+}
+
+@keyframes activityIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.activity-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 22px 10px;
+}
+
+.activity-modal-head h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+/* the round grey close button in the top right corner. */
+.activity-modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #ecfdf2;
+    font-size: 18px;
+    line-height: 1;
+    color: #6b7280;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.activity-modal-close:hover {
+    background: #e9eaee;
+    color: #0f172a;
+}
+
+/* the small line that says if the activity goes live at once or waits for a mod. */
+.activity-hint {
+    margin: 0;
+    padding: 0 22px 6px;
+    font-size: 12.5px;
+    color: #6b7280;
+}
+
+.activity-form {
+    padding: 8px 22px 18px;
+}
+
+/* two columns on a wide screen, one column on a narrow one. */
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+/* a label with its input under it. */
+.activity-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* fields that take the whole width of the popup. */
+.activity-field.full {
+    grid-column: 1 / -1;
+}
+
+.activity-field label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #4b5563;
+}
+
+.activity-field input,
+.activity-field textarea {
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 13.5px;
+    color: #0f172a;
+    background: #fff;
+    border: 1px solid #e9eaee;
+    border-radius: 8px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.activity-field textarea {
+    resize: vertical;
+    min-height: 70px;
+}
+
+/* green ring while the field is in use. */
+.activity-field input:focus,
+.activity-field textarea:focus {
+    outline: none;
+    border-color: #23845b;
+    box-shadow: 0 0 0 3px rgba(35, 132, 91, 0.18);
+}
+
+/* the bar at the bottom of the popup with cancel and the submit button. */
+.activity-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin: 16px -22px -18px;
+    padding: 12px 22px;
+    background: #f0fdf5;
+    border-top: 1px solid #e9eaee;
+    border-radius: 0 0 16px 16px;
+}
+
+/* phone: less side padding, one column for the fields. */
+@media (max-width: 640px) {
+    .activity-modal-overlay {
+        padding: 84px 14px 16px;
+    }
+
+    .activity-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
 /* tablet: hide columns 4 and 5 so the table still fits. */
 @media (max-width: 900px) {
     .data-table th:nth-child(4),

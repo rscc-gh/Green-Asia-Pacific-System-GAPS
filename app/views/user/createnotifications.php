@@ -52,9 +52,11 @@ $announcements = mysqli_query($conn,
 
     <?php // this page's own stylesheet and script, plus the icon font ?>
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/createnotifications.css">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/admin-polish.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <script src="/RWDD2507/public/assets/js/createnotifications.js?v=<?= @filemtime(__DIR__ . '/../../../public/assets/js/createnotifications.js') ?>" defer></script>
+    <script src="/RWDD2507/public/assets/js/admin-polish.js" defer></script>
 </head>
 
 <body>

@@ -14,11 +14,11 @@
 require_once __DIR__ . '/../config/conn.php';
 
 // puts a message in the session then goes back to the page that shows it
-function backToActivities($text, $kind = 'ok')
+function backToActivities($text, $kind = 'ok', $page = 'activities')
 {
     $_SESSION['activity_msg'] = $text;
     $_SESSION['activity_msg_kind'] = $kind;
-    header('Location: /RWDD2507/public/?page=activities');
+    header('Location: /RWDD2507/public/?page=' . $page);
     exit;
 }
 
@@ -33,6 +33,12 @@ $myId = (int) ($_SESSION['user_id'] ?? 0);
 $task = $_POST['task'] ?? '';
 $activityId = (int) ($_POST['activity_id'] ?? 0);
 
+// the create popup on My Activities Created sends return_to, so its messages
+// go back to that page instead of the Activities page
+$returnPage = (($role === 'admin' || $role === 'business')
+    && ($_POST['return_to'] ?? '') === 'myactivitiescreated')
+    ? 'myactivitiescreated' : 'activities';
+
 if ($myId <= 0) {
     backToActivities('Log in first before using this page.', 'bad');
 }
@@ -43,7 +49,7 @@ try {
         case 'create':
             // the button is hidden for other roles but the form can still be sent, so check again
             if ($role !== 'admin' && $role !== 'business') {
-                backToActivities('You are not allowed to create activities.', 'bad');
+                backToActivities('You are not allowed to create activities.', 'bad', $returnPage);
             }
 
             $title = trim($_POST['title'] ?? '');
@@ -53,35 +59,40 @@ try {
             $end = $_POST['end_date'] ?? '';
 
             if ($title === '' || $content === '') {
-                backToActivities('Title and description cannot be empty.', 'bad');
+                backToActivities('Title and description cannot be empty.', 'bad', $returnPage);
             }
             if (mb_strlen($title) > 32) {
-                backToActivities('Title can only be 32 characters.', 'bad');
+                backToActivities('Title can only be 32 characters.', 'bad', $returnPage);
             }
             if (mb_strlen($content) > 255) {
-                backToActivities('Description can only be 255 characters.', 'bad');
+                backToActivities('Description can only be 255 characters.', 'bad', $returnPage);
             }
             if ($points < 0) {
-                backToActivities('Points cannot be negative.', 'bad');
+                backToActivities('Points cannot be negative.', 'bad', $returnPage);
             }
             if ($start === '' || $end === '' || $end < $start) {
-                backToActivities('Check the dates, the end date cannot be before the start.', 'bad');
+                backToActivities('Check the dates, the end date cannot be before the start.', 'bad', $returnPage);
             }
 
             // admin activities are live right away, business ones wait for a moderator
             $status = ($role === 'admin') ? 'Active' : 'Pending';
 
-            $stmt = mysqli_prepare($conn,
-                "INSERT INTO activities (user_id, title, content, points, start_date, end_date, status)
-                 VALUES (?, ?, ?, ?, ?, ?, ?)");
-            mysqli_stmt_bind_param($stmt, "ississs", $myId, $title, $content, $points, $start, $end, $status);
-            mysqli_stmt_execute($stmt);
-            mysqli_stmt_close($stmt);
+            try {
+                $stmt = mysqli_prepare($conn,
+                    "INSERT INTO activities (user_id, title, content, points, start_date, end_date, status)
+                     VALUES (?, ?, ?, ?, ?, ?, ?)");
+                mysqli_stmt_bind_param($stmt, "ississs", $myId, $title, $content, $points, $start, $end, $status);
+                mysqli_stmt_execute($stmt);
+                mysqli_stmt_close($stmt);
+            } catch (mysqli_sql_exception $e) {
+                error_log('Create activity failed: ' . $e->getMessage());
+                backToActivities('Something went wrong, try again.', 'bad', $returnPage);
+            }
 
             if ($status === 'Pending') {
-                backToActivities('Activity sent in, a moderator will check it before it goes up.');
+                backToActivities('Activity sent in, a moderator will check it before it goes up.', 'ok', $returnPage);
             }
-            backToActivities('Activity created.');
+            backToActivities('Activity created.', 'ok', $returnPage);
             break;
 
         case 'join':
