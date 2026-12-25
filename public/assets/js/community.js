@@ -237,6 +237,7 @@ if (confirmModal) {
     var confirmText = document.getElementById('confirmText');
     var confirmAction = document.getElementById('confirmAction');
     var confirmPostId = document.getElementById('confirmPostId');
+    var confirmCommentId = document.getElementById('confirmCommentId');
     var confirmSubmit = document.getElementById('confirmSubmit');
     var confirmCancel = document.getElementById('confirmCancel');
 
@@ -245,7 +246,12 @@ if (confirmModal) {
             var action = this.getAttribute('data-action');
 
             confirmAction.value = action;
-            confirmPostId.value = this.getAttribute('data-post');
+            confirmPostId.value = this.getAttribute('data-post') || '0';
+
+            if (confirmCommentId) {
+                confirmCommentId.value = this.getAttribute('data-comment') || '0';
+            }
+
             confirmTitle.textContent = this.getAttribute('data-title');
             confirmText.textContent = this.getAttribute('data-text');
             confirmSubmit.textContent = this.getAttribute('data-submit');

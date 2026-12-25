@@ -187,8 +187,8 @@ if ($userRole === 'member') {
     $totalUsers = $totalMembers + $totalBusiness + $totalMods + $totalAdmins;
     $pointsIssued = countRows($conn, "SELECT COALESCE(SUM(points), 0) FROM points_ledger");
     $activeActivities = countRows($conn, "SELECT COUNT(*) FROM activities WHERE status = 'Active'");
-    $pendingPosts = countRows($conn, "SELECT COUNT(*) FROM posts WHERE status <> 'Active'");
-    $pendingActivities = countRows($conn, "SELECT COUNT(*) FROM activities WHERE status <> 'Active'");
+    $pendingPosts = countRows($conn, "SELECT COUNT(*) FROM posts WHERE status = 'Pending'");
+    $pendingActivities = countRows($conn, "SELECT COUNT(*) FROM activities WHERE status = 'Pending'");
 
     $heroTagline = 'Together we build a greener, cleaner and more sustainable future for the Asia Pacific.';
     $heroLink = '?page=allstatistics';
@@ -217,9 +217,9 @@ if ($userRole === 'member') {
 
 } else {
 
-    $pendingPosts = countRows($conn, "SELECT COUNT(*) FROM posts WHERE status <> 'Active'");
-    $pendingActivities = countRows($conn, "SELECT COUNT(*) FROM activities WHERE status <> 'Active'");
-    $completionCount = countRows($conn, "SELECT COUNT(*) FROM activity_completion");
+    $pendingPosts = countRows($conn, "SELECT COUNT(*) FROM posts WHERE status = 'Pending'");
+    $pendingActivities = countRows($conn, "SELECT COUNT(*) FROM activities WHERE status = 'Pending'");
+    $completionCount = countRows($conn, "SELECT COUNT(*) FROM activity_completion WHERE status = 'Pending'");
     $commentCount = countRows($conn, "SELECT COUNT(*) FROM comments WHERE status = 'Active'");
 
     $heroTagline = 'Review, approve and keep our community safe and green.';
@@ -232,14 +232,14 @@ if ($userRole === 'member') {
     $stats = [
         ['Pending posts', $pendingPosts, 'fa-clock'],
         ['Pending activities', $pendingActivities, 'fa-clipboard-list'],
-        ['Activity completions', $completionCount, 'fa-circle-check'],
+        ['Pending completions', $completionCount, 'fa-circle-check'],
         ['Comments', $commentCount, 'fa-comment']
     ];
 
     $reviewQuery = "SELECT p.content, p.status, p.date_created, u.full_name, u.user_role
         FROM posts p
         JOIN users u ON p.user_id = u.user_id
-        WHERE p.status <> 'Active'
+        WHERE p.status = 'Pending'
         ORDER BY p.post_id ASC LIMIT 5";
     $reviewResult = mysqli_query($conn, $reviewQuery);
 
@@ -247,6 +247,7 @@ if ($userRole === 'member') {
         FROM activity_completion c
         JOIN users u ON c.user_id = u.user_id
         JOIN activities a ON c.activity_id = a.activity_id
+        WHERE c.status IN ('Complete', 'Pending')
         ORDER BY c.date_joined DESC LIMIT 5";
     $completionResult = mysqli_query($conn, $completionQuery);
 }
@@ -875,7 +876,7 @@ if ($userRole === 'member') {
                             <p class="dash-stat-label">Posts waiting for review</p>
                             <p class="dash-side-big"><?= $pendingPosts ?></p>
 
-                            <p class="dash-stat-label">Activities not active</p>
+                            <p class="dash-stat-label">Pending activities</p>
                             <p class="dash-side-big"><?= $pendingActivities ?></p>
 
                             <p class="dash-text">
@@ -895,7 +896,7 @@ if ($userRole === 'member') {
                             <p class="dash-stat-label">Posts waiting for review</p>
                             <p class="dash-side-big"><?= $pendingPosts ?></p>
 
-                            <p class="dash-stat-label">Activities not active</p>
+                            <p class="dash-stat-label">Pending activities</p>
                             <p class="dash-side-big"><?= $pendingActivities ?></p>
 
                             <p class="dash-stat-label">Completions to check</p>
