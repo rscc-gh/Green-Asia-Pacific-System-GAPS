@@ -1,3 +1,8 @@
+<?php
+// logged in users get the user header, guests get the visitor header
+$loggedIn = isset($_SESSION['user_id']);
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -7,16 +12,26 @@
     <title>About Us</title>
 
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/global.css">
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/visitor-header.css">
+
+    <?php if ($loggedIn): ?>
+        <link rel="stylesheet" href="/RWDD2507/public/assets/css/user-header.css">
+    <?php else: ?>
+        <link rel="stylesheet" href="/RWDD2507/public/assets/css/visitor-header.css">
+    <?php endif; ?>
+
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/footer.css">
 
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/about.css?v=2">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/about.css?v=5">
 </head>
 
 <body>
 
     <!-- Header -->
-    <?php include __DIR__ . '/../../layouts/visitor-header.php'; ?>
+    <?php if ($loggedIn): ?>
+        <?php include __DIR__ . '/../../layouts/user-header.php'; ?>
+    <?php else: ?>
+        <?php include __DIR__ . '/../../layouts/visitor-header.php'; ?>
+    <?php endif; ?>
 
     <!-- Main Body -->
     <main class="about-page">
@@ -30,7 +45,9 @@
             </p>
 
             <div class="about-hero-actions">
-                <a href="/RWDD2507/public/?page=signup" class="about-cta">Sign Up</a>
+                <?php if (!$loggedIn): ?>
+                    <a href="/RWDD2507/public/?page=signup" class="about-cta">Sign Up</a>
+                <?php endif; ?>
                 <a href="#how-it-works" class="about-cta about-cta-secondary">How it works</a>
             </div>
         </section>
@@ -131,15 +148,17 @@
             </ul>
         </section>
 
-        <section class="about-closing">
-            <h2>Start earning green points</h2>
-            <p>Create an account, pick an activity and let your actions count.</p>
+        <?php if (!$loggedIn): ?>
+            <section class="about-closing">
+                <h2>Start earning green points</h2>
+                <p>Create an account, pick an activity and let your actions count.</p>
 
-            <div class="about-closing-actions">
-                <a href="/RWDD2507/public/?page=signup" class="about-cta">Create an account</a>
-                <a href="/RWDD2507/public/?page=login" class="about-cta about-cta-clear">Log In</a>
-            </div>
-        </section>
+                <div class="about-closing-actions">
+                    <a href="/RWDD2507/public/?page=signup" class="about-cta">Create an account</a>
+                    <a href="/RWDD2507/public/?page=login" class="about-cta about-cta-clear">Log In</a>
+                </div>
+            </section>
+        <?php endif; ?>
 
     </main>
 

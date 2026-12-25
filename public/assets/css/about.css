@@ -20,20 +20,50 @@
 .about-hero {
     padding: 80px 4% 70px;
     text-align: center;
-    background-color: #e8f8ef;
-    border-bottom: 1px solid #e6ece8;
+    background-color: #0e3b25;
+    background-image:
+        radial-gradient(620px 300px at 8% 0%, #1f7d55 0%, rgba(31, 125, 85, 0) 62%),
+        linear-gradient(135deg, #0e3b25 0%, #196b48 100%);
+    background-repeat: no-repeat;
+    border-bottom: 1px solid #0e3b25;
+    color: #ffffff;
 }
 
 .about-hero h1 {
     max-width: 760px;
     margin: 0 auto 18px;
+    color: #ffffff;
 }
 
 .about-hero-text {
     max-width: 660px;
     margin: 0 auto 28px;
     font-size: 17px;
-    color: #4b5563;
+    color: #d1fae5;
+}
+
+.about-hero .about-cta {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #0e3b25;
+}
+
+.about-hero .about-cta:hover {
+    background-color: #e8f8ef;
+    border-color: #e8f8ef;
+    color: #0e3b25;
+}
+
+.about-hero .about-cta-secondary {
+    background-color: transparent;
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+.about-hero .about-cta-secondary:hover {
+    background-color: #196b48;
+    border-color: #ffffff;
+    color: #ffffff;
 }
 
 .about-hero-actions {
@@ -196,6 +226,10 @@
     padding: 60px 4%;
     text-align: center;
     background-color: #0e3b25;
+    background-image:
+        radial-gradient(620px 300px at 8% 0%, #1f7d55 0%, rgba(31, 125, 85, 0) 62%),
+        linear-gradient(135deg, #0e3b25 0%, #196b48 100%);
+    background-repeat: no-repeat;
 }
 
 .about-closing h2 {
