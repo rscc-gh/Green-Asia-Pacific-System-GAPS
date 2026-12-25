@@ -144,31 +144,51 @@ $totalClaims = (int) mysqli_fetch_row(mysqli_query($conn,
 $totalStock = (int) mysqli_fetch_row(mysqli_query($conn,
     "SELECT COALESCE(SUM(quantity), 0) FROM rewards WHERE status = 'Active'"))[0];
 
-// the chart always shows the last six months instead of following the
-// filter, because "last 7 days" would usually draw a single bar
-$monthRows = mysqli_query($conn,
+// builds six chart points from rows with ym and total. months with no rows
+// get 0, so every chart always has six bars. the charts always show the last
+// six months instead of following the filter, because "last 7 days" would
+// usually draw a single bar
+function buildSixMonthChart($rows) {
+    // puts the counts in a lookup like ['2026-11' => 4] so a month is easy to find
+    $countsByMonth = [];
+    while ($row = mysqli_fetch_assoc($rows)) {
+        $countsByMonth[$row['ym']] = (int) $row['total'];
+    }
+    mysqli_free_result($rows);
+
+    $chart = [];
+    for ($i = 5; $i >= 0; $i--) {
+        $stamp = strtotime("first day of -{$i} month");
+        $chart[] = [
+            'label' => date('M', $stamp),
+            'value' => $countsByMonth[date('Y-m', $stamp)] ?? 0,
+        ];
+    }
+
+    return $chart;
+}
+
+// posts per month, from the date each post was created
+$chartData = buildSixMonthChart(mysqli_query($conn,
     "SELECT DATE_FORMAT(date_created, '%Y-%m') AS ym, COUNT(*) AS total
      FROM posts
      WHERE date_created >= DATE_FORMAT(NOW() - INTERVAL 5 MONTH, '%Y-%m-01')
-     GROUP BY ym");
+     GROUP BY ym"));
 
-// puts the counts in a lookup like ['2026-11' => 4] so a month is easy to find
-$countsByMonth = [];
-while ($row = mysqli_fetch_assoc($monthRows)) {
-    $countsByMonth[$row['ym']] = (int) $row['total'];
-}
-mysqli_free_result($monthRows);
+// activities per month, from the date each activity starts
+$activityChartData = buildSixMonthChart(mysqli_query($conn,
+    "SELECT DATE_FORMAT(start_date, '%Y-%m') AS ym, COUNT(*) AS total
+     FROM activities
+     WHERE start_date >= DATE_FORMAT(NOW() - INTERVAL 5 MONTH, '%Y-%m-01')
+     GROUP BY ym"));
 
-// always makes six points, even empty months, so the chart never looks like
-// it lost bars
-$chartData = [];
-for ($i = 5; $i >= 0; $i--) {
-    $stamp = strtotime("first day of -{$i} month");
-    $chartData[] = [
-        'label' => date('M', $stamp),
-        'value' => $countsByMonth[date('Y-m', $stamp)] ?? 0,
-    ];
-}
+// reward claims per month, from the date the claim was written
+$rewardChartData = buildSixMonthChart(mysqli_query($conn,
+    "SELECT DATE_FORMAT(l.date_created, '%Y-%m') AS ym, COUNT(*) AS total
+     FROM claimed_rewards cr
+     JOIN points_ledger l ON l.ledger_id = cr.ledger_id
+     WHERE l.date_created >= DATE_FORMAT(NOW() - INTERVAL 5 MONTH, '%Y-%m-01')
+     GROUP BY ym"));
 
 // the table rows, newest first. the comment count is a small sub query per
 // post, so the main query does not repeat rows the way a join would
@@ -200,10 +220,18 @@ $rewards = mysqli_query($conn,
 
 // the numbers the script prints into the cards
 $statCards = [
-    'totalPosts'     => $totalPosts,
-    'totalComments'  => $totalComments,
-    'reportedPosts'  => $reportedPosts,
-    'userComments'   => $userComments,
+    'totalPosts'        => $totalPosts,
+    'totalComments'     => $totalComments,
+    'reportedPosts'     => $reportedPosts,
+    'userComments'      => $userComments,
+    'totalActivities'   => $totalActivities,
+    'activeActivities'  => $activeActivities,
+    'pendingActivities' => $pendingActivities,
+    'totalCompletions'  => $totalCompletions,
+    'totalRewards'      => $totalRewards,
+    'activeRewards'     => $activeRewards,
+    'totalClaims'       => $totalClaims,
+    'totalStock'        => $totalStock,
 ];
 ?>
 
@@ -216,8 +244,8 @@ $statCards = [
     <title>All Statistics</title>
 
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/global.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/global.css') ?>">
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/user-header.css">
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/footer.css">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/user-header.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/user-header.css') ?>">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/footer.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/footer.css') ?>">
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/sidebar.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/sidebar.css') ?>">
 
     <script src="/RWDD2507/public/assets/js/sidebar.js" defer></script>
@@ -226,7 +254,7 @@ $statCards = [
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/admin-polish.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/admin-polish.css') ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-    <script src="/RWDD2507/public/assets/js/allstatistics.js" defer></script>
+    <script src="/RWDD2507/public/assets/js/allstatistics.js?v=<?= @filemtime(__DIR__ . '/../../../public/assets/js/allstatistics.js') ?>" defer></script>
     <script src="/RWDD2507/public/assets/js/admin-polish.js?v=<?= @filemtime(__DIR__ . '/../../../public/assets/js/admin-polish.js') ?>" defer></script>
 </head>
 
@@ -384,24 +412,30 @@ $statCards = [
 
                 <article class="stat-card">
                     <p class="stat-label">Total Activities</p>
-                    <p class="stat-value"><?= $totalActivities ?></p>
+                    <p class="stat-value" id="totalActivities">&mdash;</p>
                 </article>
 
                 <article class="stat-card">
                     <p class="stat-label">Active Activities</p>
-                    <p class="stat-value"><?= $activeActivities ?></p>
+                    <p class="stat-value" id="activeActivities">&mdash;</p>
                 </article>
 
                 <article class="stat-card">
                     <p class="stat-label">Pending Activities</p>
-                    <p class="stat-value"><?= $pendingActivities ?></p>
+                    <p class="stat-value" id="pendingActivities">&mdash;</p>
                 </article>
 
                 <article class="stat-card">
                     <p class="stat-label">Activity Completions</p>
-                    <p class="stat-value"><?= $totalCompletions ?></p>
+                    <p class="stat-value" id="totalCompletions">&mdash;</p>
                 </article>
 
+            </section>
+
+
+            <section class="chart-card">
+                <div class="chart" id="activityChart"></div>
+                <p class="chart-caption">Activities per month (last 6 months)</p>
             </section>
 
 
@@ -453,24 +487,30 @@ $statCards = [
 
                 <article class="stat-card">
                     <p class="stat-label">Total Rewards</p>
-                    <p class="stat-value"><?= $totalRewards ?></p>
+                    <p class="stat-value" id="totalRewards">&mdash;</p>
                 </article>
 
                 <article class="stat-card">
                     <p class="stat-label">Active Rewards</p>
-                    <p class="stat-value"><?= $activeRewards ?></p>
+                    <p class="stat-value" id="activeRewards">&mdash;</p>
                 </article>
 
                 <article class="stat-card">
                     <p class="stat-label">Rewards Claimed</p>
-                    <p class="stat-value"><?= $totalClaims ?></p>
+                    <p class="stat-value" id="totalClaims">&mdash;</p>
                 </article>
 
                 <article class="stat-card">
                     <p class="stat-label">Reward Stock Left</p>
-                    <p class="stat-value"><?= $totalStock ?></p>
+                    <p class="stat-value" id="totalStock">&mdash;</p>
                 </article>
 
+            </section>
+
+
+            <section class="chart-card">
+                <div class="chart" id="rewardChart"></div>
+                <p class="chart-caption">Reward claims per month (last 6 months)</p>
             </section>
 
 
@@ -528,7 +568,11 @@ $statCards = [
     <?php // a .js file cannot run php, so the numbers are printed once here and the script reads them from window.gapsStats and window.gapsChart ?>
     <script>
         window.gapsStats = <?= json_encode($statCards) ?>;
-        window.gapsChart = <?= json_encode($chartData) ?>;
+        window.gapsCharts = <?= json_encode([
+            'posts'      => $chartData,
+            'activities' => $activityChartData,
+            'rewards'    => $rewardChartData,
+        ]) ?>;
     </script>
 
 </body>

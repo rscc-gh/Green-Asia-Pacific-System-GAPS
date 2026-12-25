@@ -99,8 +99,8 @@ $tabLinks = [
     <title>Pending Posts</title>
 
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/global.css">
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/user-header.css">
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/footer.css">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/user-header.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/user-header.css') ?>">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/footer.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/footer.css') ?>">
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/sidebar.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/sidebar.css') ?>">
 
     <script src="/RWDD2507/public/assets/js/sidebar.js" defer></script>

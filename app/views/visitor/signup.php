@@ -26,8 +26,8 @@ $keep = function (string $key) use ($prev): string {
     <title>Sign Up</title>
 
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/global.css">
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/visitor-header.css">
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/footer.css">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/visitor-header.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/visitor-header.css') ?>">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/footer.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/footer.css') ?>">
 
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/signup.css">
 </head>

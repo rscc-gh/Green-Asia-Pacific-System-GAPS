@@ -15,14 +15,14 @@ $loggedIn = isset($_SESSION['user_id']);
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/global.css">
 
     <?php if ($loggedIn): ?>
-        <link rel="stylesheet" href="/RWDD2507/public/assets/css/user-header.css">
+        <link rel="stylesheet" href="/RWDD2507/public/assets/css/user-header.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/user-header.css') ?>">
         <link rel="stylesheet" href="/RWDD2507/public/assets/css/sidebar.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/sidebar.css') ?>">
         <script src="/RWDD2507/public/assets/js/sidebar.js" defer></script>
     <?php else: ?>
-        <link rel="stylesheet" href="/RWDD2507/public/assets/css/visitor-header.css">
+        <link rel="stylesheet" href="/RWDD2507/public/assets/css/visitor-header.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/visitor-header.css') ?>">
     <?php endif; ?>
 
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/footer.css">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/footer.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/footer.css') ?>">
 
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/contact.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
