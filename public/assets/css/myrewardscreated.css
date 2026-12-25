@@ -69,6 +69,18 @@
     border-color: #196b48;
 }
 
+/* the red button, used for the confirm delete in the delete popup. */
+.btn-danger {
+    color: #fff;
+    background: #b91c1c;
+    border-color: #b91c1c;
+}
+
+.btn-danger:hover {
+    background: #991b1b;
+    border-color: #991b1b;
+}
+
 /* the quiet version: white with a grey edge. */
 .btn-ghost {
     color: #4b5563;
@@ -606,6 +618,25 @@
     background: #f0fdf5;
     border-top: 1px solid #e9eaee;
     border-radius: 0 0 16px 16px;
+}
+
+/* ---------------- delete reward popup ---------------- */
+
+/* a smaller card than the create popup, it only asks yes or no. */
+.delete-modal {
+    max-width: 420px;
+}
+
+.delete-text {
+    margin: 4px 22px 8px;
+    font-size: 14px;
+    color: #0f172a;
+}
+
+.delete-hint {
+    margin: 0 22px 10px;
+    font-size: 12.5px;
+    color: #6b7280;
 }
 
 /* phone: less side padding, one column for the fields. */
