@@ -58,8 +58,8 @@ $result = mysqli_stmt_get_result($stmt);
 
     <?php // the shared admin polish, loaded for admins only so business pages stay the same ?>
     <?php if (($_SESSION['user_role'] ?? '') === 'admin'): ?>
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/admin-polish.css">
-    <script src="/RWDD2507/public/assets/js/admin-polish.js" defer></script>
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/admin-polish.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/admin-polish.css') ?>">
+    <script src="/RWDD2507/public/assets/js/admin-polish.js?v=<?= @filemtime(__DIR__ . '/../../../public/assets/js/admin-polish.js') ?>" defer></script>
     <?php endif; ?>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -117,7 +117,6 @@ $result = mysqli_stmt_get_result($stmt);
                     <option value="">All statuses</option>
                     <option value="Active">Active</option>
                     <option value="Inactive">Inactive</option>
-                    <option value="Expired">Expired</option>
                     <option value="Pending">Pending</option>
                 </select>
 
@@ -157,15 +156,15 @@ $result = mysqli_stmt_get_result($stmt);
                             <?php // one row per reward. data-status is what the script filters on ?>
                             <?php while ($row = mysqli_fetch_assoc($result)): ?>
                                 <?php
-                                // an active reward past its expiry date shows as Expired,
-                                // so it matches the dropdown and the rewards page
+                                // an active reward past its expiry date shows as Inactive,
+                                // so this page only uses Active, Inactive and Pending
                                 $statusWord = $row['status'];
                                 $expired = $row['expiry_date'] !== null
                                     && $row['expiry_date'] !== ''
                                     && strtotime($row['expiry_date']) < strtotime(date('Y-m-d'));
 
                                 if ($statusWord === 'Active' && $expired) {
-                                    $statusWord = 'Expired';
+                                    $statusWord = 'Inactive';
                                 }
                                 ?>
                                 <tr class="data-row" data-status="<?= htmlspecialchars($statusWord) ?>">
