@@ -66,11 +66,11 @@ $editOld = $formMode === 'update' ? $formOld : [];
 
     <?php // this page's own stylesheet and script, plus the icon font ?>
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/manageaccounts.css">
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/admin-polish.css">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/admin-polish.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/admin-polish.css') ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <script src="/RWDD2507/public/assets/js/manageaccounts.js?v=<?= @filemtime(__DIR__ . '/../../../public/assets/js/manageaccounts.js') ?>" defer></script>
-    <script src="/RWDD2507/public/assets/js/admin-polish.js" defer></script>
+    <script src="/RWDD2507/public/assets/js/admin-polish.js?v=<?= @filemtime(__DIR__ . '/../../../public/assets/js/admin-polish.js') ?>" defer></script>
 </head>
 
 <body>

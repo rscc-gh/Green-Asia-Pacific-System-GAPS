@@ -64,7 +64,7 @@ $sentOn = date('d M Y, g:i A', strtotime($announcement['date_sent']));
     <script src="/RWDD2507/public/assets/js/sidebar.js" defer></script>
 
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/createnotifications.css">
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/admin-polish.css">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/admin-polish.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/admin-polish.css') ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 

@@ -61,8 +61,8 @@ $result = mysqli_stmt_get_result($stmt);
 
     <?php // the shared admin polish, loaded for admins only so business pages stay the same ?>
     <?php if (($_SESSION['user_role'] ?? '') === 'admin'): ?>
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/admin-polish.css">
-    <script src="/RWDD2507/public/assets/js/admin-polish.js" defer></script>
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/admin-polish.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/admin-polish.css') ?>">
+    <script src="/RWDD2507/public/assets/js/admin-polish.js?v=<?= @filemtime(__DIR__ . '/../../../public/assets/js/admin-polish.js') ?>" defer></script>
     <?php endif; ?>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
