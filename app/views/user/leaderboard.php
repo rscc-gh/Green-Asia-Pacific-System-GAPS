@@ -17,7 +17,9 @@ $rankedQuery = "
         u.full_name,
         COALESCE(p.total_points, 0) AS total_points,
         ROW_NUMBER() OVER (
-            ORDER BY COALESCE(p.total_points, 0) DESC
+            ORDER BY
+            COALESCE(p.total_points, 0) DESC,
+            u.full_name ASC
         ) AS user_rank
     FROM users u
     LEFT JOIN (
