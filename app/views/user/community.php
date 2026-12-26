@@ -81,9 +81,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
 
                 if (move_uploaded_file($upload['tmp_name'], $folder . $fileName)) {
-                    $insert = mysqli_prepare($conn,
+                    $insert = mysqli_prepare(
+                        $conn,
                         "INSERT INTO posts (user_id, image_path, content, date_created, status)
-                         VALUES (?, ?, ?, NOW(), 'Pending')");
+                         VALUES (?, ?, ?, NOW(), 'Pending')"
+                    );
                     mysqli_stmt_bind_param($insert, "iss", $userId, $fileName, $content);
 
                     if (mysqli_stmt_execute($insert)) {
@@ -109,9 +111,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$canPost) {
             $error = 'Only members and business partners can flag posts and comments.';
         } elseif ($commentId > 0) {
-            $flag = mysqli_prepare($conn,
+            $flag = mysqli_prepare(
+                $conn,
                 "UPDATE comments SET status = 'Flagged'
-                 WHERE comment_id = ? AND status = 'Active' AND user_id <> ?");
+                 WHERE comment_id = ? AND status = 'Active' AND user_id <> ?"
+            );
             mysqli_stmt_bind_param($flag, "ii", $commentId, $userId);
             mysqli_stmt_execute($flag);
             $changed = mysqli_stmt_affected_rows($flag);
@@ -124,9 +128,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 exit;
             }
         } else {
-            $flag = mysqli_prepare($conn,
+            $flag = mysqli_prepare(
+                $conn,
                 "UPDATE posts SET status = 'Flagged'
-                 WHERE post_id = ? AND status = 'Active' AND user_id <> ?");
+                 WHERE post_id = ? AND status = 'Active' AND user_id <> ?"
+            );
             mysqli_stmt_bind_param($flag, "ii", $postId, $userId);
             mysqli_stmt_execute($flag);
             $changed = mysqli_stmt_affected_rows($flag);
@@ -149,9 +155,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($userRole !== 'admin' && $userRole !== 'moderator') {
             $error = 'Only admins and moderators can remove posts and comments.';
         } elseif ($commentId > 0) {
-            $remove = mysqli_prepare($conn,
+            $remove = mysqli_prepare(
+                $conn,
                 "UPDATE comments SET status = 'Inactive'
-                 WHERE comment_id = ? AND status IN ('Active', 'Flagged')");
+                 WHERE comment_id = ? AND status IN ('Active', 'Flagged')"
+            );
             mysqli_stmt_bind_param($remove, "i", $commentId);
             mysqli_stmt_execute($remove);
             $changed = mysqli_stmt_affected_rows($remove);
@@ -164,9 +172,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 exit;
             }
         } else {
-            $remove = mysqli_prepare($conn,
+            $remove = mysqli_prepare(
+                $conn,
                 "UPDATE posts SET status = 'Inactive'
-                 WHERE post_id = ? AND status IN ('Active', 'Flagged')");
+                 WHERE post_id = ? AND status IN ('Active', 'Flagged')"
+            );
             mysqli_stmt_bind_param($remove, "i", $postId);
             mysqli_stmt_execute($remove);
             $changed = mysqli_stmt_affected_rows($remove);
@@ -199,9 +209,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } elseif ($postRow['status'] !== 'Active') {
                 $error = 'You can comment once a moderator approves the post.';
             } else {
-                $insert = mysqli_prepare($conn,
+                $insert = mysqli_prepare(
+                    $conn,
                     "INSERT INTO comments (user_id, post_id, content, date_created, status)
-                     VALUES (?, ?, ?, NOW(), 'Active')");
+                     VALUES (?, ?, ?, NOW(), 'Active')"
+                );
                 mysqli_stmt_bind_param($insert, "iis", $userId, $postId, $content);
 
                 if (mysqli_stmt_execute($insert)) {
@@ -310,34 +322,34 @@ $roleNames = [
 
                     <!-- New Post -->
                     <?php if ($canPost): ?>
-                    <form class="post-form" method="POST"
-                        action="/RWDD2507/public/?page=community"
-                        enctype="multipart/form-data">
+                        <form class="post-form" method="POST"
+                            action="/RWDD2507/public/?page=community"
+                            enctype="multipart/form-data">
 
-                        <input type="hidden" name="action" value="post">
+                            <input type="hidden" name="action" value="post">
 
-                        <h3>Share something</h3>
+                            <h3>Share something</h3>
 
-                        <p class="post-form-hint">
-                            Your post goes to a moderator first. It shows here for everyone once it is approved.
-                        </p>
+                            <p class="post-form-hint">
+                                Your post goes to a moderator first. It shows here for everyone once it is approved.
+                            </p>
 
-                        <label class="post-form-label" for="post_image">Photo (JPEG or PNG, up to 2MB)</label>
-                        <input type="file" name="post_image" id="post_image" accept="image/jpeg,image/png" required>
+                            <label class="post-form-label" for="post_image">Photo (JPEG or PNG, up to 2MB)</label>
+                            <input type="file" name="post_image" id="post_image" accept="image/jpeg,image/png" required>
 
-                        <label class="post-form-label" for="content">Caption</label>
-                        <textarea name="content" id="content" rows="3" maxlength="255"
-                            placeholder="Say something..."></textarea>
+                            <label class="post-form-label" for="content">Caption</label>
+                            <textarea name="content" id="content" rows="3" maxlength="255"
+                                placeholder="Say something..."></textarea>
 
-                        <p class="char-count" id="captionCount">0 / 255</p>
+                            <p class="char-count" id="captionCount">0 / 255</p>
 
-                        <button type="submit" class="post-form-button">Post</button>
+                            <button type="submit" class="post-form-button">Post</button>
 
-                    </form>
+                        </form>
                     <?php else: ?>
-                    <p class="post-form-hint">
-                        Only members and business partners can post.
-                    </p>
+                        <p class="post-form-hint">
+                            Only members and business partners can post.
+                        </p>
                     <?php endif; ?>
 
                     <!-- Sort and Search -->
@@ -384,16 +396,36 @@ $roleNames = [
                                 $imageFile = __DIR__ . '/../../../public/uploads/posts/' . $post['image_path'];
                                 ?>
 
-                                <div class="post-card<?= $isHiddenPost ? ' post-extra' : '' ?>" id="post-<?= $postId ?>"<?= $isHiddenPost ? ' hidden' : '' ?>>
+                                <div class="post-card<?= $isHiddenPost ? ' post-extra' : '' ?>" id="post-<?= $postId ?>" <?= $isHiddenPost ? ' hidden' : '' ?>>
 
                                     <div class="post-head">
 
-                                        <div class="post-avatar">
-                                            <?= htmlspecialchars(strtoupper(substr($post['full_name'], 0, 1))) ?>
-                                        </div>
+                                        <form method="POST"
+                                            action="/RWDD2507/public/?page=profile"
+                                            class="profile-link-form">
+
+                                            <input type="hidden" name="user_id"
+                                                value="<?= (int)$post['user_id'] ?>">
+
+                                            <button type="submit" class="profile-avatar-button">
+                                                <div class="post-avatar">
+                                                    <?= htmlspecialchars(strtoupper(substr($post['full_name'], 0, 1))) ?>
+                                                </div>
+                                            </button>
+                                        </form>
 
                                         <div class="post-identity">
-                                            <p class="post-author"><?= htmlspecialchars($post['full_name']) ?></p>
+                                            <form method="POST"
+                                                action="/RWDD2507/public/?page=profile"
+                                                class="profile-link-form">
+
+                                                <input type="hidden" name="user_id"
+                                                    value="<?= (int)$post['user_id'] ?>">
+
+                                                <button type="submit" class="profile-name-button">
+                                                    <?= htmlspecialchars($post['full_name']) ?>
+                                                </button>
+                                            </form>
                                             <p class="post-meta">
                                                 <?= htmlspecialchars($roleNames[$post['user_role']] ?? 'Member') ?>
                                                 &middot;
@@ -480,8 +512,18 @@ $roleNames = [
                                                     $commentIndex = $commentIndex + 1;
                                                     $isExtra = $commentIndex > 5;
                                                     ?>
-                                                    <div class="comment<?= $isExtra ? ' comment-extra' : '' ?>" id="comment-<?= (int) $comment['comment_id'] ?>"<?= $isExtra ? ' hidden' : '' ?>>
-                                                        <strong><?= htmlspecialchars($comment['full_name']) ?></strong>
+                                                    <div class="comment<?= $isExtra ? ' comment-extra' : '' ?>" id="comment-<?= (int) $comment['comment_id'] ?>" <?= $isExtra ? ' hidden' : '' ?>>
+                                                        <form method="POST"
+                                                            action="/RWDD2507/public/?page=profile"
+                                                            class="profile-link-form">
+
+                                                            <input type="hidden" name="user_id"
+                                                                value="<?= (int)$comment['user_id'] ?>">
+
+                                                            <button type="submit" class="comment-profile-button">
+                                                                <?= htmlspecialchars($comment['full_name']) ?>
+                                                            </button>
+                                                        </form>
                                                         <span class="comment-text"><?= htmlspecialchars($comment['content']) ?></span>
                                                         <span class="comment-date"><?= date('d M Y, H:i', strtotime($comment['date_created'])) ?></span>
 
@@ -532,24 +574,24 @@ $roleNames = [
                                         <?php endif; ?>
 
                                         <?php if ($post['status'] === 'Active' || $post['status'] === 'Flagged'): ?>
-                                        <form class="comment-form" method="POST"
-                                            action="/RWDD2507/public/?page=community&amp;sort=<?= $sort ?>">
+                                            <form class="comment-form" method="POST"
+                                                action="/RWDD2507/public/?page=community&amp;sort=<?= $sort ?>">
 
-                                            <input type="hidden" name="action" value="comment">
-                                            <input type="hidden" name="post_id" value="<?= $postId ?>">
+                                                <input type="hidden" name="action" value="comment">
+                                                <input type="hidden" name="post_id" value="<?= $postId ?>">
 
-                                            <input type="text" name="comment" maxlength="255"
-                                                placeholder="Write a comment" required>
+                                                <input type="text" name="comment" maxlength="255"
+                                                    placeholder="Write a comment" required>
 
-                                            <span class="char-count">0 / 255</span>
+                                                <span class="char-count">0 / 255</span>
 
-                                            <button type="submit">Send</button>
+                                                <button type="submit">Send</button>
 
-                                        </form>
+                                            </form>
                                         <?php else: ?>
-                                        <p class="comment-empty">
-                                            Comments open once a moderator approves this post.
-                                        </p>
+                                            <p class="comment-empty">
+                                                Comments open once a moderator approves this post.
+                                            </p>
                                         <?php endif; ?>
 
                                     </div>

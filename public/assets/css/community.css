@@ -803,6 +803,34 @@
     margin-bottom: 0;
 }
 
+.profile-link-form {
+    display: inline;
+    margin: 0;
+}
+
+.profile-link-form button {
+    border: none;
+    background: none;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+.profile-avatar-button {
+    display: block;
+}
+
+.profile-name-button,
+.comment-profile-button {
+    color: inherit;
+    font-weight: inherit;
+}
+
+.profile-name-button:hover,
+.comment-profile-button:hover {
+    text-decoration: underline;
+}
+
 /* Phones */
 @media screen and (max-width: 768px) {
     .community-page {
