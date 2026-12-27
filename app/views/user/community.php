@@ -527,6 +527,10 @@ $roleNames = [
                                                         <span class="comment-text"><?= htmlspecialchars($comment['content']) ?></span>
                                                         <span class="comment-date"><?= date('d M Y, H:i', strtotime($comment['date_created'])) ?></span>
 
+                                                        <?php if ($comment['status'] === 'Flagged'): ?>
+                                                            <span class="post-status post-status-flag post-status-sm">Flagged</span>
+                                                        <?php endif; ?>
+
                                                         <?php if ($userRole === 'admin' || $userRole === 'moderator'): ?>
 
                                                             <div class="post-menu comment-menu">
