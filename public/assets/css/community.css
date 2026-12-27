@@ -255,6 +255,12 @@
     color: #b91c1c;
 }
 
+.post-status-sm {
+    margin-left: 6px;
+    padding: 2px 8px;
+    font-size: 11px;
+}
+
 .post-text {
     margin: 0 0 12px;
     color: #374151;
@@ -820,10 +826,15 @@
     display: block;
 }
 
-.profile-name-button,
-.comment-profile-button {
+.profile-name-button {
     color: inherit;
     font-weight: inherit;
+}
+
+.comment .comment-profile-button {
+    font-weight: 700;
+    color: #1b6b49;
+    margin-right: 6px;
 }
 
 .profile-name-button:hover,

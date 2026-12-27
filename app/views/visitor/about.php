@@ -22,6 +22,10 @@ $loggedIn = isset($_SESSION['user_id']);
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/footer.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/footer.css') ?>">
 
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/about.css?v=5">
+    <?php if ($loggedIn): ?>
+        <link rel="stylesheet" href="/RWDD2507/public/assets/css/sidebar.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/sidebar.css') ?>">
+        <script src="/RWDD2507/public/assets/js/sidebar.js" defer></script>
+    <?php endif; ?>
 </head>
 
 <body>
@@ -34,6 +38,11 @@ $loggedIn = isset($_SESSION['user_id']);
     <?php endif; ?>
 
     <!-- Main Body -->
+    <?php if ($loggedIn): ?>
+        <div class="main-layout">
+            <?php include __DIR__ . '/../../layouts/sidebar.php'; ?>
+    <?php endif; ?>
+
     <main class="about-page">
 
         <section class="about-hero">
@@ -161,6 +170,10 @@ $loggedIn = isset($_SESSION['user_id']);
         <?php endif; ?>
 
     </main>
+
+    <?php if ($loggedIn): ?>
+        </div>
+    <?php endif; ?>
 
     <!-- Footer -->
     <?php include __DIR__ . '/../../layouts/footer.php'; ?>
