@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 18, 2026 at 08:10 AM
+-- Generation Time: Dec 27, 2026 at 03:39 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -48,9 +48,9 @@ INSERT INTO `activities` (`activity_id`, `user_id`, `title`, `content`, `points`
 (3, 1, 'Clean Up Bingo 3', 'Clean up APU campus and try to complete a bingo list at the same time', 200, '2020-03-01 00:00:00', '2020-03-01 00:00:00', 'Inactive'),
 (4, 1, 'Clean Up Bingo 4', 'Clean up APU campus and try to complete a bingo list at the same time', 250, '1984-12-25 00:00:00', '1984-12-25 00:00:00', 'Inactive'),
 (5, 1, 'Recyclathon', 'Recycle 10 times', 15, '2026-11-26 11:13:11', '2027-01-10 00:00:00', 'Active'),
-(6, 1, 'Beach Cleanup', 'Join the beach cleanup on 18/12/2026 to 20/12/2026 at AAA Beach from 8am to 12pm', 30, '2026-11-26 11:57:54', '2026-12-20 00:00:00', 'Active'),
+(6, 1, 'Beach Cleanup', 'Join the beach cleanup on 18/12/2026 to 20/12/2026 at AAA Beach from 8am to 12pm', 30, '2026-11-26 11:57:54', '2026-12-20 00:00:00', 'Inactive'),
 (7, 3, 'Green Workshop', 'Join our sustainability workshop on 3 Jan from 10am to 12:30am', 10, '2027-01-03 10:00:00', '2027-01-03 12:30:00', 'Active'),
-(8, 1, 'My Farm!', 'Plant your own vegetables', 10, '2026-11-26 11:57:54', '2026-12-20 00:00:00', 'Active'),
+(8, 1, 'My Farm!', 'Plant your own vegetables', 10, '2026-11-26 11:57:54', '2026-12-20 00:00:00', 'Inactive'),
 (9, 5, 'Sustainable Swap!', 'Swap reusable items with friends on 10th Jan at APU Campus', 30, '2027-01-10 00:00:00', '2027-01-10 00:00:00', 'Active'),
 (10, 7, 'Eco Friendly Exhibition', 'Come bring your creative arts with a sustainable theme to APU on 29th Dec', 5, '2026-12-29 00:00:00', '2026-12-29 00:00:00', 'Active'),
 (11, 7, 'APU Cleanup', 'Clean up APU from 4 Jan to 5 Jan', 20, '2027-01-04 00:00:00', '2027-01-05 00:00:00', 'Active'),
@@ -82,10 +82,12 @@ INSERT INTO `activity_completion` (`user_id`, `activity_id`, `content`, `image_p
 (4, 3, '', 'b', '2020-03-01 00:00:00', '2020-03-01 00:00:00', 'Complete'),
 (4, 4, '', 'c', '1984-12-25 00:00:00', '1984-12-25 00:00:00', 'Complete'),
 (4, 5, 'abcdefg', 'assets/uploads/activity_proofs/12a4558fe9e8cd192e46ed241f8fd59e.png', '2026-12-17 15:43:38', '2026-12-17 15:44:12', 'Pending'),
-(4, 7, '', 'join-4-7', '2026-12-17 15:43:44', NULL, 'Joined'),
+(4, 7, 'Hello', 'uploads/activity_completions/b1797ea72baa83b402db49ab54a9cbda.png', '2026-12-17 15:43:44', '2026-12-27 16:38:20', 'Pending'),
+(4, 10, '', 'join-4-10', '2026-12-27 16:36:31', NULL, 'Joined'),
 (8, 1, '', 'f', '2001-09-11 00:00:00', '2001-09-11 00:00:00', 'Complete'),
 (8, 2, '', 'd', '2007-01-01 00:00:00', '2007-01-01 00:00:00', 'Complete'),
 (8, 3, '', 'e', '2020-03-01 00:00:00', '2020-03-01 00:00:00', 'Complete'),
+(8, 11, '', 'join-8-11', '2026-12-25 18:26:31', NULL, 'Joined'),
 (12, 3, '', 'g', '2020-03-01 00:00:00', '2020-03-01 00:00:00', 'Complete');
 
 -- --------------------------------------------------------
@@ -139,11 +141,12 @@ CREATE TABLE `claimed_rewards` (
 --
 
 INSERT INTO `claimed_rewards` (`ledger_id`, `redeem_code`, `status`, `used_date`) VALUES
-(9, 'YGJTJZS8', 'Used', '2026-12-17'),
-(10, 'ZVKXS09F', 'Active', NULL),
 (11, '78VFHUYM', 'Active', NULL),
 (12, 'ZJG905ZT', 'Used', '2026-12-18'),
-(13, 'KRBGCHZ9', 'Active', NULL);
+(13, 'KRBGCHZ9', 'Active', NULL),
+(14, 'TFPF1UEQ', 'Used', '2026-12-27'),
+(15, 'S58QN410', 'Active', NULL),
+(16, '825NOY7W', 'Active', NULL);
 
 -- --------------------------------------------------------
 
@@ -176,7 +179,8 @@ INSERT INTO `comments` (`comment_id`, `user_id`, `post_id`, `content`, `date_cre
 (9, 4, 1, 'The whole crowd goes so loud', '2026-11-26 18:08:48', 'Active'),
 (10, 4, 3, 'He opens his mouth but the words wont come out', '2026-11-26 18:08:48', 'Active'),
 (11, 4, 7, 'He\'s chokin, how, everybody\'s jokin now', '2026-11-26 18:08:48', 'Active'),
-(12, 4, 6, 'The clock\'s run out. Time\'s up. Over blaow.', '2026-11-26 18:08:48', 'Active');
+(12, 4, 6, 'The clock\'s run out. Time\'s up. Over blaow.', '2026-11-26 18:08:48', 'Active'),
+(13, 4, 6, 'Hello', '2026-12-27 16:37:18', 'Active');
 
 -- --------------------------------------------------------
 
@@ -196,8 +200,11 @@ CREATE TABLE `login_streak` (
 --
 
 INSERT INTO `login_streak` (`user_id`, `current_streak`, `longest_streak`, `last_login`) VALUES
-(3, 2, 2, '2026-12-18'),
-(8, 1, 1, '2026-12-18');
+(1, 1, 1, '2026-12-21'),
+(3, 1, 2, '2026-12-27'),
+(4, 3, 3, '2026-12-27'),
+(8, 1, 1, '2026-12-27'),
+(12, 1, 1, '2026-12-25');
 
 -- --------------------------------------------------------
 
@@ -219,6 +226,7 @@ INSERT INTO `member_badges` (`user_id`, `badge_id`, `date_earned`) VALUES
 (4, 1, '2026-12-02'),
 (4, 2, '2026-12-02'),
 (4, 5, '2026-12-02'),
+(4, 9, '2026-12-19'),
 (4, 11, '2026-12-02'),
 (4, 12, '2026-12-02');
 
@@ -284,11 +292,12 @@ INSERT INTO `points_ledger` (`ledger_id`, `user_id`, `activity_id`, `reward_id`,
 (6, 8, 2, NULL, 100, '2007-01-01 00:00:00'),
 (7, 8, 3, NULL, 200, '2020-03-01 00:00:00'),
 (8, 12, 3, NULL, 200, '2020-03-01 00:00:00'),
-(9, 4, NULL, 1, -100, '2026-12-17 15:42:18'),
-(10, 4, NULL, 8, -500, '2026-12-17 15:42:23'),
 (11, 8, NULL, 6, -150, '2026-12-18 15:05:21'),
 (12, 8, NULL, 1, -100, '2026-12-18 15:08:37'),
-(13, 8, NULL, 1, -100, '2026-12-18 15:08:40');
+(13, 8, NULL, 1, -100, '2026-12-18 15:08:40'),
+(14, 4, NULL, 1, -100, '2026-12-27 16:29:20'),
+(15, 4, NULL, 3, -350, '2026-12-27 16:36:47'),
+(16, 4, NULL, 4, -100, '2026-12-27 16:36:58');
 
 -- --------------------------------------------------------
 
@@ -310,15 +319,16 @@ CREATE TABLE `posts` (
 --
 
 INSERT INTO `posts` (`post_id`, `user_id`, `image_path`, `content`, `date_created`, `status`) VALUES
-(1, 3, 'a', '', '2026-11-26 11:02:41', 'Active'),
-(2, 4, 'b', '', '2026-11-26 11:02:41', 'Active'),
-(3, 8, 'c', '', '2026-11-26 11:02:41', 'Active'),
-(4, 3, 'd', '', '2026-11-26 11:02:41', 'Active'),
-(5, 7, 'e', '', '2026-11-26 11:02:41', 'Active'),
-(6, 7, 'f', '', '2026-11-26 11:02:41', 'Active'),
-(7, 11, 'g', '', '2026-11-26 11:02:41', 'Active'),
-(8, 4, 'h', '', '2026-11-26 11:02:41', 'Active'),
-(9, 12, 'i', '', '2026-11-26 11:02:41', 'Active');
+(1, 3, 'B6IC42XPUV47BE66H6MWARVMMI.avif', '', '2026-11-26 11:02:41', 'Active'),
+(2, 4, 'beach-cleanup-effort-stockcake.jpg', '', '2026-11-26 11:02:41', 'Active'),
+(3, 8, 'beach-cleanup-mission-stockcake.jpg', '', '2026-11-26 11:02:41', 'Active'),
+(4, 3, 'beach-cleanup-volunteers-1776923434liU.jpg', '', '2026-11-26 11:02:41', 'Active'),
+(5, 7, 'community-garden-volunteers-stockcake.jpg', '', '2026-11-26 11:02:41', 'Active'),
+(6, 7, 'community-gardening-activity-stockcake.jpg', '', '2026-11-26 11:02:41', 'Active'),
+(7, 11, 'dc375dbe49dde00839e5e3b821d67055.jpg', '', '2026-11-26 11:02:41', 'Active'),
+(8, 4, 'o57HUhrb6EQCvk43BYfuFa.jpg', '', '2026-11-26 11:02:41', 'Active'),
+(9, 12, 'river-cleanup-crew-stockcake.jpg', '', '2026-11-26 11:02:41', 'Active'),
+(11, 4, 'post_6b30ce544b7a8.png', 'Content', '2026-12-27 16:37:40', 'Pending');
 
 -- --------------------------------------------------------
 
@@ -345,14 +355,14 @@ CREATE TABLE `rewards` (
 --
 
 INSERT INTO `rewards` (`reward_id`, `user_id`, `title`, `discount`, `rebate`, `terms`, `expiry_date`, `image_path`, `point_cost`, `quantity`, `status`) VALUES
-(1, 3, 'Free Coffee', 0, 0, NULL, NULL, 'uploads/vouchers/free_coffee.png', 100, 2, 'Active'),
+(1, 3, 'Free Coffee', 0, 0, NULL, NULL, 'uploads/vouchers/free_coffee.png', 100, 1, 'Active'),
 (2, 3, '10% Discount', 10, 0, 'Minimum purchase of RM50', NULL, 'uploads/vouchers/discount_10off.png', 200, 3, 'Active'),
-(3, 7, 'RM50 Rebate on Travel', 0, 50, NULL, '2026-12-30', 'uploads/vouchers/travel_rm50off.png', 350, 1, 'Active'),
-(4, 11, 'RM10 Off', 0, 10, 'Minimum purchase of RM35', '2027-01-25', 'uploads/vouchers/shopping_rm10off.png', 100, 8, 'Active'),
+(3, 7, 'RM50 Rebate on Travel', 0, 50, NULL, '2026-12-30', 'uploads/vouchers/travel_rm50off.png', 350, 0, 'Active'),
+(4, 11, 'RM10 Off', 0, 10, 'Minimum purchase of RM35', '2027-01-25', 'uploads/vouchers/shopping_rm10off.png', 100, 7, 'Active'),
 (5, 11, 'Free Gift', 0, 0, 'Minimum purchase of RM100', NULL, 'uploads/vouchers/free_gift.png', 200, 3, 'Active'),
 (6, 3, 'Free Drink', 0, 0, 'Must purchase Set A or Set B', '2027-01-01', 'uploads/vouchers/free_drink.png', 150, 3, 'Active'),
 (7, 3, 'Free Dessert', 0, 0, NULL, NULL, 'uploads/vouchers/free_dessert.png', 350, 10, 'Active'),
-(8, 7, 'Food 20% Off', 20, 0, 'Available at any XYZ Airport restuarant. Must be flying first class', '2026-12-19', 'uploads/vouchers/food_20off.png', 500, 2, 'Active');
+(8, 7, 'Food 20% Off', 20, 0, 'Available at any XYZ Airport restuarant. Must be flying first class', '2026-12-19', 'uploads/vouchers/food_20off.png', 500, 2, 'Inactive');
 
 -- --------------------------------------------------------
 
@@ -480,6 +490,7 @@ ALTER TABLE `posts`
 --
 ALTER TABLE `rewards`
   ADD PRIMARY KEY (`reward_id`),
+  ADD UNIQUE KEY `image_path` (`image_path`),
   ADD KEY `user_id` (`user_id`);
 
 --
@@ -509,7 +520,7 @@ ALTER TABLE `badges`
 -- AUTO_INCREMENT for table `comments`
 --
 ALTER TABLE `comments`
-  MODIFY `comment_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `comment_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT for table `notifications`
@@ -521,13 +532,13 @@ ALTER TABLE `notifications`
 -- AUTO_INCREMENT for table `points_ledger`
 --
 ALTER TABLE `points_ledger`
-  MODIFY `ledger_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `ledger_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 --
 -- AUTO_INCREMENT for table `posts`
 --
 ALTER TABLE `posts`
-  MODIFY `post_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `post_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `rewards`
