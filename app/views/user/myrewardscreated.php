@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['reward_id'])) {
         $_SESSION['reward_msg_kind'] = 'bad';
     } else {
         try {
-            // only an Active reward can be deleted, so a double click wont do anything the 2nd time.
+            // only an Active reward can be deleted means so a double click wont do anything the 2nd time.
             // an admin can delete any reward, a business partner only their own
             if ($role === 'admin') {
                 $deleteStmt = mysqli_prepare($conn,
