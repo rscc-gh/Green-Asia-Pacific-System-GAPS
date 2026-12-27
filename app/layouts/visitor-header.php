@@ -16,7 +16,9 @@
     <header class="visitor-header">
         <div class="visitor-header-container">
 
-            <a href="/RWDD2507/public/?page=home" class="visitor-logo">Logo</a>
+            <a href="/RWDD2507/public/?page=home" class="visitor-logo">
+                <img src="/RWDD2507/public/assets/images/GAPS_Logo.svg" alt="GAPS - Green Asia Pacific System">
+            </a>
 
             <nav class="visitor-nav" id="visitorNav">
                 <a href="/RWDD2507/public/?page=home" class="visitor-nav-link <?= $currentPage == 'home' ? 'active' : ''?>" >Home</a>

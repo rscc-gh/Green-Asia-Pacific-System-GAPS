@@ -1,0 +1,356 @@
+/* this is the shared polish stylesheet for the admin pages only.
+   it is loaded after each page stylesheet, so it only adds motion and soft
+   shadows on top of what is already there:
+   - buttons and small controls lift and get a soft shadow on hover
+   - cards lift and their border turns mint on hover
+   - table rows get a pale mint tint on hover
+   - cards, tables and sections fade up when they scroll into view
+     (admin-polish.js adds the "admin-motion" and "reveal" classes)
+   - the sidebar links slide a little on hover
+   the bar chart bars grow from the bottom on load.
+
+   every colour comes from the project set: green #23845b, deep green #196b48,
+   mint #c5f9d7, pale mint #f0fdf5 and #ecfdf2, ink #0f172a, body grey #4b5563,
+   muted grey #6b7280, border #e9eaee, white #ffffff. */
+
+:root {
+    --admin-ease: cubic-bezier(0.22, 0.68, 0.3, 1);
+}
+
+/* smooth page scroll, but not for users who ask the system for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+
+/* ---------------- buttons and small controls ---------------- */
+
+/* one shared transition list, so every control moves at the same speed. */
+.page-main .btn,
+.page-main .row-btn,
+.page-main .pager-btn,
+.modal-actions .btn,
+.modal-close,
+.review-tabs .review-tab,
+.review-item,
+.strip-stat {
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.25s ease,
+        transform 0.2s var(--admin-ease);
+}
+
+/* a small lift on hover, so the control feels clickable. */
+.page-main .btn:hover,
+.page-main .row-btn:hover,
+.page-main .pager-btn:hover:not(.is-current),
+.review-tabs .review-tab:hover {
+    transform: translateY(-1px);
+}
+
+/* the green button gets a deeper green shadow under it. */
+.page-main .btn-primary:hover {
+    box-shadow: 0 10px 20px -10px rgba(25, 107, 72, 0.75);
+}
+
+/* the white button and the small row buttons get a mint edge and a light shadow. */
+.page-main .btn-ghost:hover,
+.page-main .row-btn:hover {
+    border-color: #c5f9d7;
+    box-shadow: 0 8px 18px -12px rgba(15, 23, 42, 0.35);
+}
+
+/* the red delete button keeps its red tint and lifts the same way. */
+.page-main .row-btn-danger:hover {
+    border-color: #fecaca;
+    box-shadow: 0 8px 18px -12px rgba(185, 28, 28, 0.5);
+}
+
+/* a press pushes the control back down a touch. */
+.page-main .btn:active,
+.page-main .row-btn:active,
+.page-main .pager-btn:active,
+.modal-close:active,
+.review-tabs .review-tab:active {
+    transform: translateY(0) scale(0.97);
+}
+
+/* the round popup close button spins a little when hovered. */
+.modal-close:hover {
+    transform: rotate(90deg);
+}
+
+/* a clear green ring for keyboard users, so they can see where they are. */
+.page-main .btn:focus-visible,
+.page-main .row-btn:focus-visible,
+.page-main .pager-btn:focus-visible,
+.modal-close:focus-visible,
+.modal-actions .btn:focus-visible,
+.review-tabs .review-tab:focus-visible,
+.review-item:focus-visible {
+    outline: 2px solid #23845b;
+    outline-offset: 2px;
+}
+
+
+/* ---------------- cards ---------------- */
+
+/* cards share one slow transition for the hover lift and shadow. */
+.page-main .stat-card,
+.page-main .chart-card,
+.page-main .table-card,
+.page-main .compose-card,
+.page-main .delete-card,
+.page-main .review-panel,
+.page-main .review-strip {
+    transition:
+        box-shadow 0.3s ease,
+        transform 0.3s var(--admin-ease),
+        border-color 0.3s ease;
+}
+
+/* the stat cards get a thin mint-and-green line along the top that slides
+   in from the left on hover, and the whole card lifts a few pixels. */
+.page-main .stat-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.page-main .stat-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #23845b, #c5f9d7);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--admin-ease);
+}
+
+.page-main .stat-card:hover {
+    transform: translateY(-3px);
+    border-color: #c5f9d7;
+    box-shadow: 0 16px 30px -22px rgba(15, 23, 42, 0.45);
+}
+
+.page-main .stat-card:hover::before {
+    transform: scaleX(1);
+}
+
+/* the bigger cards only get a soft shadow, so they do not jump on the page. */
+.page-main .table-card:hover,
+.page-main .chart-card:hover,
+.page-main .compose-card:hover,
+.page-main .delete-card:hover,
+.page-main .review-panel:hover {
+    border-color: #d9f3e4;
+    box-shadow: 0 18px 36px -28px rgba(15, 23, 42, 0.4);
+}
+
+/* the review items on flagged posts slide right a little on hover. */
+.page-main .review-item:hover {
+    transform: translateX(3px);
+    border-color: #c5f9d7;
+    box-shadow: 0 12px 24px -20px rgba(15, 23, 42, 0.45);
+}
+
+/* the small number boxes in the flagged posts intro strip lift as well. */
+.page-main .strip-stat:hover {
+    transform: translateY(-2px);
+    border-color: #c5f9d7;
+    box-shadow: 0 12px 22px -18px rgba(15, 23, 42, 0.4);
+}
+
+/* the section headings get a small green bar on the left. */
+.page-main .section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.page-main .section-title::before {
+    content: "";
+    width: 4px;
+    height: 16px;
+    border-radius: 99px;
+    background: #23845b;
+}
+
+
+/* ---------------- tables ---------------- */
+
+/* rows tint pale mint under the pointer. */
+.data-table tbody tr {
+    transition: background-color 0.18s ease;
+}
+
+.data-table tbody tr.data-row:hover {
+    background: #f6fef9;
+}
+
+/* thin mint scrollbar for tables that scroll sideways. */
+.table-card::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+}
+
+.table-card::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.table-card::-webkit-scrollbar-thumb {
+    background: #c5f9d7;
+    border-radius: 99px;
+}
+
+.table-card::-webkit-scrollbar-thumb:hover {
+    background: #8fe0b1;
+}
+
+
+/* ---------------- popups and notices ---------------- */
+
+/* the dark sheet fades in behind the popup card. */
+.modal-overlay.open {
+    animation: adminFade 0.2s ease-out;
+}
+
+@keyframes adminFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* a sent or deleted message drops in from the top. */
+.page-main .notice {
+    animation: adminDrop 0.3s var(--admin-ease);
+}
+
+@keyframes adminDrop {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ---------------- bar chart ---------------- */
+
+/* the bars grow up from the baseline, one after the other. */
+.chart .bar {
+    transform-origin: bottom;
+    animation: adminBar 0.6s var(--admin-ease) both;
+}
+
+.chart .bar-col:nth-child(2) .bar {
+    animation-delay: 0.05s;
+}
+
+.chart .bar-col:nth-child(3) .bar {
+    animation-delay: 0.1s;
+}
+
+.chart .bar-col:nth-child(4) .bar {
+    animation-delay: 0.15s;
+}
+
+.chart .bar-col:nth-child(5) .bar {
+    animation-delay: 0.2s;
+}
+
+.chart .bar-col:nth-child(6) .bar {
+    animation-delay: 0.25s;
+}
+
+@keyframes adminBar {
+    from {
+        transform: scaleY(0);
+    }
+
+    to {
+        transform: scaleY(1);
+    }
+}
+
+
+/* ---------------- sidebar ---------------- */
+
+/* links slide right a little on hover, and the active page gets a mint edge. */
+.sidebar .nav-link {
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s var(--admin-ease),
+        box-shadow 0.2s ease;
+}
+
+.sidebar .nav-link:hover {
+    transform: translateX(3px);
+}
+
+.sidebar .nav-link.active {
+    box-shadow: inset 3px 0 0 #c5f9d7;
+}
+
+/* the header menu button grows a touch on hover. */
+.sidebar-toggle {
+    border-radius: 8px;
+    transition: background-color 0.2s ease, transform 0.2s var(--admin-ease);
+}
+
+.sidebar-toggle:hover {
+    transform: scale(1.05);
+}
+
+
+/* ---------------- scroll reveal ---------------- */
+
+/* admin-polish.js adds "admin-motion" to <html> and "reveal" to each card,
+   table and heading. they stay hidden until they scroll into view, then the
+   script adds "is-visible" and they fade up into place.
+   the separate "translate" property is used, so hover transforms still work. */
+.admin-motion .reveal {
+    opacity: 0;
+    translate: 0 18px;
+    transition:
+        opacity 0.5s ease,
+        translate 0.55s var(--admin-ease),
+        box-shadow 0.3s ease,
+        transform 0.3s var(--admin-ease),
+        border-color 0.3s ease;
+}
+
+.admin-motion .reveal.is-visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+
+/* users who ask the system for less motion get no movement at all. */
+@media (prefers-reduced-motion: reduce) {
+    .admin-motion .reveal {
+        opacity: 1;
+        translate: none;
+        transition: none;
+    }
+
+    .chart .bar,
+    .modal-overlay.open,
+    .page-main .notice {
+        animation: none;
+    }
+}

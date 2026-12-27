@@ -124,6 +124,25 @@
 }
 
 
+/* small heading that splits the page into posts, activities and rewards. */
+.section-title {
+    margin: 26px 0 10px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+/* the first section sits right under the filter row, so it needs no top space. */
+.section-title:first-of-type {
+    margin-top: 0;
+}
+
+/* a little space under a table so the next section does not touch it. */
+.table-gap {
+    margin-bottom: 18px;
+}
+
+
 /* the four number cards, four across on desktop. */
 .stat-cards {
     display: grid;

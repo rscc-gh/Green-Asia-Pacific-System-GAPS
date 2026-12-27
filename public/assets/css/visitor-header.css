@@ -21,10 +21,16 @@
 
 /* Logo */
 .visitor-logo {
-    color: #23845b;
-    font-size: 24px;
-    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
     text-decoration: none;
+}
+
+.visitor-logo img {
+    display: block;
+    height: 44px;
+    width: auto;
 }
 
 /* Navigation */

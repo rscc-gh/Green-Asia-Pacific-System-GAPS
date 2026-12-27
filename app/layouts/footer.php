@@ -16,10 +16,12 @@
 
                 <!-- Logo and Description -->
                 <div class="footer-brand">
-                    <a href="/RWDD2507/public/?page=home" class="footer-logo">Logo</a>
+                    <a href="/RWDD2507/public/?page=home" class="footer-logo">
+                        <img src="/RWDD2507/public/assets/images/GAPS_Logo.svg" alt="GAPS - Green Asia Pacific System">
+                    </a>
                     <p>
-                        Website description can go here I guess
-                        Dont rlly know what to put here
+                        Green Asia Pacific System is a community platform that rewards you for living greener.
+                        Join eco activities, earn points, and redeem rewards from local partners.
                     </p>
                 </div>
 

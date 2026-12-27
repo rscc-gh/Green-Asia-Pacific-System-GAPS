@@ -1,0 +1,108 @@
+/* =========================================
+   ERROR PAGE
+========================================= */
+
+.error-page {
+    min-height: 65vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background: #f5f7f6;
+}
+
+.error-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 45px 30px;
+    text-align: center;
+
+    background: #ffffff;
+    border: 1px solid #e5e9e7;
+    border-radius: 12px;
+}
+
+/* Error icon */
+
+.error-icon {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #e7f4ec;
+    color: #23845b;
+
+    border-radius: 50%;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+/* Error text */
+
+.error-card h1 {
+    font-size: 65px;
+    color: #23845b;
+    margin-bottom: 5px;
+}
+
+.error-card h2 {
+    font-size: 22px;
+    color: #123f2d;
+    margin-bottom: 12px;
+}
+
+.error-card p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* Home button */
+
+.home-button {
+    display: inline-block;
+    padding: 12px 22px;
+
+    background: #23845b;
+    color: #ffffff;
+
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+
+    border-radius: 7px;
+    transition: background 0.2s ease;
+}
+
+.home-button:hover {
+    background: #176344;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .error-page {
+        padding: 25px 15px;
+    }
+
+    .error-card {
+        padding: 35px 20px;
+    }
+
+    .error-card h1 {
+        font-size: 55px;
+    }
+
+    .error-card h2 {
+        font-size: 19px;
+    }
+
+}

@@ -1,5 +1,6 @@
 <?php
 include __DIR__ . '/../../config/conn.php';
+include __DIR__ . '/../../actions/expiry.php';
 
 $userId = (int) ($_SESSION['user_id'] ?? 0);
 
@@ -241,9 +242,9 @@ unset($row);
     <title>My Activities Joined</title>
 
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/global.css">
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/user-header.css">
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/footer.css">
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/sidebar.css">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/user-header.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/user-header.css') ?>">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/footer.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/footer.css') ?>">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/sidebar.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/sidebar.css') ?>">
 
     <script src="/RWDD2507/public/assets/js/sidebar.js" defer></script>
 

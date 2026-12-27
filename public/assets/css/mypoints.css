@@ -1,60 +1,114 @@
-/* Main page */
-.mypoints-page {
-    width: 100%;
-    padding: 10px 20px 40px;
+/* =========================================
+   MAIN PAGE
+========================================= */
+
+* {
+    box-sizing: border-box;
 }
 
-/* Page heading */
+.mypoints-page {
+    width: 100%;
+    max-width: 1200px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 30px 24px 50px;
+}
+
+.main-layout,
+.main-layout>main {
+    min-width: 0;
+    max-width: 100%;
+}
+
+body {
+    overflow-x: clip;
+}
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
 .mypoints-header {
-    margin-bottom: 10px;
+    margin-bottom: 25px;
 }
 
 .mypoints-header h2 {
-    margin: 0;
-    font-size: 22px;
-    font-weight: 500;
+    margin: 0 0 6px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #123f2d;
 }
 
-/* Points balance */
+/* =========================================
+   POINTS BALANCE
+========================================= */
+
 .points-balance {
     display: flex;
     justify-content: center;
-    margin: 0 auto 40px;
+    align-items: center;
+    margin: 0 auto 35px;
+    padding: 25px;
+
+    background: linear-gradient(120deg, #103e2c, #19704e);
+    border-radius: 12px;
 }
 
+/* Points circle */
+
 .points-circle {
-    width: 150px;
-    height: 150px;
-    border: 12px solid #20b99a;
+    width: 155px;
+    height: 155px;
+
+    border: 8px solid #a9e5c1;
     border-radius: 50%;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
+    background: rgba(255, 255, 255, 0.08);
 }
 
+/* Points value */
+
 .points-value {
-    color: #23845b;
-    font-size: 48px;
-    font-weight: 400;
+    color: #ffffff;
+    font-size: 43px;
+    font-weight: 700;
+    text-align: center;
+    overflow-wrap: anywhere;
 }
 
 .points-value span {
-    font-size: 17px;
-    margin-left: -5px;
+    display: block;
+    margin-top: 2px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #c0ddce;
 }
 
-/* Transaction history */
+/* =========================================
+   TRANSACTION HISTORY
+========================================= */
+
 .transactions-container {
     width: 100%;
-    max-width: 515px;
+    max-width: 700px;
+    min-width: 0;
     margin: 0 auto;
-    padding: 12px 8px;
-    background: #f0f0f0;
-    border: 2px solid #23845b;
-    border-radius: 9px;
+
+    padding: 22px 20px;
+
+    background: #ffffff;
+    border: 1px solid #e5e9e7;
+    border-radius: 12px;
 }
 
-/* Date grouping */
+/* =========================================
+   DATE GROUPING
+========================================= */
+
 .transaction-date-group {
     margin-bottom: 25px;
 }
@@ -65,46 +119,83 @@
 
 .transaction-date {
     display: inline-block;
+
     margin-bottom: 12px;
-    padding: 2px 5px;
-    background: #23845b;
-    color: white;
-    font-size: 16px;
+    padding: 6px 12px;
+
+    background: #e7f4ec;
+    color: #176344;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    border-radius: 6px;
 }
 
-/* Individual transaction */
+/* =========================================
+   INDIVIDUAL TRANSACTIONS
+========================================= */
+
 .transaction-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
-    margin: 0 5px 30px;
-    padding: 13px 10px;
-    min-height: 44px;
+    gap: 15px;
+
+    margin: 0 0 10px;
+    padding: 14px 15px;
+
+    min-height: 50px;
+    border-radius: 8px;
+
     font-size: 14px;
+
+    transition: background 0.2s ease;
 }
 
-.transaction-row:last-child {
-    margin-bottom: 0;
-}
+/* Earned points */
 
 .transaction-row.earned {
-    background: #c9f2d7;
+    background: #edf7f0;
     border-left: 4px solid #23845b;
 }
 
+.transaction-row.earned:hover {
+    background: #e2f2e8;
+}
+
+/* Deducted points */
+
 .transaction-row.deducted {
-    background: #f8d0d0;
+    background: #fff0f0;
     border-left: 4px solid #d9534f;
 }
 
-.transaction-description {
-    overflow-wrap: anywhere;
+.transaction-row.deducted:hover {
+    background: #fce5e5;
 }
+
+/* Transaction description */
+
+.transaction-description {
+    flex: 1;
+    min-width: 0;
+
+    color: #174c37;
+    font-weight: 500;
+
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+/* Transaction points */
 
 .transaction-points {
     white-space: nowrap;
-    font-weight: 500;
+    flex-shrink: 0;
+
+    font-weight: 700;
+    font-size: 14px;
 }
 
 .earned .transaction-points {
@@ -115,33 +206,132 @@
     color: #c0392b;
 }
 
-/* Empty state */
+/* =========================================
+   EMPTY STATE
+========================================= */
+
 .empty-transactions {
     text-align: center;
-    color: #777;
-    padding: 25px 10px;
+    color: #888;
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 30px 10px;
 }
 
-/* Responsive */
-@media (max-width: 600px) {
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
+
     .mypoints-page {
-        padding: 10px 12px 30px;
-    }
-
-    .points-circle {
-        width: 130px;
-        height: 130px;
-    }
-
-    .points-value {
-        font-size: 40px;
+        padding: 25px 18px 40px;
     }
 
     .transactions-container {
         max-width: 100%;
     }
 
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 650px) {
+
+    .mypoints-page {
+        padding: 22px 14px 35px;
+    }
+
+    /* Heading */
+
+    .mypoints-header {
+        margin-bottom: 20px;
+    }
+
+    .mypoints-header h2 {
+        font-size: 23px;
+    }
+
+    /* Points balance */
+
+    .points-balance {
+        padding: 22px;
+        margin-bottom: 25px;
+    }
+
+    .points-circle {
+        width: 135px;
+        height: 135px;
+        border-width: 7px;
+    }
+
+    .points-value {
+        font-size: 38px;
+    }
+
+    /* Transactions */
+
+    .transactions-container {
+        padding: 17px 13px;
+    }
+
+    .transaction-date-group {
+        margin-bottom: 22px;
+    }
+
+    .transaction-date {
+        font-size: 12px;
+    }
+
     .transaction-row {
+        gap: 10px;
+        padding: 12px 10px;
         font-size: 13px;
     }
+
+    .transaction-points {
+        font-size: 12px;
+    }
+
+}
+
+/* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 380px) {
+
+    .mypoints-page {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .transactions-container {
+        padding: 14px 9px;
+    }
+
+    .transaction-row {
+        gap: 7px;
+        padding: 11px 8px;
+    }
+
+    .transaction-description {
+        font-size: 12px;
+    }
+
+    .transaction-points {
+        font-size: 11px;
+    }
+
+    .points-circle {
+        width: 125px;
+        height: 125px;
+    }
+
+    .points-value {
+        font-size: 34px;
+    }
+
 }

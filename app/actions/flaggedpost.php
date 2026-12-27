@@ -1,14 +1,12 @@
 <?php
-/*removed tj code btw and add mine cuz dia punya wasnt working
-keep or remove one flagged post or comment
-admins and mods share this page so both can send the form
-keep bring it back to Active, so the post or comment shows on Community again
-remove makes it Inactive, the row stays in the db
-*/
+// this file handles the Keep and Remove buttons on the flagged posts page.
+// admins and moderators both use the page, so both roles are allowed here.
+// keep sets the status back to 'Active', so the item shows on Community again.
+// remove sets the status to 'Inactive'. the row stays in the database.
 
 require_once __DIR__ . '/../config/conn.php';
 
-// drops a message in the session then sends u back to the queue
+// saves a message for the next page and sends the user back to the queue
 function backToFlaggedPosts($text, $kind = 'ok')
 {
     $_SESSION['review_msg'] = $text;
@@ -17,7 +15,7 @@ function backToFlaggedPosts($text, $kind = 'ok')
     exit;
 }
 
-// only works from the form, typing the url does nothing
+// only a form post works. typing the url does nothing
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: /RWDD2507/public/?page=flaggedposts');
     exit;
@@ -42,7 +40,7 @@ if ($kind !== 'post' && $kind !== 'comment') {
     backToFlaggedPosts('That request was not valid.', 'bad');
 }
 
-// works out the new status from which button was clicked, anything else gets refused
+// the clicked button decides the new status. any other value is refused
 $newStatus = [
     'keep' => 'Active',
     'remove' => 'Inactive'
@@ -52,7 +50,8 @@ if ($newStatus === null) {
     backToFlaggedPosts('That request was not valid.', 'bad');
 }
 
-// only these 2 tables exist, the names are picked here and never come from the form
+// only posts and comments can be flagged. the table and column names are
+// picked here, never taken from the form
 if ($kind === 'post') {
     $table = 'posts';
     $idColumn = 'post_id';
@@ -62,7 +61,7 @@ if ($kind === 'post') {
 }
 
 try {
-    // also checks its still Flagged, so a row someone already handled is left alone
+    // the row must still be 'Flagged', so an item already handled is left alone
     $stmt = mysqli_prepare($conn,
         "UPDATE $table SET status = ? WHERE $idColumn = ? AND status = 'Flagged'");
     mysqli_stmt_bind_param($stmt, "si", $newStatus, $itemId);

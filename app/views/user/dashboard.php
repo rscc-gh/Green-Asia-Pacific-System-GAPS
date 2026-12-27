@@ -1,5 +1,6 @@
 <?php
 include __DIR__ . '/../../config/conn.php';
+include __DIR__ . '/../../actions/expiry.php';
 
 // must be logged in
 if (!isset($_SESSION['user_id'])) {
@@ -94,6 +95,7 @@ $myStreak = countRows($conn, "SELECT COALESCE(MAX(current_streak), 0) FROM login
 $boardQuery = "SELECT u.full_name, COALESCE(SUM(l.points), 0) AS total
     FROM users u
     LEFT JOIN points_ledger l ON u.user_id = l.user_id
+    WHERE l.points > 0
     GROUP BY u.user_id, u.full_name
     ORDER BY total DESC LIMIT 5";
 
@@ -262,9 +264,9 @@ if ($userRole === 'member') {
     <title>Dashboard</title>
 
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/global.css">
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/user-header.css">
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/footer.css">
-    <link rel="stylesheet" href="/RWDD2507/public/assets/css/sidebar.css">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/user-header.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/user-header.css') ?>">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/footer.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/footer.css') ?>">
+    <link rel="stylesheet" href="/RWDD2507/public/assets/css/sidebar.css?v=<?= @filemtime(__DIR__ . '/../../../public/assets/css/sidebar.css') ?>">
     <link rel="stylesheet" href="/RWDD2507/public/assets/css/dashboard.css?v=<?= filemtime(__DIR__ . '/../../../public/assets/css/dashboard.css') ?>">
 
     <script src="/RWDD2507/public/assets/js/sidebar.js" defer></script>

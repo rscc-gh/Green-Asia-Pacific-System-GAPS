@@ -69,6 +69,18 @@
     border-color: #196b48;
 }
 
+/* the red button, used for the confirm delete in the delete popup. */
+.btn-danger {
+    color: #fff;
+    background: #b91c1c;
+    border-color: #b91c1c;
+}
+
+.btn-danger:hover {
+    background: #991b1b;
+    border-color: #991b1b;
+}
+
 /* the quiet version: white with a grey edge. */
 .btn-ghost {
     color: #4b5563;
@@ -266,6 +278,13 @@
     color: #6b7280;
 }
 
+/* shown when the search box or the status dropdown hides every row. */
+.no-results td {
+    padding: 28px 16px;
+    text-align: center;
+    color: #6b7280;
+}
+
 
 /* the page number buttons under the table. */
 .pager {
@@ -297,6 +316,338 @@
     color: #fff;
     background: #23845b;
     border-color: #23845b;
+}
+
+
+/* the line that says a reward was created or sent in. */
+.notice {
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    font-size: 13px;
+    border: 1px solid;
+    border-radius: 8px;
+}
+
+/* green version for when it worked. */
+.notice-ok {
+    color: #196b48;
+    background: #f0fdf5;
+    border-color: #c5f9d7;
+}
+
+/* red version for when something went wrong. */
+.notice-error {
+    color: #b91c1c;
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+
+
+/* ---------------- create reward popup ---------------- */
+
+/* the dark sheet that covers the page while the popup is open. */
+.reward-modal-overlay {
+    position: fixed;
+    inset: 0;
+    /* above the sticky header and footer, so they dim too. */
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 96px 20px 24px;
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(2px);
+}
+
+/* "open" is added by the js when the Create Reward button is clicked. */
+.reward-modal-overlay.open {
+    display: flex;
+    animation: rewardFade 0.2s ease-out;
+}
+
+@keyframes rewardFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* the white card with the form, it scrolls inside itself on a short screen. */
+.reward-modal {
+    width: 100%;
+    max-width: 520px;
+    max-height: 100%;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #e9eaee;
+    border-radius: 16px;
+    box-shadow: 0 30px 60px -20px rgba(15, 23, 42, 0.45);
+    animation: rewardIn 0.18s ease-out;
+}
+
+@keyframes rewardIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.reward-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 22px 10px;
+}
+
+.reward-modal-head h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+/* the round grey close button in the top right corner. */
+.reward-modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #ecfdf2;
+    font-size: 18px;
+    line-height: 1;
+    color: #6b7280;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.reward-modal-close:hover {
+    background: #e9eaee;
+    color: #0f172a;
+}
+
+/* the small line that says if the reward goes live at once or waits for a mod. */
+.reward-hint {
+    margin: 0;
+    padding: 0 22px 6px;
+    font-size: 12.5px;
+    color: #6b7280;
+}
+
+.reward-form {
+    padding: 8px 22px 18px;
+}
+
+/* two columns on a wide screen, one column on a narrow one. */
+.reward-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+/* a label with its input under it. */
+.reward-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* fields that take the whole width of the popup. */
+.reward-field.full {
+    grid-column: 1 / -1;
+}
+
+.reward-field label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #4b5563;
+}
+
+.reward-field input,
+.reward-field textarea {
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 13.5px;
+    color: #0f172a;
+    background: #fff;
+    border: 1px solid #e9eaee;
+    border-radius: 8px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.reward-field textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+/* green ring while the field is in use. */
+.reward-field input:focus,
+.reward-field textarea:focus {
+    outline: none;
+    border-color: #23845b;
+    box-shadow: 0 0 0 3px rgba(35, 132, 91, 0.18);
+}
+
+/* the picture box: the real file input is hidden inside it, so the whole
+   box opens the file picker instead of the plain grey browser button. */
+.reward-upload {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: #f0fdf5;
+    border: 1px dashed #b9e6cb;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.reward-upload:hover {
+    border-color: #23845b;
+    background: #ecfdf2;
+}
+
+/* the mint ring stays while the hidden input has keyboard focus. */
+.reward-upload:focus-within {
+    outline: 2px solid #23845b;
+    outline-offset: 2px;
+}
+
+/* the real input is still there for the form and screen readers, just unseen. */
+.reward-field .reward-upload-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    overflow: hidden;
+}
+
+/* the small mint square with the picture icon. */
+.reward-upload-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #c5f9d7;
+    color: #196b48;
+    font-size: 16px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.reward-upload-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.reward-upload-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+/* the file name line, cut short with ... when the name is very long. */
+.reward-upload-name {
+    max-width: 100%;
+    font-size: 12px;
+    color: #6b7280;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* once a file is picked the box turns solid and the icon becomes deep green. */
+.reward-upload.has-file {
+    border-style: solid;
+    border-color: #c5f9d7;
+    background: #fff;
+}
+
+.reward-upload.has-file .reward-upload-icon {
+    background: #23845b;
+    color: #fff;
+}
+
+/* the tiny preview of the picked picture, on the right side of the box. */
+.reward-upload-preview {
+    width: 38px;
+    height: 38px;
+    margin-left: auto;
+    flex-shrink: 0;
+    border: 1px solid #e9eaee;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.reward-upload-preview[hidden] {
+    display: none;
+}
+
+.reward-form .form-hint {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+/* the bar at the bottom of the popup with cancel and the submit button. */
+.reward-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin: 16px -22px -18px;
+    padding: 12px 22px;
+    background: #f0fdf5;
+    border-top: 1px solid #e9eaee;
+    border-radius: 0 0 16px 16px;
+}
+
+/* ---------------- delete reward popup ---------------- */
+
+/* a smaller card than the create popup, it only asks yes or no. */
+.delete-modal {
+    max-width: 420px;
+}
+
+.delete-text {
+    margin: 4px 22px 8px;
+    font-size: 14px;
+    color: #0f172a;
+}
+
+.delete-hint {
+    margin: 0 22px 10px;
+    font-size: 12.5px;
+    color: #6b7280;
+}
+
+/* phone: less side padding, one column for the fields. */
+@media (max-width: 640px) {
+    .reward-modal-overlay {
+        padding: 84px 14px 16px;
+    }
+
+    .reward-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 

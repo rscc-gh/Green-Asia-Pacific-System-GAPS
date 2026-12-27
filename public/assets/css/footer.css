@@ -23,10 +23,14 @@
 
 /* Brand */
 .footer-logo {
-    color: #23845b;
-    font-size: 24px;
-    font-weight: 700;
+    display: inline-block;
     text-decoration: none;
+}
+
+.footer-logo img {
+    display: block;
+    height: 44px;
+    width: auto;
 }
 
 .footer-brand p {

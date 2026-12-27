@@ -1,0 +1,660 @@
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+.leaderboard-container {
+    width: 100%;
+    max-width: 1200px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 30px 24px 50px;
+}
+
+.main-layout,
+.main-layout>main {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Prevent unwanted horizontal scrolling */
+
+body {
+    overflow-x: clip;
+}
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.page-heading {
+    margin-bottom: 25px;
+}
+
+.page-heading h1 {
+    font-size: 28px;
+    color: #123f2d;
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+.page-heading p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   PODIUM
+========================================= */
+
+.podium-section {
+    background: #ffffff;
+    border: 1px solid #e5e9e7;
+    border-radius: 12px;
+    padding: 35px 24px 24px;
+    margin-bottom: 24px;
+}
+
+.podium {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 12px;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+.podium-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 1;
+    height: 155px;
+    min-width: 0;
+}
+
+/* =========================================
+   MEDALS
+========================================= */
+
+.podium-medal {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    font-weight: 700;
+    z-index: 2;
+    margin: 0;
+}
+
+.gold {
+    width: 42px;
+    height: 42px;
+    background: #facc15;
+    color: #704f00;
+}
+
+.silver {
+    width: 36px;
+    height: 36px;
+    background: #d1d5db;
+    color: #374151;
+}
+
+.bronze {
+    width: 36px;
+    height: 36px;
+    background: #bd814c;
+    color: #ffffff;
+}
+
+/* Medal positioning */
+
+.first-place .podium-medal {
+    top: 0;
+}
+
+.second-place .podium-medal {
+    top: 27px;
+}
+
+.third-place .podium-medal {
+    top: 43px;
+}
+
+/* =========================================
+   PODIUM CARDS
+========================================= */
+
+.podium-card {
+    width: 100%;
+    min-width: 0;
+    height: 65px;
+    padding: 6px;
+    margin: 0;
+    background: #f0f6f2;
+    border: 1px solid #e2ebe5;
+    border-radius: 10px 10px 0 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.podium-card h3 {
+    color: #174c37;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    line-height: 1.3;
+}
+
+.podium-card p {
+    color: #23845b;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* Individual podium heights */
+
+.first-place .podium-card {
+    height: 90px;
+    background: #e2f2e8;
+    border-color: #b8ddc6;
+}
+
+.second-place .podium-card {
+    height: 65px;
+}
+
+.third-place .podium-card {
+    height: 50px;
+}
+
+.first-place .podium-card h3 {
+    font-size: 13px;
+}
+
+/* =========================================
+   PODIUM BASES
+========================================= */
+
+.podium-base {
+    width: 100%;
+    margin: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.first-base {
+    height: 25px;
+    background: #176344;
+    border-radius: 0 0 5px 5px;
+}
+
+.second-base {
+    height: 20px;
+    background: #6e8580;
+    border-radius: 0 0 5px 5px;
+}
+
+.third-base {
+    height: 16px;
+    background: #a66d3a;
+    border-radius: 0 0 5px 5px;
+}
+
+/* =========================================
+   RANKING SECTION
+========================================= */
+
+.ranking-section {
+    background: #ffffff;
+    border: 1px solid #e5e9e7;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+/* Section heading */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+.section-heading h2 {
+    color: #123f2d;
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+.section-heading p {
+    color: #888;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.ranking-count {
+    background: #e7f4ec;
+    color: #176344;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+/* =========================================
+   RANKING LIST
+========================================= */
+
+.ranking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Individual rows */
+
+.ranking-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 13px 15px;
+    border-radius: 8px;
+
+    background: #f6f8f7;
+    border: 1px solid transparent;
+
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.ranking-row:hover {
+    background: #edf4ef;
+}
+
+/* Rank number */
+
+.ranking-number {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+
+    background: #e1f2e9;
+    color: #176344;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+/* Member name */
+
+.ranking-name {
+    flex: 1;
+    min-width: 0;
+}
+
+.ranking-name h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #174c37;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+}
+
+/* Points */
+
+.ranking-points {
+    font-size: 15px;
+    color: #176344;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.ranking-points span {
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* =========================================
+   CURRENT USER HIGHLIGHT
+========================================= */
+
+.current-user-row {
+    background: #e5f4ea;
+    border-color: #a9d7b9;
+}
+
+.you-label {
+    display: inline-block;
+    background: #176344;
+    color: #ffffff;
+
+    font-size: 9px;
+    font-weight: 700;
+
+    padding: 3px 7px;
+    border-radius: 10px;
+    margin-left: 5px;
+    vertical-align: middle;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.empty-message {
+    text-align: center;
+    padding: 25px 10px;
+    color: #888;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   CURRENT USER RANKING CARD
+========================================= */
+
+.my-ranking {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+
+    padding: 28px;
+
+    background: linear-gradient(120deg, #103e2c, #19704e);
+    border-radius: 12px;
+
+    color: #ffffff;
+}
+
+.my-ranking-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.my-ranking-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #a9e5c1;
+    margin-bottom: 10px;
+}
+
+.my-ranking-info h2 {
+    font-size: 20px;
+    margin-bottom: 7px;
+    line-height: 1.4;
+}
+
+.my-ranking-info p {
+    color: #d0e5d8;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Ranking statistics */
+
+.my-ranking-stats {
+    display: flex;
+    gap: 30px;
+    flex-shrink: 0;
+}
+
+.my-ranking-stats>div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.my-ranking-stats span {
+    font-size: 10px;
+    color: #c0ddce;
+    letter-spacing: 0.5px;
+}
+
+.my-ranking-stats strong {
+    font-size: 27px;
+    color: #ffffff;
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
+
+    .leaderboard-container {
+        padding: 25px 18px 40px;
+    }
+
+    .my-ranking {
+        gap: 18px;
+        padding: 24px;
+    }
+
+    .my-ranking-stats {
+        gap: 20px;
+    }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 650px) {
+
+    .leaderboard-container {
+        padding: 22px 14px 35px;
+    }
+
+    .page-heading {
+        margin-bottom: 20px;
+    }
+
+    .page-heading h1 {
+        font-size: 23px;
+    }
+
+    /* Podium */
+
+    .podium-section {
+        padding: 25px 12px 20px;
+    }
+
+    .podium {
+        max-width: 100%;
+        gap: 8px;
+    }
+
+    .podium-item {
+        height: 140px;
+    }
+
+    .podium-card {
+        padding: 4px;
+    }
+
+    .podium-card h3 {
+        font-size: 10px;
+    }
+
+    .podium-card p {
+        font-size: 10px;
+    }
+
+    .first-place .podium-card h3 {
+        font-size: 11px;
+    }
+
+    .gold {
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+    }
+
+    .silver,
+    .bronze {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+    }
+
+    .second-place .podium-medal {
+        top: 38px;
+    }
+
+    .third-place .podium-medal {
+        top: 57px;
+    }
+
+    /* Ranking list */
+
+    .ranking-section {
+        padding: 17px 14px;
+    }
+
+    .ranking-row {
+        gap: 9px;
+        padding: 11px 9px;
+    }
+
+    .ranking-number {
+        width: 30px;
+        height: 30px;
+        font-size: 13px;
+    }
+
+    .ranking-name h3 {
+        font-size: 12px;
+    }
+
+    .ranking-points {
+        font-size: 13px;
+    }
+
+    .ranking-points span {
+        font-size: 11px;
+    }
+
+    .you-label {
+        font-size: 8px;
+        padding: 2px 5px;
+    }
+
+    /* Current user card */
+
+    .my-ranking {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px;
+        gap: 22px;
+    }
+
+    .my-ranking-info h2 {
+        font-size: 18px;
+    }
+
+    .my-ranking-stats {
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .my-ranking-stats strong {
+        font-size: 23px;
+    }
+
+}
+
+/* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 380px) {
+
+    .leaderboard-container {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .podium-section {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .podium {
+        gap: 6px;
+    }
+
+    .podium-card h3 {
+        font-size: 9px;
+    }
+
+    .podium-card p {
+        font-size: 9px;
+    }
+
+    .ranking-section {
+        padding: 14px 10px;
+    }
+
+    .ranking-row {
+        gap: 7px;
+        padding: 10px 7px;
+    }
+
+    .ranking-name h3 {
+        font-size: 11px;
+    }
+
+    .ranking-points {
+        font-size: 12px;
+    }
+
+    .my-ranking {
+        padding: 19px;
+    }
+
+    .my-ranking-stats {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+}
