@@ -255,6 +255,12 @@
     color: #b91c1c;
 }
 
+.post-status-sm {
+    margin-left: 6px;
+    padding: 2px 8px;
+    font-size: 11px;
+}
+
 .post-text {
     margin: 0 0 12px;
     color: #374151;
@@ -801,6 +807,39 @@
 
 .side-text:last-child {
     margin-bottom: 0;
+}
+
+.profile-link-form {
+    display: inline;
+    margin: 0;
+}
+
+.profile-link-form button {
+    border: none;
+    background: none;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+.profile-avatar-button {
+    display: block;
+}
+
+.profile-name-button {
+    color: inherit;
+    font-weight: inherit;
+}
+
+.comment .comment-profile-button {
+    font-weight: 700;
+    color: #1b6b49;
+    margin-right: 6px;
+}
+
+.profile-name-button:hover,
+.comment-profile-button:hover {
+    text-decoration: underline;
 }
 
 /* Phones */
