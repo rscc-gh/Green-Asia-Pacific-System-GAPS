@@ -162,7 +162,8 @@ $result = mysqli_stmt_get_result($stmt);
 
                             <?php // one row per activity. data-status is what the script filters on ?>
                             <?php while ($row = mysqli_fetch_assoc($result)): ?>
-                                <tr class="data-row" data-status="<?= htmlspecialchars($row['status']) ?>">
+                                <tr class="data-row" data-status="<?= htmlspecialchars($row['status']) ?>"
+                                    data-title="<?= htmlspecialchars($row['title'], ENT_QUOTES) ?>">
                                     <td><?= (int) $row['activity_id'] ?></td>
                                     <td><?= htmlspecialchars($row['title']) ?></td>
                                     <td><?= (int) $row['points'] ?></td>
@@ -192,14 +193,6 @@ $result = mysqli_stmt_get_result($stmt);
                     </tbody>
                 </table>
             </div>
-
-            <nav class="pager" aria-label="Activity pages">
-                <button type="button" class="pager-btn" aria-label="Previous page">&#8249;</button>
-                <button type="button" class="pager-btn is-current">1</button>
-                <button type="button" class="pager-btn">2</button>
-                <button type="button" class="pager-btn">3</button>
-                <button type="button" class="pager-btn" aria-label="Next page">&#8250;</button>
-            </nav>
 
         </main>
 
