@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 27, 2026 at 03:39 PM
+-- Generation Time: Dec 28, 2026 at 04:17 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -171,7 +171,7 @@ INSERT INTO `comments` (`comment_id`, `user_id`, `post_id`, `content`, `date_cre
 (1, 3, 2, 'First', '2026-11-26 18:08:48', 'Active'),
 (2, 4, 4, 'What he wrote down', '2026-11-26 18:08:48', 'Active'),
 (3, 8, 6, 'He\'s nervous', '2026-11-26 18:08:48', 'Active'),
-(4, 3, 8, 'His palms are sweaty', '2026-11-26 18:08:48', 'Active'),
+(4, 3, 8, 'His palms are sweaty', '2026-11-26 18:08:48', 'Flagged'),
 (5, 11, 2, 'Knees weak', '2026-11-26 18:08:48', 'Active'),
 (6, 12, 4, 'Arms are heavy', '2026-11-26 18:08:48', 'Active'),
 (7, 3, 6, 'But on the surface he looks calm and ready', '2026-11-26 18:08:48', 'Active'),
@@ -200,7 +200,7 @@ CREATE TABLE `login_streak` (
 --
 
 INSERT INTO `login_streak` (`user_id`, `current_streak`, `longest_streak`, `last_login`) VALUES
-(1, 1, 1, '2026-12-21'),
+(1, 1, 1, '2026-12-28'),
 (3, 1, 2, '2026-12-27'),
 (4, 3, 3, '2026-12-27'),
 (8, 1, 1, '2026-12-27'),
@@ -251,7 +251,8 @@ CREATE TABLE `notifications` (
 INSERT INTO `notifications` (`notification_id`, `user_id`, `title`, `content`, `date_sent`) VALUES
 (1, 1, 'Scheduled Maintenance', 'Happening on 10/1/2027 so please be aware', '2026-12-03 16:00:01'),
 (2, 5, 'APU Closure', 'Campus will be closed for all green activities and events from 5/1/2027 to 2/2/2027. Sorry for inconvenience. Do prepare accordingly.', '2026-12-03 16:00:01'),
-(3, 1, 'New Partners!', 'A very big announcement that we are all excited for. Ryanalysis Sdn Bhd will be joining GAPS with exclusive rewards and events! Don\'t miss it and await their arrival on 31/2/2027', '2026-12-03 16:00:01');
+(3, 1, 'New Partners!', 'A very big announcement that we are all excited for. Ryanalysis Sdn Bhd will be joining GAPS with exclusive rewards and events! Don\'t miss it and await their arrival on 31/2/2027', '2026-12-03 16:00:01'),
+(4, 1, 'Announcement', 'test notif', '2026-12-28 11:04:41');
 
 -- --------------------------------------------------------
 
@@ -325,7 +326,7 @@ INSERT INTO `posts` (`post_id`, `user_id`, `image_path`, `content`, `date_create
 (4, 3, 'beach-cleanup-volunteers-1776923434liU.jpg', '', '2026-11-26 11:02:41', 'Active'),
 (5, 7, 'community-garden-volunteers-stockcake.jpg', '', '2026-11-26 11:02:41', 'Active'),
 (6, 7, 'community-gardening-activity-stockcake.jpg', '', '2026-11-26 11:02:41', 'Active'),
-(7, 11, 'dc375dbe49dde00839e5e3b821d67055.jpg', '', '2026-11-26 11:02:41', 'Active'),
+(7, 11, 'dc375dbe49dde00839e5e3b821d67055.jpg', '', '2026-11-26 11:02:41', 'Flagged'),
 (8, 4, 'o57HUhrb6EQCvk43BYfuFa.jpg', '', '2026-11-26 11:02:41', 'Active'),
 (9, 12, 'river-cleanup-crew-stockcake.jpg', '', '2026-11-26 11:02:41', 'Active'),
 (11, 4, 'post_6b30ce544b7a8.png', 'Content', '2026-12-27 16:37:40', 'Pending');
@@ -490,8 +491,8 @@ ALTER TABLE `posts`
 --
 ALTER TABLE `rewards`
   ADD PRIMARY KEY (`reward_id`),
-  ADD UNIQUE KEY `image_path` (`image_path`),
-  ADD KEY `user_id` (`user_id`);
+  ADD KEY `user_id` (`user_id`),
+  ADD KEY `image_path` (`image_path`) USING BTREE;
 
 --
 -- Indexes for table `users`
@@ -526,7 +527,7 @@ ALTER TABLE `comments`
 -- AUTO_INCREMENT for table `notifications`
 --
 ALTER TABLE `notifications`
-  MODIFY `notification_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `notification_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `points_ledger`
@@ -544,7 +545,7 @@ ALTER TABLE `posts`
 -- AUTO_INCREMENT for table `rewards`
 --
 ALTER TABLE `rewards`
-  MODIFY `reward_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `reward_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `users`
