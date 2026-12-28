@@ -168,7 +168,8 @@ $editOld = $formMode === 'update' ? $formOld : [];
                                 ?>
                                 <tr class="data-row"
                                     data-status="<?= htmlspecialchars($status) ?>"
-                                    data-role="<?= htmlspecialchars($row['user_role']) ?>">
+                                    data-role="<?= htmlspecialchars($row['user_role']) ?>"
+                                    data-search="<?= htmlspecialchars($row['username'] . ' ' . $row['full_name'] . ' ' . $row['email'], ENT_QUOTES) ?>">
                                     <td><?= (int) $row['user_id'] ?></td>
                                     <td><?= htmlspecialchars($row['username']) ?></td>
                                     <td><?= htmlspecialchars($row['full_name']) ?></td>

@@ -22,7 +22,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         rows.forEach(function (row) {
             // each row carries its role and status in data-* attributes.
-            var matchesText   = text === "" || row.textContent.toLowerCase().indexOf(text) !== -1;
+            var searchText    = (row.dataset.search || "").toLowerCase();
+            var matchesText   = text === "" || searchText.indexOf(text) !== -1;
             var matchesRole   = role === "" || row.dataset.role === role;
             var matchesStatus = status === "" || row.dataset.status === status;
 

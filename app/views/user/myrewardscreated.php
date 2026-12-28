@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['reward_id'])) {
         $_SESSION['reward_msg_kind'] = 'bad';
     } else {
         try {
-            // only an Active reward can be deleted, so a double click wont do anything the 2nd time.
+            // only an Active reward can be deleted means so a double click wont do anything the 2nd time.
             // an admin can delete any reward, a business partner only their own
             if ($role === 'admin') {
                 $deleteStmt = mysqli_prepare($conn,
@@ -218,7 +218,8 @@ $result = mysqli_stmt_get_result($stmt);
                                     $statusWord = 'Inactive';
                                 }
                                 ?>
-                                <tr class="data-row" data-status="<?= htmlspecialchars($statusWord) ?>">
+                                <tr class="data-row" data-status="<?= htmlspecialchars($statusWord) ?>"
+                                    data-title="<?= htmlspecialchars($row['title'], ENT_QUOTES) ?>">
                                     <td><?= (int) $row['reward_id'] ?></td>
                                     <td><?= htmlspecialchars($row['title']) ?></td>
                                     <td><?= (int) $row['point_cost'] ?></td>
@@ -258,14 +259,6 @@ $result = mysqli_stmt_get_result($stmt);
                 </table>
             </div>
 
-
-            <nav class="pager" aria-label="Reward pages">
-                <button type="button" class="pager-btn" aria-label="Previous page">&#8249;</button>
-                <button type="button" class="pager-btn is-current">1</button>
-                <button type="button" class="pager-btn">2</button>
-                <button type="button" class="pager-btn">3</button>
-                <button type="button" class="pager-btn" aria-label="Next page">&#8250;</button>
-            </nav>
 
         </main>
 

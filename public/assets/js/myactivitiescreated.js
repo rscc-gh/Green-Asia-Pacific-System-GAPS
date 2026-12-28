@@ -23,7 +23,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         rows.forEach(function (row) {
             // the row stays when the search is empty and the status matches.
-            const matchesText = !term || row.textContent.toLowerCase().indexOf(term) !== -1;
+            const title = (row.dataset.title || "").toLowerCase();
+            const matchesText = !term || title.indexOf(term) !== -1;
             const matchesStatus = !pick || row.dataset.status === pick;
             row.hidden = !(matchesText && matchesStatus);
         });
@@ -48,24 +49,6 @@ document.addEventListener("DOMContentLoaded", function () {
         search.value = "";
         status.value = "";
         applyFilters();
-    });
-
-    // the page number buttons under the table are only a look for now.
-    document.querySelectorAll(".pager-btn").forEach(function (button) {
-        button.addEventListener("click", function () {
-            // arrows like < and > are ignored, only real numbers are page buttons.
-            if (!button.textContent.trim().match(/^\d+$/)) {
-                return;
-            }
-
-            // take the highlight off the old page number.
-            document.querySelectorAll(".pager-btn").forEach(function (other) {
-                other.classList.remove("is-current");
-            });
-
-            // put it on the one that was clicked.
-            button.classList.add("is-current");
-        });
     });
 
     // ---- the create activity popup ----

@@ -36,8 +36,9 @@ document.addEventListener("DOMContentLoaded", function () {
             const text = searchBox.value.trim().toLowerCase();
 
             rows.forEach(function (row) {
-                // the row stays when the typed text is empty or is found in the row.
-                const matches = text === "" || row.textContent.toLowerCase().indexOf(text) !== -1;
+                // the row stays when the typed text is empty or is found in the announcement text.
+                const content = (row.dataset.title || "").toLowerCase();
+                const matches = text === "" || content.indexOf(text) !== -1;
 
                 // "" puts the row back to its normal table display.
                 row.style.display = matches ? "" : "none";

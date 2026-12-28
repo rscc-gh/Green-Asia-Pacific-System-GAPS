@@ -158,7 +158,8 @@ $announcements = mysqli_query($conn,
                                 $sentOn = date('d M Y, g:i A', strtotime($row['date_sent']));
                                 ?>
 
-                                <tr class="data-row">
+                                <tr class="data-row"
+                                    data-title="<?= htmlspecialchars($row['content'], ENT_QUOTES) ?>">
                                     <td><?= (int) $row['notification_id'] ?></td>
 
                                     <td>
