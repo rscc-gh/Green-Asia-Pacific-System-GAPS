@@ -1,22 +1,39 @@
 <?php
 
-    include __DIR__ . '/../config/conn.php';
+include __DIR__ . '/../config/conn.php';
 
-    $currentPage = $_GET['page'] ?? 'home';
+$currentPage = $_GET['page'] ?? 'home';
 
-    // Checks if any unread notifications
-    $readNotifications = 0;
+// Checks if any unread notifications
+$unreadNotifications = 0;
 
-    if (isset($_SESSION['user_id'])) {
-        $userId = $_SESSION['user_id'];
-        $userHeaderQuery = "SELECT COUNT(*) FROM notification_reads WHERE user_id = '{$userId}'";
-        $userHeaderResult = mysqli_query($conn, $userHeaderQuery);
+if (isset($_SESSION['user_id'])) {
 
-        if ($userHeaderResult) {
-            $row = mysqli_fetch_row($userHeaderResult);
-            $readNotifications = (int) $row[0];
-        }
-    }
+    $userId = $_SESSION['user_id'];
+
+    $userHeaderQuery = "
+        SELECT COUNT(*)
+        FROM notifications n
+        WHERE NOT EXISTS (
+            SELECT 1
+            FROM notification_reads nr
+            WHERE nr.notification_id = n.notification_id
+            AND nr.user_id = ?
+        )
+    ";
+
+    $stmt = mysqli_prepare($conn, $userHeaderQuery);
+
+    mysqli_stmt_bind_param($stmt, "i", $userId);
+
+    mysqli_stmt_execute($stmt);
+
+    mysqli_stmt_bind_result($stmt, $unreadNotifications);
+
+    mysqli_stmt_fetch($stmt);
+
+    mysqli_stmt_close($stmt);
+}
 
 ?>
 
@@ -59,7 +76,7 @@
                 <!-- Notifications -->
                 <a href="/RWDD2507/public/?page=notifications" class="notification-link" aria-label="Notifications">
                     <i class="fa-regular fa-bell"></i>
-                    <?php if (!$readNotifications): ?>
+                    <?php if ($unreadNotifications): ?>
                         <span class="notification-dot"></span>
                     <?php endif; ?>
                 </a>
